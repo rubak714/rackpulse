@@ -45,21 +45,6 @@ something we can actually fix.
 
 ---
 
-## 🛠️ How this was built (honestly)
-
-**Claude, an AI assistant, wrote most of the code, tests and docs.** I chose the goal (the
-AWS Data Center Operations role), set the requirements and the quality bar, set the
-honesty rules you are reading right now, and I own this repository. I am learning every
-part of it so I can explain any file without notes, and I record that in my
-[learning journey](docs/learning-journey/README.md).
-
-Hands-on practice is a separate thing, and I only claim what I have done. My
-[hands-on proof page](docs/hands-on-lab/proof.md) shows dated screenshots from my own
-devices, and it stays empty until I do the work. Full details:
-[How this was built](docs/how-this-was-built.md).
-
----
-
 ## 🚀 Quick start (60 seconds)
 
 You only need Python 3.10 or newer. No Docker, no cloud account, nothing else to install.
@@ -112,6 +97,32 @@ decide how urgent it is, fix it safely, learn from it.**
 | **Safety** | Checklists built from each fault's hazards: ESD, electrical, arc flash, laser, heat, lifting | [`safety.py`](src/rackpulse/safety.py) |
 | **Dashboard** | One HTML file, works without internet, readable without relying on colour | [`dashboard.py`](src/rackpulse/dashboard.py) |
 | **Runbooks** | Five step-by-step guides with flowcharts, cheapest check first | [`docs/runbooks`](docs/runbooks/README.md) |
+
+---
+
+## 🛠️ How this was built (honestly)
+
+Quick question before you go on: would you trust a technician who hides things? Me
+neither. So here it is: **Claude, an AI assistant, wrote most of the code, tests and docs
+in this repo.**
+
+Here is what I did. I picked the goal: the AWS Data Center Operations role in Frankfurt. I
+set the bar, the rules and the tone. I made one rule above all: **nothing in this repo
+claims something I have not done.**
+
+Why build it this way? Because a data center runs on trust. When a technician says "the
+disk is replaced and the array is healthy", the whole team has to believe it. I want to be
+that person. So I start here, with my own work, by telling you exactly what is mine.
+
+What is mine, today, is the hunger. I am learning every file until I can explain it without
+notes, and I write that down in my [learning journey](docs/learning-journey/README.md).
+Hands-on practice is separate. My [proof page](docs/hands-on-lab/proof.md) only shows dated
+screenshots from my own devices, and it stays empty until I earn each row.
+
+I may not have fixed a server yet. But I will show up, follow the safety steps, ask why,
+and own the result. **Give me the rack, and I will learn it.**
+
+<sub>The full breakdown of who did what is in [How this was built](docs/how-this-was-built.md).</sub>
 
 ---
 
