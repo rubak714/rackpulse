@@ -1,11 +1,11 @@
-"""Turn findings into incidents and decide what to walk to first.
+"""Turn findings into incidents and decide what to work on first.
 
-The queue order is deliberately simple, because at 3am simple wins:
+The queue order is simple on purpose, because simple works at 3am:
 
-1. **Severity first.** A SEV1 that is on track still beats a SEV3 that's late:
-   a dead rack hurts more customers than a tired disk.
-2. **Then SLA state.** Breached before at-risk before on-track.
-3. **Then time left.** Whoever is closest to the edge goes next.
+1. Severity first. A SEV1 that is on track still goes before a SEV3 that is
+   late. A dead rack hurts more customers than a tired disk.
+2. Then SLA state: breached, then at risk, then on track.
+3. Then time left. Whoever is closest to the deadline goes next.
 """
 
 from __future__ import annotations
