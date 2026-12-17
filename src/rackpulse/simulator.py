@@ -107,3 +107,60 @@ def _add_noise(comp: Component, rng: random.Random) -> None:
     elif comp.kind is ComponentKind.DIMM:
         # A handful of correctable errors a day is normal background noise.
         t["correctable_ecc_24h"] = rng.choice([0, 0, 0, 1, 2])
+
+
+# ----------------------------------------------------------------- fault injection
+
+
+def inject_component_fault(
+    server: Server, code: str, since: datetime, slot: str | None = None,
+    rng: random.Random | None = None,
+) -> InjectedFault:
+    fault = faults.get(code)
+    if fault.kind is None:
+        raise ValueError(f"{code} is a rack-level fault; use inject_rack_fault")
+    candidates = server.by_kind(fault.kind)
+    comp = (rng or random).choice(candidates) if slot is None else server.component(slot)
+    comp.telemetry.update(fault.symptoms)
+    comp.health = fault.health
+    comp.alarm_since = since
+    if code in ("PSU_FAILED", "PSU_INPUT_LOST"):
+        # The surviving PSU picks up the whole load.
+        for other in server.by_kind(ComponentKind.PSU):
+            if other is not comp:
+                other.telemetry["output_watts"] = round(other.telemetry["output_watts"] * 2)
+    return InjectedFault(code, server.rack_id, server.hostname, comp.slot)
+
+
+def inject_rack_fault(rack: Rack, code: str, since: datetime) -> InjectedFault:
+    fault = faults.get(code)
+    if fault.kind is not None:
+        raise ValueError(f"{code} is a component fault; use inject_component_fault")
+    rack.alarm_since = since
+    if code == "RACK_HOT_AISLE":
+        for server in rack.servers:
+            server.inlet_temp_c = round(server.inlet_temp_c + 11.5, 1)
+            for fan in server.by_kind(ComponentKind.FAN):
+                fan.telemetry["rpm"] = 14800
+            for cpu in server.by_kind(ComponentKind.CPU):
+                cpu.telemetry["temp_c"] = round(cpu.telemetry["temp_c"] + 16, 1)
+                cpu.health = Health.DEGRADED
+                cpu.alarm_since = since
+    elif code == "RACK_PDU_FEED_LOST":
+        for server in rack.servers:
+            psu_b = server.component("PSU-B")
+            psu_b.telemetry.update(input_voltage=0, output_watts=0)
+            psu_b.health = Health.FAILED
+            psu_b.alarm_since = since
+            psu_a = server.component("PSU-A")
+            psu_a.telemetry["output_watts"] = round(psu_a.telemetry["output_watts"] * 2)
+    elif code == "RACK_TOR_DOWN":
+        rack.tor_uplinks_up = 0
+        for server in rack.servers:
+            nic = server.component("NIC0")
+            nic.telemetry.update(link_up=0, speed_gbps=0)
+            nic.health = Health.FAILED
+            nic.alarm_since = since
+    else:  # pragma: no cover - guarded by the catalogue
+        raise ValueError(f"No injector for {code}")
+    return InjectedFault(code, rack.rack_id)
