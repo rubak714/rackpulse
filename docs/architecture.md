@@ -166,4 +166,6 @@ SEV4 (respond in 4 hours, resolve in 72) is left off the chart so the others sta
 | `safety.py` | Hazards, controls, PPE and the gate | `SafetyGate.for_fault` |
 | `rca.py` | Blameless Markdown reports with Mermaid fishbones | `build_report` |
 | `dashboard.py` | Offline HTML view of the whole hall | `render` |
+| `handover.py` | Shift hand-over report in Markdown | `build_handover` |
+| `parsers.py` | Read real `smartctl` and `ethtool` output | `parse_smartctl` |
 | `cli.py` | The `rackpulse` command | `build_parser` |
