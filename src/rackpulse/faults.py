@@ -1,13 +1,12 @@
-"""The fault catalogue: how hardware actually fails on a data hall floor.
+"""The fault catalogue: how hardware fails on a data hall floor.
 
-Each entry is written the way an experienced technician would explain it to a
-new starter: what you'll *see* (the symptoms), why it usually happens (the
-five whys and the fishbone), what to *do* about it (the repair), and what can
-hurt you while you do it (the hazards).
+Each entry explains one failure the way I would explain it to a new colleague:
+what you see (symptoms), why it usually happens (five whys and fishbone), what
+to do (repair steps) and what can hurt you while you do it (hazards).
 
 The simulator uses ``symptoms`` to break things. The diagnostics engine never
-peeks at this file to find a fault: it has to read the telemetry and work it
-out, just like you would.
+reads this file to find a fault. It has to work it out from the telemetry, just
+like a person would.
 """
 
 from __future__ import annotations
@@ -88,7 +87,7 @@ _register(
             "Why did the media degrade? The drive has run hot (41°C) for weeks in a "
             "poorly cooled slot.",
             "Why was that slot hot? A blanking panel was missing next to it, so hot air recirculated.",
-            "Why was the panel missing? The last rack change didn't include a blanking-panel check.",
+            "Why was the panel missing? The last rack change did not include a blanking-panel check.",
         ),
         fishbone={
             "Equipment": ("Drive model nearing end of rated life", "Firmware without latest fixes"),
@@ -163,8 +162,8 @@ _register(
             "Why is the server on one PSU? One of its two PSUs reports failed with zero output.",
             "Why did PSU-B fail? An internal capacitor failed after a long service life.",
             "Why so old? This PSU model is past its recommended replacement age.",
-            "Why wasn't it replaced? No age-based PSU refresh is tracked for this fleet.",
-            "Why not tracked? Asset records don't store PSU install dates separately from the host.",
+            "Why was not it replaced? No age-based PSU refresh is tracked for this fleet.",
+            "Why not tracked? Asset records do not store PSU install dates separately from the host.",
         ),
         fishbone={
             "Equipment": ("Capacitor ageing", "Fan inside PSU seized"),
@@ -189,7 +188,7 @@ _register(
         health=Health.FAILED,
         symptoms={"input_voltage": 0, "output_watts": 0},
         repair=(
-            "Do not swap the PSU yet: it is reporting OK, it just isn't being fed",
+            "Do not swap the PSU yet: it is reporting OK, it just is not being fed",
             "Inspect the power cord seating at both ends and the retention clip",
             "Check the PDU outlet and breaker status on the PDU display",
             "If several hosts on the same feed are affected, escalate to facilities (PDU/upstream)",
@@ -199,7 +198,7 @@ _register(
             "Why has the PSU no input? The power cord was partially unseated.",
             "Why unseated? It was knocked during work on the neighbouring server.",
             "Why could it be knocked out? The cord had no retention clip fitted.",
-            "Why no clip? Clips weren't included in the install kit for this rack type.",
+            "Why no clip? Clips were not included in the install kit for this rack type.",
             "Why not in the kit? The kit bill of materials was never updated after a design change.",
         ),
         fishbone={
@@ -239,7 +238,7 @@ _register(
             "Why no light? The fibre patch lead was cracked near the connector.",
             "Why cracked? It was bent tighter than its minimum bend radius.",
             "Why so tight? The cable management arm pinches it when the server is slid out.",
-            "Why wasn't that noticed? Cable routing isn't inspected after server maintenance.",
+            "Why was not that noticed? Cable routing is not inspected after server maintenance.",
         ),
         fishbone={
             "Equipment": ("Failed optic", "Failed NIC port"),
@@ -275,7 +274,7 @@ _register(
             "Why corrupted? Received optical power is low (-9.8 dBm).",
             "Why low? The connector end-face is contaminated.",
             "Why contaminated? It was plugged in without being inspected and cleaned.",
-            "Why skipped? Fibre scopes aren't in every technician's toolkit.",
+            "Why skipped? Fibre scopes are not in every technician's toolkit.",
         ),
         fishbone={
             "Equipment": ("Ageing optic", "Marginal switch port"),
@@ -344,7 +343,7 @@ _register(
             "Why is the link at 10G? The installed optic only supports 10G.",
             "Why the wrong optic? It was taken from a mixed spares bin.",
             "Why mixed? 10G and 25G optics look nearly identical and share a bin.",
-            "Why shared? Spares storage isn't labelled by speed.",
+            "Why shared? Spares storage is not labelled by speed.",
             "Why not labelled? No one owns spares-room organisation.",
         ),
         fishbone={
@@ -378,8 +377,8 @@ _register(
             "Why is the host noisy? One DIMM logs thousands of correctable errors per day.",
             "Why that DIMM? A memory cell on it is failing.",
             "Why failing? This DIMM batch has a known early-life defect.",
-            "Why still in service? The batch advisory wasn't matched against installed serials.",
-            "Why not matched? Vendor advisories aren't linked to the asset database.",
+            "Why still in service? The batch advisory was not matched against installed serials.",
+            "Why not matched? Vendor advisories are not linked to the asset database.",
         ),
         fishbone={
             "Equipment": ("Failing DRAM cell", "Marginal memory controller channel"),
@@ -410,7 +409,7 @@ _register(
             "Why did the host crash? An uncorrectable ECC error triggered a machine check.",
             "Why uncorrectable? Correctable errors had been growing for days.",
             "Why not acted on? The correctable error alert fired but nobody drained the host.",
-            "Why not drained? The runbook didn't say correctable storms need action.",
+            "Why not drained? The runbook did not say correctable storms need action.",
             "Why not in the runbook? It was written before ECC storm data was collected.",
         ),
         fishbone={
@@ -444,7 +443,7 @@ _register(
             "Why seized? Dust build-up over a long service life.",
             "Why dusty? Filters in this hall were changed late last quarter.",
             "Why late? The filter schedule slipped during a busy build season.",
-            "Why did it slip? Maintenance tasks aren't protected when build work peaks.",
+            "Why did it slip? Maintenance tasks are not protected when build work peaks.",
         ),
         fishbone={
             "Equipment": ("Bearing wear",),
@@ -465,16 +464,16 @@ _register(
         symptoms={"temp_c": 97, "throttle_events_1h": 320},
         repair=(
             "Check inlet temperature first: if the room is hot, the CPU is a symptom",
-            "Check all chassis fans spin and airflow isn't blocked by cables",
+            "Check all chassis fans spin and airflow is not blocked by cables",
             "If only this CPU is hot, re-apply thermal paste or re-seat the heatsink",
             "Confirm temperatures drop and throttle events stop",
         ),
         hazards=("esd", "hot_surface"),
         five_whys=(
-            "Why is the CPU throttling? It's running at 97°C, above its limit.",
-            "Why so hot? The heatsink isn't transferring heat well.",
+            "Why is the CPU throttling? It is running at 97°C, above its limit.",
+            "Why so hot? The heatsink is not transferring heat well.",
             "Why? The thermal paste dried out and the heatsink was slightly loose.",
-            "Why loose? It wasn't torqued to spec after the last CPU swap.",
+            "Why loose? It was not torqued to spec after the last CPU swap.",
             "Why not torqued? The repair procedure had no torque step or torque driver.",
         ),
         fishbone={
@@ -563,7 +562,7 @@ _register(
         severity=Severity.SEV1,
         health=Health.FAILED,
         repair=(
-            "Confirm many hosts in one rack lost link at the same moment (it's the switch)",
+            "Confirm many hosts in one rack lost link at the same moment (it is the switch)",
             "Check ToR power, status LEDs and console access",
             "Check uplink optics and cables from the ToR to the aggregation layer",
             "Coordinate with network engineering before power cycling or replacing the ToR",
@@ -573,7 +572,7 @@ _register(
             "Why is the rack unreachable? All ToR uplinks went down together.",
             "Why together? The ToR rebooted into a bad state after a power blip.",
             "Why a power blip? Both ToR PSUs were plugged into the same PDU feed.",
-            "Why the same feed? The cabling diagram showed A/B but the install didn't follow it.",
+            "Why the same feed? The cabling diagram showed A/B but the install did not follow it.",
             "Why not caught? No A/B feed verification at rack handover.",
         ),
         fishbone={
