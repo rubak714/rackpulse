@@ -46,3 +46,20 @@ basic toolkit cover most of them.
 | Date | Exercise | Entry |
 |---|---|---|
 | | *Your first entry goes here* | |
+
+## Run RackPulse on a real machine
+
+Exercises 4 and 8 can use the same rules as the simulator. Save the output, then check it:
+
+```bash
+sudo smartctl -a /dev/sda > sda.txt          # Linux, from the smartmontools package
+rackpulse check smart sda.txt
+
+ethtool -S eth0 > eth0-stats.txt
+ethtool eth0 > eth0-link.txt
+rackpulse check nic eth0-stats.txt --link eth0-link.txt
+```
+
+Note: `ethtool -S` counters count since the last boot or reset, not per hour. Clear or note
+the value, wait, then read it again to see how fast it grows. Put a screenshot of the
+result on the [proof page](proof.md).
