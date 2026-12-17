@@ -518,6 +518,38 @@ _register(
     )
 )
 
+_register(
+    FaultMode(
+        code="BMC_UNRESPONSIVE",
+        kind=ComponentKind.BMC,
+        title="BMC not responding: server runs fine, but we are blind to it",
+        severity=Severity.SEV3,
+        health=Health.DEGRADED,
+        symptoms={"responding": 0},
+        repair=(
+            "Confirm the host itself is healthy and serving: this is a monitoring outage",
+            "Check the BMC network cable and its switch port",
+            "Try a BMC reset (cold reset of the controller only, not the host)",
+            "If it still does not answer, schedule a host drain and a full power cycle",
+        ),
+        hazards=("esd",),
+        five_whys=(
+            "Why is the server unmonitored? Its BMC stopped answering on the management network.",
+            "Why did it stop? The BMC firmware hung after its event log filled up.",
+            "Why did the log fill up? Thousands of noisy sensor events were never cleared.",
+            "Why were they not cleared? Log clearing is a manual step that nobody owns.",
+            "Why manual? The fleet tools never added automatic log rotation for BMCs.",
+        ),
+        fishbone={
+            "Equipment": ("BMC firmware hang",),
+            "Measurement": ("Noisy sensor flooding the event log",),
+            "Method": ("No automatic log rotation",),
+            "People": ("Nobody owns BMC housekeeping",),
+        },
+        prevention=("Rotate BMC event logs automatically", "Alert when the event log is 90% full"),
+    )
+)
+
 # ------------------------------------------------------------------ rack/site level
 
 _register(
