@@ -66,3 +66,90 @@ def five_whys_table(fault: faults.FaultMode) -> str:
         question, _, answer = line.partition("? ")
         rows.append(f"| {n} | {question}? | {answer} |")
     return "\n".join(rows)
+
+
+def build_report(incident: Incident, now: datetime, author: str = "On-shift DCO technician") -> str:
+    f = incident.finding
+    fault = f.fault
+    clock = incident.clock(now)
+    root_cause = fault.five_whys[-1].partition("? ")[2]
+
+    timeline = [f"| {incident.opened_at:%Y-%m-%d %H:%M} | Alarm raised, incident opened |"]
+    if incident.acknowledged_at:
+        timeline.append(
+            f"| {incident.acknowledged_at:%Y-%m-%d %H:%M} | Acknowledged and owned on shift |"
+        )
+    if incident.resolved_at:
+        timeline.append(f"| {incident.resolved_at:%Y-%m-%d %H:%M} | Resolved |")
+    timeline.append(f"| {now:%Y-%m-%d %H:%M} | This report generated |")
+
+    out = [
+        f"# RCA {incident.id}: {fault.title}",
+        "",
+        f"> {BLAMELESS_NOTE}",
+        "",
+        "| | |",
+        "|---|---|",
+        f"| **Severity** | {fault.severity.value} |",
+        f"| **Where** | {f.target} (rack {f.rack_id}) |",
+        f"| **Detected** | {incident.opened_at:%Y-%m-%d %H:%M} |",
+        f"| **SLA** | {clock.state.value}, {humanize(clock.time_left)} left on the resolve timer |",
+        f"| **Diagnosis confidence** | {f.confidence:.0%} |",
+        f"| **Author** | {author} |",
+        "",
+        "## What happened",
+        "",
+        f"{fault.title}. Diagnostics flagged **{f.target}** with fault code `{fault.code}`.",
+    ]
+    if f.related:
+        out += [
+            "",
+            f"This is a shared-cause event: **{len(f.related)} component alarms** in the rack "
+            "were folded into one incident, because they failed the same way at the same time.",
+            "",
+            "<details><summary>Affected components</summary>",
+            "",
+            *[f"- `{t}`" for t in f.related],
+            "",
+            "</details>",
+        ]
+    out += [
+        "",
+        "## Evidence",
+        "",
+        *[f"- {e}" for e in f.evidence],
+        "",
+        "## Timeline",
+        "",
+        "| Time | Event |",
+        "|---|---|",
+        *timeline,
+        "",
+        "## Five whys",
+        "",
+        five_whys_table(fault),
+        "",
+        f"**Root cause:** {root_cause}",
+        "",
+        "## Fishbone",
+        "",
+        fishbone_mermaid(fault),
+        "",
+        "## Actions",
+        "",
+        "### Repair (tonight)",
+        "",
+        *[f"{n}. {step}" for n, step in enumerate(fault.repair, start=1)],
+        "",
+        "### Prevention (this week)",
+        "",
+        "| Action | Owner | Due |",
+        "|---|---|---|",
+        *[f"| {p} | _tbd_ | _tbd_ |" for p in fault.prevention],
+        "",
+        "## Safety notes",
+        "",
+        *[f"- **{HAZARDS[h].title}.** {HAZARDS[h].controls[0]}." for h in fault.hazards],
+        "",
+    ]
+    return "\n".join(out)
