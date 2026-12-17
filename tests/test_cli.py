@@ -108,3 +108,27 @@ def test_handover_command_prints_and_saves(capsys, tmp_path):
     target = tmp_path / "ho.md"
     run(capsys, "handover", "-o", str(target))
     assert "## Already breached" in target.read_text()
+
+
+FIX = "tests/fixtures/"
+
+
+def test_check_smart_on_real_output(capsys):
+    code, out, _ = run(capsys, "check", "smart", FIX + "smartctl_failing.txt")
+    assert code == 1 and "DISK_PREDICTIVE_FAIL" in out
+    code, out, _ = run(capsys, "check", "smart", FIX + "smartctl_healthy.txt")
+    assert code == 0 and "Looks healthy" in out
+
+
+def test_check_nic_with_link_file(capsys):
+    code, out, _ = run(
+        capsys, "check", "nic", FIX + "ethtool_stats_dirty.txt", "--link", FIX + "ethtool_link.txt"
+    )
+    assert code == 1 and "NIC_CRC_ERRORS" in out
+
+
+def test_check_rejects_unknown_text(capsys, tmp_path):
+    junk = tmp_path / "junk.txt"
+    junk.write_text("hello")
+    code, out, _ = run(capsys, "check", "smart", str(junk))
+    assert code == 2 and "right output" in out
