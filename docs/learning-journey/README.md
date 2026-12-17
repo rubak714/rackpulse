@@ -34,3 +34,9 @@ how I checked it, and what I still want to learn.
 | 11 | [Python and testing](11-python-and-testing.md) | How do I know my code is right? |
 | 12 | [Git and GitHub](12-git-and-github.md) | What makes a repository look professional? |
 | 13 | [What I still need to learn](13-what-i-still-need-to-learn.md) | What can a simulator not teach me? |
+
+## Videos I study with
+
+I keep a list of the videos I use to refresh each topic, with a column for what I took from
+each one: [What I watched and learned](what-i-watched-and-learned.md). It is study, not
+experience.
