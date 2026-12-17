@@ -1,0 +1,109 @@
+"""Build a believable data hall, then break it on purpose.
+
+Everything is driven by a seed, so ``--seed 42`` gives you exactly the same
+fleet and the same broken parts every time. That makes the tool great for
+practice: run a scenario, diagnose it, then compare your answer with the
+ground truth the simulator kept in its back pocket.
+"""
+
+from __future__ import annotations
+
+import random
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+
+from rackpulse import faults
+from rackpulse.models import Component, ComponentKind, Fleet, Health, Rack, Server
+
+# A typical 1U/2U compute node in this simulation.
+SERVER_LAYOUT: dict[ComponentKind, tuple[str, ...]] = {
+    ComponentKind.DISK: ("D0", "D1", "D2", "D3"),
+    ComponentKind.PSU: ("PSU-A", "PSU-B"),
+    ComponentKind.NIC: ("NIC0",),
+    ComponentKind.DIMM: ("DIMM-A1", "DIMM-A2", "DIMM-B1", "DIMM-B2"),
+    ComponentKind.FAN: ("FAN1", "FAN2", "FAN3", "FAN4"),
+    ComponentKind.CPU: ("CPU0", "CPU1"),
+}
+
+# "Now" for the simulation: the middle of a night shift, when things break.
+DEFAULT_NOW = datetime(2026, 12, 17, 3, 0)
+
+
+@dataclass(frozen=True)
+class InjectedFault:
+    """Ground truth: what the simulator really broke (diagnostics never see this)."""
+
+    code: str
+    rack_id: str
+    hostname: str | None = None
+    slot: str | None = None
+
+    @property
+    def target(self) -> str:
+        if self.hostname is None:
+            return self.rack_id
+        return f"{self.hostname}/{self.slot}"
+
+
+@dataclass
+class Scenario:
+    fleet: Fleet
+    now: datetime
+    seed: int
+    name: str
+    injected: list[InjectedFault] = field(default_factory=list)
+
+
+def _serial(rng: random.Random, prefix: str) -> str:
+    return f"{prefix}{rng.randrange(16**8):08X}"
+
+
+def build_fleet(
+    site: str = "FRA60",
+    rows: str = "AB",
+    racks_per_row: int = 4,
+    servers_per_rack: int = 10,
+    seed: int = 7,
+) -> Fleet:
+    """Create a healthy fleet with realistic, slightly noisy readings."""
+    rng = random.Random(seed)
+    fleet = Fleet(site=site)
+    for row in rows:
+        for r in range(1, racks_per_row + 1):
+            rack_id = f"{row}{r:02d}"
+            rack = Rack(rack_id=rack_id, row=row)
+            for i in range(servers_per_rack):
+                u = 2 + i * 4  # leave room for 2U chassis and cable management
+                server = Server(
+                    hostname=f"{site.lower()}-{rack_id.lower()}-u{u:02d}",
+                    rack_id=rack_id,
+                    u_position=u,
+                    inlet_temp_c=round(rng.uniform(21.0, 25.0), 1),
+                )
+                for kind, slots in SERVER_LAYOUT.items():
+                    for slot in slots:
+                        comp = Component(kind, slot, _serial(rng, kind.value[:2].upper()))
+                        _add_noise(comp, rng)
+                        server.components.append(comp)
+                rack.servers.append(server)
+            fleet.racks.append(rack)
+    return fleet
+
+
+def _add_noise(comp: Component, rng: random.Random) -> None:
+    """Real sensors never read a perfect round number."""
+    t = comp.telemetry
+    if comp.kind is ComponentKind.DISK:
+        t["temp_c"] = round(rng.uniform(30, 37), 1)
+    elif comp.kind is ComponentKind.PSU:
+        t["input_voltage"] = round(rng.uniform(226, 234), 1)
+        t["output_watts"] = round(rng.uniform(300, 380))
+    elif comp.kind is ComponentKind.FAN:
+        t["rpm"] = rng.randrange(8600, 9800, 50)
+    elif comp.kind is ComponentKind.CPU:
+        t["temp_c"] = round(rng.uniform(50, 66), 1)
+    elif comp.kind is ComponentKind.NIC:
+        t["rx_power_dbm"] = round(rng.uniform(-3.0, -1.0), 2)
+    elif comp.kind is ComponentKind.DIMM:
+        # A handful of correctable errors a day is normal background noise.
+        t["correctable_ecc_24h"] = rng.choice([0, 0, 0, 1, 2])
