@@ -70,3 +70,34 @@ rackpulse safety RACK_HOT_AISLE          # the checklist you tick BEFORE touchin
 rackpulse rca INC-FRA60-0008             # a blameless root cause analysis, in Markdown
 rackpulse dashboard -o out/hall.html     # the whole hall on one screen, works offline
 ```
+
+---
+
+## 🧰 What it does
+
+RackPulse follows a fault the way a technician does: **notice → understand → prioritise →
+fix safely → learn**.
+
+```mermaid
+flowchart LR
+    A["🏭 Simulate<br/>80 servers, 8 racks,<br/>15 fault modes"] --> B["🔍 Diagnose<br/>from telemetry alone"]
+    B --> C["🧩 Correlate<br/>10 alarms → 1 cause"]
+    C --> D["⏱️ Triage<br/>severity + SLA clock"]
+    D --> E["🦺 Safety gate<br/>no ticks, no repair"]
+    E --> F["🔧 Repair<br/>runbook steps"]
+    F --> G["📝 RCA<br/>5 whys + fishbone"]
+    G -. "prevention actions" .-> A
+    style E fill:#14261a,stroke:#0aac23,color:#eef2f6
+    style C fill:#2b2410,stroke:#fbb315,color:#eef2f6
+```
+
+| Capability | What that means in practice | Where |
+|---|---|---|
+| **Hardware diagnostics** | Disks (SMART), PSUs, DIMMs (ECC), fans, CPUs (thermal throttling) | [`diagnostics.py`](src/rackpulse/diagnostics.py) |
+| **Network diagnostics** | Link down, CRC storms, flapping links, speed mismatch, dead ToR switch | [`diagnostics.py`](src/rackpulse/diagnostics.py) |
+| **Shared-cause correlation** | Ten PSUs losing input on the same side? That's one dead PDU feed, not ten dead PSUs | [`correlate_rack`](src/rackpulse/diagnostics.py) |
+| **SLA triage** | SEV1 to SEV4, respond and resolve timers, at-risk warnings before breaches | [`sla.py`](src/rackpulse/sla.py), [`triage.py`](src/rackpulse/triage.py) |
+| **Root cause analysis** | Blameless reports with five whys, Mermaid fishbone, repair and prevention actions | [`rca.py`](src/rackpulse/rca.py) |
+| **Safety culture** | Checklists from each fault's hazards: ESD, electrical, arc flash, laser, heat, lifting | [`safety.py`](src/rackpulse/safety.py) |
+| **Dashboard** | One HTML file, no internet needed, readable without relying on colour alone | [`dashboard.py`](src/rackpulse/dashboard.py) |
+| **Runbooks** | Five runbooks with troubleshooting flowcharts, cheapest check first | [`docs/runbooks`](docs/runbooks/README.md) |
