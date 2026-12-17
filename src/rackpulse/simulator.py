@@ -112,6 +112,21 @@ def _add_noise(comp: Component, rng: random.Random) -> None:
 # ----------------------------------------------------------------- fault injection
 
 
+# Readings that are set-points or flags, not measurements: never jitter these.
+_FIXED_READINGS = {"speed_gbps", "expected_speed_gbps", "input_voltage", "output_watts"}
+
+
+def _jitter(symptoms: dict[str, float], rng: random.Random) -> dict[str, float]:
+    """Vary symptom readings a little so no two broken parts look identical."""
+    out = {}
+    for key, value in symptoms.items():
+        if key in _FIXED_READINGS or abs(value) <= 1:
+            out[key] = value
+        else:
+            out[key] = round(value * rng.uniform(0.85, 1.25), 1)
+    return out
+
+
 def inject_component_fault(
     server: Server, code: str, since: datetime, slot: str | None = None,
     rng: random.Random | None = None,
@@ -121,7 +136,7 @@ def inject_component_fault(
         raise ValueError(f"{code} is a rack-level fault; use inject_rack_fault")
     candidates = server.by_kind(fault.kind)
     comp = (rng or random).choice(candidates) if slot is None else server.component(slot)
-    comp.telemetry.update(fault.symptoms)
+    comp.telemetry.update(_jitter(fault.symptoms, rng or random.Random()))
     comp.health = fault.health
     comp.alarm_since = since
     if code in ("PSU_FAILED", "PSU_INPUT_LOST"):
