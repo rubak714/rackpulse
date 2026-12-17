@@ -129,25 +129,25 @@ and at least one way to fail in [`faults.py`](src/rackpulse/faults.py).
 
 ---
 
-## 🧩 The bit I'm proudest of: thinking in racks, not boxes
+## 🧩 My favourite part: think about the rack, not only the box
 
-Here's a 3am trap. Ten servers in one rack all scream *"PSU failure!"* at the same moment.
-A tired brain opens ten tickets and fetches ten spare PSUs.
+Picture this. It is 3am and ten servers in one rack all shout "PSU failure!" at the same
+second. A tired brain opens ten tickets and goes to get ten spare PSUs.
 
-RackPulse steps back first. If most of a rack fails **the same way at the same time**, the
-cause is the one thing those servers share:
+RackPulse looks at the whole rack first. If most of a rack fails **the same way at the same
+time**, the cause is usually the one thing those servers share:
 
 <p align="center"><img src="docs/assets/demo-scan.png" alt="rackpulse scan folding ten PSU-B input-loss alarms into one RACK_PDU_FEED_LOST finding, with 100% precision and recall against ground truth" width="820"></p>
 
-| If many hosts in one rack show... | ...the real cause is probably | So RackPulse says |
+| If many servers in one rack show... | ...the real cause is probably | So RackPulse says |
 |---|---|---|
-| Same-side PSU with **no input** | The PDU feed or its breaker | `RACK_PDU_FEED_LOST`: call facilities, don't swap PSUs |
-| Network **link down** together | The top-of-rack switch | `RACK_TOR_DOWN`: it's the switch, not the servers |
-| CPUs **throttling**, fans at max | Hot air getting into the cold aisle | `RACK_HOT_AISLE`: fix the cooling, the servers are victims |
+| PSUs on the same side with **no input power** | The PDU feed or its breaker | `RACK_PDU_FEED_LOST`: call facilities, do not swap PSUs |
+| Network **link down** at the same moment | The top-of-rack switch | `RACK_TOR_DOWN`: it is the switch, not the servers |
+| CPUs **throttling**, fans at full speed | Hot air getting into the cold aisle | `RACK_HOT_AISLE`: fix the cooling, the servers are only the victims |
 
-And because the simulator remembers what it *really* broke, every run can be scored.
-Across all five scenarios and many seeds, the engine scores **100% precision and 100%
-recall** (and there's a [test](tests/test_diagnostics.py) that keeps it that way).
+The simulator also remembers what it really broke, so every run can be checked. Across all
+five scenarios and many seeds, the engine gets **100% precision and 100% recall**, and a
+[test](tests/test_diagnostics.py) makes sure it stays that way.
 
 ---
 
