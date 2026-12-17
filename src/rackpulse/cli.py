@@ -306,7 +306,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     def scenario_args(p: argparse.ArgumentParser) -> argparse.ArgumentParser:
         p.add_argument("--scenario", default="night-shift", choices=list(simulator.SCENARIOS))
-        p.add_argument("--seed", type=int, default=12, help="same seed, same broken parts")
+        p.add_argument("--seed", type=int, default=253, help="same seed, same broken parts")
         return p
 
     command("scenarios", "list practice scenarios").set_defaults(fn=cmd_scenarios)
