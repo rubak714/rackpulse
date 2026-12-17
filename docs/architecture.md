@@ -133,3 +133,37 @@ flowchart TD
 
 The thresholds live at the top of `diagnostics.py` as named constants, so they're easy to
 find, argue about and tune.
+
+## SLA windows at a glance
+
+These are illustrative targets for the simulation, not any real company's internal SLAs.
+
+```mermaid
+gantt
+    title Resolve windows from detection (respond window in brackets)
+    dateFormat HH:mm
+    axisFormat %H:%M
+    section SEV1 (5 min)
+    Whole rack or many hosts :crit, s1, 00:00, 1h
+    section SEV2 (15 min)
+    One host down or redundancy lost :active, s2, 00:00, 4h
+    section SEV3 (1 h)
+    Degraded but serving :s3, 00:00, 24h
+```
+
+SEV4 (respond in 4 hours, resolve in 72) is left off the chart so the others stay readable.
+
+## Module map
+
+| Module | Job | Lines you'll want to read first |
+|---|---|---|
+| `models.py` | Fleet, rack, server, component, healthy baselines | `BASELINE_TELEMETRY` |
+| `faults.py` | The catalogue: symptoms, repairs, hazards, whys, fishbones | any `_register(...)` |
+| `simulator.py` | Seeded fleet, fault injection, named scenarios | `build_scenario` |
+| `diagnostics.py` | Component rules and the correlation pass | `correlate_rack` |
+| `sla.py` | Severities, timers, at-risk and breach logic | `SlaClock.state` |
+| `triage.py` | Incidents, hand-over acknowledgement, queue order | `priority_key` |
+| `safety.py` | Hazards, controls, PPE and the gate | `SafetyGate.for_fault` |
+| `rca.py` | Blameless Markdown reports with Mermaid fishbones | `build_report` |
+| `dashboard.py` | Offline HTML view of the whole hall | `render` |
+| `cli.py` | The `rackpulse` command | `build_parser` |
