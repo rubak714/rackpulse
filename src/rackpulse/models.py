@@ -23,6 +23,7 @@ class ComponentKind(str, Enum):
     DIMM = "dimm"
     FAN = "fan"
     CPU = "cpu"
+    BMC = "bmc"
 
 
 class Health(str, Enum):
@@ -77,6 +78,10 @@ BASELINE_TELEMETRY: dict[ComponentKind, dict[str, float]] = {
         "temp_c": 58,
         "throttle_events_1h": 0,
         "mce_count": 0,
+    },
+    ComponentKind.BMC: {
+        "responding": 1,
+        "sel_free_pct": 80,
     },
 }
 
