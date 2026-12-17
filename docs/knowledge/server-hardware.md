@@ -28,7 +28,7 @@ drained and powered down first.
 The **Baseboard Management Controller** is a tiny separate computer on the motherboard with
 its own network port. It keeps running even when the main server is off, and it lets
 you read sensors, see the **System Event Log (SEL)**, power-cycle the server and open a
-remote console. Standards you'll hear about: **IPMI** (older) and **Redfish** (modern, REST).
+remote console. Standards you will hear about: **IPMI** (older) and **Redfish** (modern, REST).
 RackPulse's telemetry is a simplified version of what a BMC reports.
 
 ## SMART
@@ -37,7 +37,7 @@ RackPulse's telemetry is a simplified version of what a BMC reports.
 
 - **Reallocated sectors**: bad areas the drive has already swapped for spares. A rising
   count is an early warning.
-- **Pending sectors**: areas the drive couldn't read and hasn't fixed yet. Often worse news.
+- **Pending sectors**: areas the drive could not read and has not fixed yet. Often worse news.
 - **Media errors / uncorrectable errors**: reads that failed outright.
 - **Overall health**: PASSED or FAILED. When this says FAILED, believe it.
 
@@ -49,7 +49,7 @@ On Linux you can read SMART with `smartctl -a /dev/sdX` (from `smartmontools`).
 RAID 5 and 6 spread parity across several disks (RAID 6 survives two failures); RAID 10
 mirrors and stripes. Large cloud fleets often use **erasure coding** across many servers
 instead, but the principle is the same: when one disk fails, the set is **degraded**, and
-a second failure before the rebuild finishes is what loses data. That's why
+a second failure before the rebuild finishes is what loses data. That is why
 `DISK_FAILED` is a SEV2 even though nothing is down yet.
 
 ## ECC memory
@@ -69,6 +69,6 @@ log, which tell you which part to check first.
 
 1. A server's PSU-B shows zero output, but its input voltage is 0 V too. Is the PSU broken?
 2. Why is a single failed disk a SEV2 when every customer is still being served?
-3. What's the difference between reallocated and pending sectors?
+3. What is the difference between reallocated and pending sectors?
 4. Why should a correctable ECC storm lead to action, if every error is being corrected?
 5. Which parts can you hot-swap, and which need the host drained first?
