@@ -59,6 +59,8 @@ jobs:
           done
       - run: rackpulse triage --no-color
       - run: rackpulse forecast --no-color
+      - run: rackpulse spares --no-color
+      - run: rackpulse replay --hours 6 --no-color
       - run: rackpulse handover -o out/handover.md --no-color
       - run: rackpulse check smart tests/fixtures/smartctl_healthy.txt --no-color
       - run: rackpulse rca --all -o out/rca --no-color
