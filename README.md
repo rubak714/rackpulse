@@ -462,8 +462,8 @@ What I want to add next. Ideas and pull requests are very welcome!
 - [x] Rack-level correlation for power feeds, ToR switches and cooling
 - [x] SLA triage, safety gate, blameless RCA, offline dashboard
 - [x] `BMC_UNRESPONSIVE` and `OPTIC_DOM_DRIFT` fault modes (slow failures are sneaky)
-- [ ] Replay mode: step through a shift minute by minute and watch the SLA clocks
-- [ ] Spare-parts stock, so triage knows when you *cannot* fix something tonight
+- [x] Replay mode: step through a shift and watch the SLA clocks
+- [x] Spare-parts stock, so triage knows when you *cannot* fix something tonight
 - [x] Read real `smartctl` and `ethtool` output so the rules can run on a real machine
 - [x] Shift hand-over report: what is open, what is at risk, what the next shift needs to know
 
