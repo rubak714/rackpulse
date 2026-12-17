@@ -13,7 +13,8 @@ import argparse
 import sys
 
 from rackpulse import __version__, diagnostics, faults, simulator, triage
-from rackpulse.term import Style
+from rackpulse.sla import humanize
+from rackpulse.term import STATE_STYLE, Style, bar
 
 
 def _load(args: argparse.Namespace):
@@ -78,6 +79,31 @@ def cmd_scan(args: argparse.Namespace, s: Style) -> int:
     return 0
 
 
+def cmd_triage(args: argparse.Namespace, s: Style) -> int:
+    scenario, _, incidents = _load(args)
+    _banner(s, scenario)
+    now = scenario.now
+    summary = triage.summarize(incidents, now)
+    print(s(summary.headline(), "bold"))
+    print()
+    queue = triage.triage(incidents, now)
+    header = f"  {'#':>2}  {'INCIDENT':<15} {'SEV':<5} {'SLA':<9} {'LEFT':>8}  {'':12}  TARGET"
+    print(s(header, "dim"))
+    for n, inc in enumerate(queue, start=1):
+        clock = inc.clock(now)
+        print(f"  {n:>2}  {inc.id:<15} {s.severity(inc.finding.severity.value)}  "
+              f"{s.state(clock.state.value.ljust(9))} {humanize(clock.time_left):>8}  "
+              f"{s(bar(clock.fraction_left), STATE_STYLE.get(clock.state.value, 'dim'))}  "
+              f"{inc.finding.target}")
+    if summary.first_up:
+        first = summary.first_up
+        print()
+        print(s("Go first:", "bold", "orange"), f"{first.id} at {first.finding.target}")
+        print(f"  {first.finding.fault.repair[0]}")
+        print(s(f"  Safety checklist: rackpulse safety {first.finding.code}", "dim"))
+    return 0
+
+
 # ------------------------------------------------------------------------ parser
 
 
@@ -105,6 +131,9 @@ def build_parser() -> argparse.ArgumentParser:
     scan = scenario_args(command("scan", "diagnose every part in the hall"))
     scan.add_argument("--check", action="store_true", help="score against the ground truth")
     scan.set_defaults(fn=cmd_scan)
+    scenario_args(command("triage", "the incident queue, in the order to work it")).set_defaults(
+        fn=cmd_triage
+    )
     return parser
 
 
