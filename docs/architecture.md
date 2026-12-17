@@ -87,3 +87,22 @@ sequenceDiagram
     CLI->>RCA: five whys + fishbone + actions
     RCA-->>Tech: blameless Markdown report
 ```
+
+## Life of an incident
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Detected: BMC / sensor alarm
+    Detected --> Acknowledged: someone owns it
+    Detected --> Breached: response window missed
+    Acknowledged --> SafetyCheck: walk to the rack
+    SafetyCheck --> Repairing: every box ticked
+    SafetyCheck --> Escalated: stop-work / facilities job
+    Repairing --> Verified: readings back to baseline
+    Escalated --> Verified
+    Verified --> RCA: why did it happen?
+    RCA --> [*]: prevention actions owned
+    Acknowledged --> Breached: resolve window missed
+    Breached --> SafetyCheck: still fix it, safely
+```
