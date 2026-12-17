@@ -280,7 +280,7 @@ left, the incident turns **at risk**, so it gets attention before it breaches an
 
 ---
 
-## 🗺️ How it's built
+## 🗺️ How it is built
 
 ```text
 rackpulse/
@@ -300,22 +300,23 @@ rackpulse/
     ├── architecture.md  # diagrams: data flow, sequence, lifecycle, decision tree
     ├── runbooks/        # disks, power, network, memory, thermal
     ├── knowledge/       # the theory behind every module, with self-checks
-    ├── hands-on-lab/    # my real, hands-on practice log
+    ├── learning-journey/# how I learned all of this, honestly
+    ├── hands-on-lab/    # my real hands-on practice log
     └── safety-culture.md
 ```
 
-Three design choices I made on purpose:
+Three choices I made on purpose:
 
-1. **Zero runtime dependencies.** A tool you need at 3am on a data hall floor should run on
-   any laptop with plain Python. No `pip install` surprises.
-2. **The diagnostics engine never peeks.** The simulator breaks things using the fault
-   catalogue; the engine has to work out what broke from the telemetry alone, like reading a
-   BMC log. That's what makes the 100% score mean something.
-3. **Thresholds are named constants**, right at the top of
-   [`diagnostics.py`](src/rackpulse/diagnostics.py), so they're easy to find, argue about and
-   tune in a code review.
+1. **Zero dependencies to run it.** A tool you need at 3am on the data hall floor should
+   work on any laptop with plain Python. No surprises from `pip install`.
+2. **The diagnostics engine does not cheat.** The simulator breaks things using the fault
+   catalogue. The engine has to work out what broke from the numbers only, like reading a
+   BMC log. That is why the 100% score means something.
+3. **Every threshold has a name** and sits at the top of
+   [`diagnostics.py`](src/rackpulse/diagnostics.py), so it is easy to find, discuss and
+   change in a code review.
 
-The full tour, with five diagrams, is in [docs/architecture.md](docs/architecture.md).
+The full tour with five diagrams is in [docs/architecture.md](docs/architecture.md).
 
 ---
 
