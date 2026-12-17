@@ -2,7 +2,7 @@
 
 ## The OSI model, the way a technician uses it
 
-You don't need to recite all seven layers. You need to know where to start looking,
+You do not need to recite all seven layers. You need to know where to start looking,
 which is almost always **at the bottom**.
 
 | Layer | Name | In the data hall | Typical check |
@@ -30,25 +30,25 @@ flowchart TB
 
 Every server plugs into the **top-of-rack (ToR)** switch in its own rack. The ToR has
 several **uplinks** to the layer above. In a **leaf-spine** design every leaf connects to
-every spine, so there are many equal paths and losing one link isn't an outage. Losing the
+every spine, so there are many equal paths and losing one link is not an outage. Losing the
 ToR itself, though, cuts off every server in the rack at once. That pattern (every host
 down in the same second) is how RackPulse spots `RACK_TOR_DOWN`.
 
 ## Optics, DACs and fibre
 
 - **Optical transceivers** (SFP28 for 25G, QSFP28 for 100G, and so on) turn electrical
-  signals into laser light carried over fibre. They're used for longer runs.
+  signals into laser light carried over fibre. They are used for longer runs.
 - **DACs** (direct attach copper) are fixed copper cables with the connectors built in.
-  They're cheap and have no laser, but they're short.
+  They are cheap and have no laser, but they are short.
 - **Rx power** is the light level the receiver sees, measured in dBm. Lower (more
   negative) means weaker. Around -40 dBm means no light at all.
 
 ## CRC errors
 
 Every Ethernet frame carries a **CRC** (cyclic redundancy check). If the frame arrives
-corrupted, the CRC doesn't match and the frame is dropped and counted. A climbing CRC
+corrupted, the CRC does not match and the frame is dropped and counted. A climbing CRC
 counter almost always means a **physical** problem: a dirty connector, a damaged cable,
-or a failing optic. Combine it with low rx power and you can be fairly sure it's dirt or
+or a failing optic. Combine it with low rx power and you can be fairly sure it is dirt or
 damage on the fibre.
 
 ## Link flapping
@@ -60,7 +60,7 @@ occasionally a firmware bug.
 ## Speed and duplex
 
 Both ends must agree on speed. A 25G port with a 10G optic plugged in will either stay
-down or come up at 10G, and that's `NIC_SPEED_MISMATCH`. Check the optic part number
+down or come up at 10G, and that is `NIC_SPEED_MISMATCH`. Check the optic part number
 before you check anything clever.
 
 ## Useful commands (Linux)
@@ -78,4 +78,4 @@ before you check anything clever.
 1. Ten servers in one rack all lost link at 02:14:07. Where do you go first, and why?
 2. CRC errors are rising and rx power is -10 dBm. What are your first three steps?
 3. Why is it safer to clean a fibre connector *every* time, even a brand new one?
-4. What's the difference between an optic and a DAC, and when would you pick each?
+4. What is the difference between an optic and a DAC, and when would you pick each?
