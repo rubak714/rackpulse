@@ -256,3 +256,61 @@ flowchart LR
     classDef cause fill:#FFF7E6,color:#232F3E,stroke:#FF9900
     style HEAD fill:#D13212,color:#FFFFFF,stroke:#7A1D0B,stroke-width:3px
 ```
+
+---
+
+## ⏱️ Severity and the SLA clock
+
+Every incident starts two timers the moment it's detected. *(Illustrative targets for the
+simulation, not any company's real internal SLAs.)*
+
+| Severity | Means | Respond within | Resolve within |
+|---|---|---|---|
+| 🔴 **SEV1** | A whole rack, or many hosts, affected right now | 5 min | 1 h |
+| 🟠 **SEV2** | One host down, or redundancy lost | 15 min | 4 h |
+| 🟡 **SEV3** | Degraded but serving; a part is getting tired | 1 h | 24 h |
+| 🔵 **SEV4** | Cosmetic or capacity only | 4 h | 72 h |
+
+The queue is sorted by **severity first**, then SLA state (breached → at risk → on track),
+then time left. A SEV1 that's on track still beats a late SEV3, because a dead rack hurts
+more people than a tired disk. When less than a quarter of the window is left, the
+incident turns **at-risk**, so it gets attention *before* it breaches, not after.
+
+---
+
+## 🗺️ How it's built
+
+```text
+rackpulse/
+├── src/rackpulse/
+│   ├── models.py        # fleet → rack → server → component, with healthy baselines
+│   ├── faults.py        # 15 fault modes: symptoms, repairs, hazards, 5 whys, fishbones
+│   ├── simulator.py     # seeded fleet + fault injection + named scenarios
+│   ├── diagnostics.py   # component rules + rack-level correlation + scoring
+│   ├── sla.py           # severities, timers, at-risk and breach logic
+│   ├── triage.py        # incidents, shift hand-over, queue order, summary
+│   ├── safety.py        # hazards, controls, PPE, and the gate
+│   ├── rca.py           # blameless Markdown reports with Mermaid fishbones
+│   ├── dashboard.py     # one-file offline HTML dashboard
+│   └── cli.py           # the `rackpulse` command
+├── tests/               # 180+ tests, including ground-truth scoring
+└── docs/
+    ├── architecture.md  # diagrams: data flow, sequence, lifecycle, decision tree
+    ├── runbooks/        # disks, power, network, memory, thermal
+    ├── knowledge/       # the theory behind every module, with self-checks
+    ├── hands-on-lab/    # my real, hands-on practice log
+    └── safety-culture.md
+```
+
+Three design choices I made on purpose:
+
+1. **Zero runtime dependencies.** A tool you need at 3am on a data hall floor should run on
+   any laptop with plain Python. No `pip install` surprises.
+2. **The diagnostics engine never peeks.** The simulator breaks things using the fault
+   catalogue; the engine has to work out what broke from the telemetry alone, like reading a
+   BMC log. That's what makes the 100% score mean something.
+3. **Thresholds are named constants**, right at the top of
+   [`diagnostics.py`](src/rackpulse/diagnostics.py), so they're easy to find, argue about and
+   tune in a code review.
+
+The full tour, with five diagrams, is in [docs/architecture.md](docs/architecture.md).
