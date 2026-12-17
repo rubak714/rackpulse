@@ -24,7 +24,7 @@ flowchart LR
   duplicate path.
 
 **The key lesson:** if a single PSU loses input, check the cord and outlet. If *every* PSU
-on the same side of a rack loses input at once, the feed is the problem, and that's a
+on the same side of a rack loses input at once, the feed is the problem, and that is a
 facilities and electrical job, not a PSU swap.
 
 ## Cooling: following the air
@@ -35,14 +35,14 @@ facilities and electrical job, not a PSU swap.
 - Racks are lined up so fronts face fronts (**cold aisle**) and backs face backs
   (**hot aisle**).
 - **Containment** (doors and roofs on one of the aisles) stops hot and cold air mixing.
-- **Blanking panels** fill empty U spaces so hot air can't sneak back through the rack.
+- **Blanking panels** fill empty U spaces so hot air cannot sneak back through the rack.
 - Cooling units (**CRAH/CRAC**) push cold air, often through a raised floor, and take hot
   air back.
 
 ### Inlet temperature versus component temperature
 
 **Inlet temperature** is the temperature of the air going *into* a server. The ASHRAE
-guidelines recommend roughly 18–27°C for most IT equipment. If inlet temperature is high,
+guidelines recommend roughly 18 to 27°C for most IT equipment. If inlet temperature is high,
 the CPUs and disks will run hot regardless of how healthy they are, and fixing them is
 pointless until the air is fixed. RackPulse checks the rack's median inlet temperature
 before it blames any CPU.
@@ -51,5 +51,5 @@ before it blames any CPU.
 
 1. Every PSU-B in rack B02 shows 0 V input. Which team do you call, and what do you *not* do?
 2. What does a missing blanking panel do to airflow, and which fault can it lead to?
-3. Explain N+1 versus 2N to a friend who isn't technical.
-4. A CPU is at 97°C. What's the first reading you check, and why?
+3. Explain N+1 versus 2N to a friend who is not technical.
+4. A CPU is at 97°C. What is the first reading you check, and why?
