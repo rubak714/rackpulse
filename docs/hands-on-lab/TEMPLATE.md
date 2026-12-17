@@ -37,7 +37,7 @@ What was I trying to do or learn?
 
 ## What went wrong (the most useful section)
 
-What surprised me, what I got wrong first, what I'd do differently.
+What surprised me, what I got wrong first, what I would do differently.
 
 ## What I learned
 
