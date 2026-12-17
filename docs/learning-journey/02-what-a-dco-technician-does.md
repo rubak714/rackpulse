@@ -7,9 +7,9 @@ is not the whole job.
 
 ## What I understand now
 
-The job ad lists four things, and each one became a part of RackPulse:
+A DCO technician role usually comes down to four things, and each one became a part of RackPulse:
 
-| The job says | What it really means | Where it lives in RackPulse |
+| The role asks for | What it really means | Where it lives in RackPulse |
 |---|---|---|
 | Diagnose hardware and network problems, then repair | Find which part failed and prove it with evidence | `diagnostics.py`, runbooks |
 | Troubleshoot within SLAs | Work on the right thing first, and in time | `sla.py`, `triage.py` |
@@ -21,7 +21,7 @@ default scenario is a night shift, and why manual handling is in the safety chec
 
 ## How I checked it
 
-I mapped every line of the job description to a module, and if a line had no module I
+I mapped every core duty of the role to a module, and if a duty had no module I
 asked myself why. That is how the safety gate got added early and not at the end.
 
 ## Still learning
