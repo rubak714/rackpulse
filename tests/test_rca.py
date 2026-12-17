@@ -11,8 +11,15 @@ def incidents_for(scenario, seed=7):
 def test_report_has_every_section():
     sc, incidents = incidents_for("quiet-shift")
     report = rca.build_report(incidents[0], sc.now)
-    for heading in ("## What happened", "## Evidence", "## Timeline", "## Five whys",
-                    "## Fishbone", "## Actions", "## Safety notes"):
+    for heading in (
+        "## What happened",
+        "## Evidence",
+        "## Timeline",
+        "## Five whys",
+        "## Fishbone",
+        "## Actions",
+        "## Safety notes",
+    ):
         assert heading in report
     assert "blameless" in report
     assert "**Root cause:**" in report

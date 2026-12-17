@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
       - run: pip install ruff
       - run: ruff check src tests
-      - run: ruff format --check src tests || echo "::notice::Formatting differs (not enforced yet)"
+      - run: ruff format --check src tests
 
   test:
     name: Tests (Python ${{ matrix.python-version }})

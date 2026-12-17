@@ -13,9 +13,7 @@ def test_healthy_fleet_has_no_findings():
     assert diagnostics.diagnose_fleet(simulator.build_fleet()) == []
 
 
-component_faults = [
-    code for code, fault in faults.CATALOG.items() if fault.kind is not None
-]
+component_faults = [code for code, fault in faults.CATALOG.items() if fault.kind is not None]
 
 
 @pytest.mark.parametrize("code", component_faults)
@@ -45,8 +43,11 @@ def test_low_rx_power_raises_crc_confidence():
 
 @pytest.mark.parametrize(
     "scenario, code",
-    [("pdu-feed-b", "RACK_PDU_FEED_LOST"), ("tor-down", "RACK_TOR_DOWN"),
-     ("hot-aisle", "RACK_HOT_AISLE")],
+    [
+        ("pdu-feed-b", "RACK_PDU_FEED_LOST"),
+        ("tor-down", "RACK_TOR_DOWN"),
+        ("hot-aisle", "RACK_HOT_AISLE"),
+    ],
 )
 def test_rack_events_are_folded_into_one_finding(scenario, code):
     sc = simulator.build_scenario(scenario, seed=4)

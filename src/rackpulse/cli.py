@@ -1,10 +1,10 @@
 """The ``rackpulse`` command line.
 
-    rackpulse scan --scenario night-shift      # what's broken, and how do we know?
-    rackpulse triage                           # what do I walk to first?
-    rackpulse safety PSU_FAILED                # what keeps me safe while I fix it?
-    rackpulse rca INC-FRA60-0001               # why did it break, really?
-    rackpulse dashboard -o out/dashboard.html  # the whole hall on one screen
+rackpulse scan --scenario night-shift      # what's broken, and how do we know?
+rackpulse triage                           # what do I walk to first?
+rackpulse safety PSU_FAILED                # what keeps me safe while I fix it?
+rackpulse rca INC-FRA60-0001               # why did it break, really?
+rackpulse dashboard -o out/dashboard.html  # the whole hall on one screen
 """
 
 from __future__ import annotations
@@ -28,11 +28,17 @@ def _load(args: argparse.Namespace):
 
 def _banner(s: Style, scenario: simulator.Scenario) -> None:
     fleet = scenario.fleet
-    print(s(f"RackPulse {__version__}", "bold", "orange"), s("·", "dim"),
-          f"{fleet.site}", s("·", "dim"),
-          f"{len(fleet.racks)} racks, {fleet.server_count} servers", s("·", "dim"),
-          f"scenario {s(scenario.name, 'cyan')} (seed {scenario.seed})", s("·", "dim"),
-          f"{scenario.now:%Y-%m-%d %H:%M}")
+    print(
+        s(f"RackPulse {__version__}", "bold", "orange"),
+        s("·", "dim"),
+        f"{fleet.site}",
+        s("·", "dim"),
+        f"{len(fleet.racks)} racks, {fleet.server_count} servers",
+        s("·", "dim"),
+        f"scenario {s(scenario.name, 'cyan')} (seed {scenario.seed})",
+        s("·", "dim"),
+        f"{scenario.now:%Y-%m-%d %H:%M}",
+    )
     print()
 
 
@@ -48,8 +54,10 @@ def cmd_scenarios(args: argparse.Namespace, s: Style) -> int:
 def cmd_faults(args: argparse.Namespace, s: Style) -> int:
     for code, fault in sorted(faults.CATALOG.items(), key=lambda kv: kv[1].severity.rank):
         scope = fault.kind.value if fault.kind else "rack"
-        print(f"  {s.severity(fault.severity.value)}  {s(code.ljust(24), 'bold')} "
-              f"{s(scope.ljust(5), 'dim')} {fault.title}")
+        print(
+            f"  {s.severity(fault.severity.value)}  {s(code.ljust(24), 'bold')} "
+            f"{s(scope.ljust(5), 'dim')} {fault.title}"
+        )
     return 0
 
 
@@ -62,8 +70,10 @@ def cmd_scan(args: argparse.Namespace, s: Style) -> int:
     print(s(f"{len(findings)} finding(s), most urgent first", "bold"))
     print()
     for f in findings:
-        print(f"{s.severity(f.severity.value)}  {s(f.code, 'bold')}  {s(f.target, 'cyan')}  "
-              f"{s(f'{f.confidence:.0%} confident', 'dim')}")
+        print(
+            f"{s.severity(f.severity.value)}  {s(f.code, 'bold')}  {s(f.target, 'cyan')}  "
+            f"{s(f'{f.confidence:.0%} confident', 'dim')}"
+        )
         print(f"      {f.fault.title}")
         for line in f.evidence:
             print(s(f"      • {line}", "dim"))
@@ -72,8 +82,10 @@ def cmd_scan(args: argparse.Namespace, s: Style) -> int:
         print()
     if args.check:
         card = diagnostics.score(findings, scenario.injected)
-        print(s("Check against ground truth:", "bold"),
-              f"precision {card.precision:.0%}, recall {card.recall:.0%}")
+        print(
+            s("Check against ground truth:", "bold"),
+            f"precision {card.precision:.0%}, recall {card.recall:.0%}",
+        )
         for miss in card.missed:
             print(s(f"  missed: {miss}", "red"))
         for fa in card.false_alarms:
@@ -93,10 +105,12 @@ def cmd_triage(args: argparse.Namespace, s: Style) -> int:
     print(s(header, "dim"))
     for n, inc in enumerate(queue, start=1):
         clock = inc.clock(now)
-        print(f"  {n:>2}  {inc.id:<15} {s.severity(inc.finding.severity.value)}  "
-              f"{s.state(clock.state.value.ljust(9))} {humanize(clock.time_left):>8}  "
-              f"{s(bar(clock.fraction_left), STATE_STYLE.get(clock.state.value, 'dim'))}  "
-              f"{inc.finding.target}")
+        print(
+            f"  {n:>2}  {inc.id:<15} {s.severity(inc.finding.severity.value)}  "
+            f"{s.state(clock.state.value.ljust(9))} {humanize(clock.time_left):>8}  "
+            f"{s(bar(clock.fraction_left), STATE_STYLE.get(clock.state.value, 'dim'))}  "
+            f"{inc.finding.target}"
+        )
     if summary.first_up:
         first = summary.first_up
         print()
@@ -138,8 +152,10 @@ def cmd_rca(args: argparse.Namespace, s: Style) -> int:
         chosen = [i for i in incidents if i.id == wanted]
         if not chosen:
             ids = ", ".join(i.id for i in incidents) or "none"
-            print(s(f"No incident {args.incident!r} in this scenario. Open incidents: {ids}",
-                    "red"), file=sys.stderr)
+            print(
+                s(f"No incident {args.incident!r} in this scenario. Open incidents: {ids}", "red"),
+                file=sys.stderr,
+            )
             return 2
     for inc in chosen:
         report = rca.build_report(inc, scenario.now)

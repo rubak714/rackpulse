@@ -36,10 +36,15 @@ def test_worst_health_wins():
 
 
 def test_server_health_is_its_worst_component():
-    server = Server("h1", "R1", 1, [
-        Component(ComponentKind.DISK, "D0", "SN1"),
-        Component(ComponentKind.PSU, "PSU-A", "SN2", health=Health.DEGRADED),
-    ])
+    server = Server(
+        "h1",
+        "R1",
+        1,
+        [
+            Component(ComponentKind.DISK, "D0", "SN1"),
+            Component(ComponentKind.PSU, "PSU-A", "SN2", health=Health.DEGRADED),
+        ],
+    )
     assert server.health is Health.DEGRADED
 
 

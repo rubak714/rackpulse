@@ -113,13 +113,18 @@ def _slot(server: Server, issues: list[str]) -> str:
     tip = f"{server.hostname} · U{server.u_position:02d}\n{label} · inlet {server.inlet_temp_c}°C"
     if issues:
         tip += "\n" + "\n".join(issues)
-    return (f'<div class="slot {health}" data-tip="{escape(tip)}">'
-            f"<span>U{server.u_position:02d}</span><span>{icon}</span></div>")
+    return (
+        f'<div class="slot {health}" data-tip="{escape(tip)}">'
+        f"<span>U{server.u_position:02d}</span><span>{icon}</span></div>"
+    )
 
 
 def _rack(rack: Rack, issues: dict[str, list[str]], rack_alerts: set[str]) -> str:
-    tor_state = "failed" if rack.tor_uplinks_up == 0 else (
-        "degraded" if rack.tor_uplinks_up < rack.tor_uplinks_total else "ok")
+    tor_state = (
+        "failed"
+        if rack.tor_uplinks_up == 0
+        else ("degraded" if rack.tor_uplinks_up < rack.tor_uplinks_total else "ok")
+    )
     colour, icon, _ = STATUS[tor_state]
     alert = " alert" if rack.rack_id in rack_alerts else ""
     tor_tip = f"Top-of-rack switch · uplinks {rack.tor_uplinks_up}/{rack.tor_uplinks_total}"
@@ -160,7 +165,10 @@ def _incident_rows(queue: list[Incident], now: datetime) -> str:
 
 
 def render(
-    fleet: Fleet, findings: list[Finding], incidents: list[Incident], now: datetime,
+    fleet: Fleet,
+    findings: list[Finding],
+    incidents: list[Incident],
+    now: datetime,
     scenario_name: str = "",
 ) -> str:
     summary = summarize(incidents, now)
@@ -208,7 +216,7 @@ def render(
   <div class="kpis">{kpi_html}</div>
   <section>
     <h2>Rack elevations</h2>
-    {''.join(rows_html)}
+    {"".join(rows_html)}
     <div class="legend">{legend}<span>Red border = rack-level incident</span></div>
   </section>
   <section>

@@ -128,7 +128,10 @@ def _jitter(symptoms: dict[str, float], rng: random.Random) -> dict[str, float]:
 
 
 def inject_component_fault(
-    server: Server, code: str, since: datetime, slot: str | None = None,
+    server: Server,
+    code: str,
+    since: datetime,
+    slot: str | None = None,
     rng: random.Random | None = None,
 ) -> InjectedFault:
     fault = faults.get(code)
@@ -200,7 +203,10 @@ COMPONENT_FAULT_WEIGHTS: dict[str, int] = {
 
 
 def inject_random_faults(
-    fleet: Fleet, count: int, rng: random.Random, now: datetime,
+    fleet: Fleet,
+    count: int,
+    rng: random.Random,
+    now: datetime,
 ) -> list[InjectedFault]:
     """Break ``count`` different servers with weighted, realistic faults."""
     servers = list(fleet.servers())
@@ -227,7 +233,9 @@ SCENARIOS: dict[str, str] = {
 
 
 def build_scenario(
-    name: str = "night-shift", seed: int = 7, now: datetime = DEFAULT_NOW,
+    name: str = "night-shift",
+    seed: int = 7,
+    now: datetime = DEFAULT_NOW,
 ) -> Scenario:
     if name not in SCENARIOS:
         raise KeyError(f"Unknown scenario {name!r}. Try one of: {', '.join(SCENARIOS)}")

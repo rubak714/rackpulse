@@ -83,17 +83,25 @@ Rule = Callable[[Component], "Verdict | None"]
 def _disk(c: Component) -> Verdict | None:
     t = c.telemetry
     if t["smart_ok"] == 0 or t["media_errors"] >= DISK_MEDIA_ERRORS_FAIL:
-        return "DISK_FAILED", 0.97, (
-            f"SMART overall status: {'PASSED' if t['smart_ok'] else 'FAILED'}",
-            f"media errors: {t['media_errors']:.0f} (fail at {DISK_MEDIA_ERRORS_FAIL})",
+        return (
+            "DISK_FAILED",
+            0.97,
+            (
+                f"SMART overall status: {'PASSED' if t['smart_ok'] else 'FAILED'}",
+                f"media errors: {t['media_errors']:.0f} (fail at {DISK_MEDIA_ERRORS_FAIL})",
+            ),
         )
     worn = t["reallocated_sectors"] >= DISK_REALLOCATED_WARN
     if worn or t["pending_sectors"] >= DISK_PENDING_WARN:
-        return "DISK_PREDICTIVE_FAIL", 0.85, (
-            f"reallocated sectors: {t['reallocated_sectors']:.0f} "
-            f"(warn at {DISK_REALLOCATED_WARN})",
-            f"pending sectors: {t['pending_sectors']:.0f} (warn at {DISK_PENDING_WARN})",
-            f"drive temperature: {t['temp_c']:.1f}°C",
+        return (
+            "DISK_PREDICTIVE_FAIL",
+            0.85,
+            (
+                f"reallocated sectors: {t['reallocated_sectors']:.0f} "
+                f"(warn at {DISK_REALLOCATED_WARN})",
+                f"pending sectors: {t['pending_sectors']:.0f} (warn at {DISK_PENDING_WARN})",
+                f"drive temperature: {t['temp_c']:.1f}°C",
+            ),
         )
     return None
 
@@ -102,14 +110,22 @@ def _psu(c: Component) -> Verdict | None:
     t = c.telemetry
     # Order matters: no input looks exactly like a dead PSU from the host's side.
     if t["input_voltage"] < PSU_MIN_INPUT_VOLTAGE:
-        return "PSU_INPUT_LOST", 0.9, (
-            f"input voltage: {t['input_voltage']:.0f} V (expected ~230 V)",
-            "PSU itself still reports a valid status: it is not being fed",
+        return (
+            "PSU_INPUT_LOST",
+            0.9,
+            (
+                f"input voltage: {t['input_voltage']:.0f} V (expected ~230 V)",
+                "PSU itself still reports a valid status: it is not being fed",
+            ),
         )
     if t["status_ok"] == 0:
-        return "PSU_FAILED", 0.93, (
-            f"input voltage present: {t['input_voltage']:.0f} V",
-            f"output: {t['output_watts']:.0f} W with status FAULT",
+        return (
+            "PSU_FAILED",
+            0.93,
+            (
+                f"input voltage present: {t['input_voltage']:.0f} V",
+                f"output: {t['output_watts']:.0f} W with status FAULT",
+            ),
         )
     return None
 
@@ -117,14 +133,22 @@ def _psu(c: Component) -> Verdict | None:
 def _nic(c: Component) -> Verdict | None:
     t = c.telemetry
     if t["link_up"] == 0:
-        return "NIC_LINK_DOWN", 0.9, (
-            "link state: DOWN",
-            f"rx optical power: {t['rx_power_dbm']:.1f} dBm",
+        return (
+            "NIC_LINK_DOWN",
+            0.9,
+            (
+                "link state: DOWN",
+                f"rx optical power: {t['rx_power_dbm']:.1f} dBm",
+            ),
         )
     if t["link_flaps_1h"] >= NIC_FLAPS_WARN_1H:
-        return "NIC_LINK_FLAP", 0.8, (
-            f"link flaps in the last hour: {t['link_flaps_1h']:.0f}",
-            f"CRC errors in the last hour: {t['crc_errors_1h']:.0f}",
+        return (
+            "NIC_LINK_FLAP",
+            0.8,
+            (
+                f"link flaps in the last hour: {t['link_flaps_1h']:.0f}",
+                f"CRC errors in the last hour: {t['crc_errors_1h']:.0f}",
+            ),
         )
     if t["crc_errors_1h"] >= NIC_CRC_WARN_1H:
         evidence = [f"CRC errors in the last hour: {t['crc_errors_1h']:.0f}"]
@@ -134,8 +158,10 @@ def _nic(c: Component) -> Verdict | None:
             confidence = 0.88
         return "NIC_CRC_ERRORS", confidence, tuple(evidence)
     if t["speed_gbps"] < t["expected_speed_gbps"]:
-        return "NIC_SPEED_MISMATCH", 0.8, (
-            f"negotiated {t['speed_gbps']:.0f}G, expected {t['expected_speed_gbps']:.0f}G",
+        return (
+            "NIC_SPEED_MISMATCH",
+            0.8,
+            (f"negotiated {t['speed_gbps']:.0f}G, expected {t['expected_speed_gbps']:.0f}G",),
         )
     return None
 
@@ -143,14 +169,22 @@ def _nic(c: Component) -> Verdict | None:
 def _dimm(c: Component) -> Verdict | None:
     t = c.telemetry
     if t["uncorrectable_ecc"] > 0:
-        return "DIMM_UNCORRECTABLE_ECC", 0.95, (
-            f"uncorrectable ECC events: {t['uncorrectable_ecc']:.0f}",
-            f"correctable ECC (24h): {t['correctable_ecc_24h']:.0f}",
+        return (
+            "DIMM_UNCORRECTABLE_ECC",
+            0.95,
+            (
+                f"uncorrectable ECC events: {t['uncorrectable_ecc']:.0f}",
+                f"correctable ECC (24h): {t['correctable_ecc_24h']:.0f}",
+            ),
         )
     if t["correctable_ecc_24h"] >= DIMM_CORRECTABLE_WARN_24H:
-        return "DIMM_CORRECTABLE_ECC", 0.8, (
-            f"correctable ECC (24h): {t['correctable_ecc_24h']:.0f} "
-            f"(warn at {DIMM_CORRECTABLE_WARN_24H})",
+        return (
+            "DIMM_CORRECTABLE_ECC",
+            0.8,
+            (
+                f"correctable ECC (24h): {t['correctable_ecc_24h']:.0f} "
+                f"(warn at {DIMM_CORRECTABLE_WARN_24H})",
+            ),
         )
     return None
 
@@ -165,9 +199,13 @@ def _fan(c: Component) -> Verdict | None:
 def _cpu(c: Component) -> Verdict | None:
     t = c.telemetry
     if t["temp_c"] >= CPU_HOT_C or t["throttle_events_1h"] >= CPU_THROTTLE_WARN_1H:
-        return "CPU_THERMAL_THROTTLE", 0.8, (
-            f"package temperature: {t['temp_c']:.1f}°C (hot at {CPU_HOT_C}°C)",
-            f"throttle events in the last hour: {t['throttle_events_1h']:.0f}",
+        return (
+            "CPU_THERMAL_THROTTLE",
+            0.8,
+            (
+                f"package temperature: {t['temp_c']:.1f}°C (hot at {CPU_HOT_C}°C)",
+                f"throttle events in the last hour: {t['throttle_events_1h']:.0f}",
+            ),
         )
     return None
 
@@ -190,15 +228,17 @@ def diagnose_server(server: Server) -> list[Finding]:
         if verdict is None:
             continue
         code, confidence, evidence = verdict
-        findings.append(Finding(
-            code=code,
-            rack_id=server.rack_id,
-            hostname=server.hostname,
-            slot=comp.slot,
-            confidence=confidence,
-            evidence=evidence,
-            detected_at=comp.alarm_since,
-        ))
+        findings.append(
+            Finding(
+                code=code,
+                rack_id=server.rack_id,
+                hostname=server.hostname,
+                slot=comp.slot,
+                confidence=confidence,
+                evidence=evidence,
+                detected_at=comp.alarm_since,
+            )
+        )
     return findings
 
 
@@ -227,46 +267,63 @@ def correlate_rack(rack: Rack, findings: list[Finding]) -> list[Finding]:
 
     def fold(code: str, members: list[Finding], confidence: float, evidence: tuple[str, ...]):
         absorbed.update(id(f) for f in members)
-        rack_findings.append(Finding(
-            code=code,
-            rack_id=rack.rack_id,
-            hostname=None,
-            slot=None,
-            confidence=confidence,
-            evidence=evidence,
-            detected_at=_earliest(members, rack.alarm_since),
-            related=tuple(sorted(f.target for f in members)),
-        ))
+        rack_findings.append(
+            Finding(
+                code=code,
+                rack_id=rack.rack_id,
+                hostname=None,
+                slot=None,
+                confidence=confidence,
+                evidence=evidence,
+                detected_at=_earliest(members, rack.alarm_since),
+                related=tuple(sorted(f.target for f in members)),
+            )
+        )
 
     # Power: the same PSU slot losing input across the rack means the feed died.
     lost = _shared_cause(rack, findings, "PSU_INPUT_LOST")
     if lost:
         slots = sorted({f.slot for f in lost})
-        fold("RACK_PDU_FEED_LOST", lost, 0.95, (
-            f"{len({f.hostname for f in lost})}/{len(rack.servers)} hosts lost input on "
-            f"{', '.join(s for s in slots if s)}",
-            "the partner PSUs are healthy and carrying double load",
-            "a whole feed failing at once points upstream: PDU or breaker",
-        ))
+        fold(
+            "RACK_PDU_FEED_LOST",
+            lost,
+            0.95,
+            (
+                f"{len({f.hostname for f in lost})}/{len(rack.servers)} hosts lost input on "
+                f"{', '.join(s for s in slots if s)}",
+                "the partner PSUs are healthy and carrying double load",
+                "a whole feed failing at once points upstream: PDU or breaker",
+            ),
+        )
 
     # Network: everyone losing link at once means the switch, not the servers.
     down = _shared_cause(rack, findings, "NIC_LINK_DOWN")
     if down or rack.tor_uplinks_up == 0:
         members = down or []
-        fold("RACK_TOR_DOWN", members, 0.93, (
-            f"ToR uplinks up: {rack.tor_uplinks_up}/{rack.tor_uplinks_total}",
-            f"{len(members)}/{len(rack.servers)} hosts lost link at the same time",
-        ))
+        fold(
+            "RACK_TOR_DOWN",
+            members,
+            0.93,
+            (
+                f"ToR uplinks up: {rack.tor_uplinks_up}/{rack.tor_uplinks_total}",
+                f"{len(members)}/{len(rack.servers)} hosts lost link at the same time",
+            ),
+        )
 
     # Cooling: if the air going *in* is hot, the servers are victims.
     inlet = statistics.median(s.inlet_temp_c for s in rack.servers) if rack.servers else 0
     if inlet >= RACK_HOT_INLET_C:
         hot = [f for f in findings if f.code == "CPU_THERMAL_THROTTLE"]
-        fold("RACK_HOT_AISLE", hot, 0.9, (
-            f"median inlet temperature {inlet:.1f}°C (alarm at {RACK_HOT_INLET_C:.0f}°C)",
-            f"{len({f.hostname for f in hot})} hosts throttling as a knock-on effect",
-            "fans already at maximum speed across the rack",
-        ))
+        fold(
+            "RACK_HOT_AISLE",
+            hot,
+            0.9,
+            (
+                f"median inlet temperature {inlet:.1f}°C (alarm at {RACK_HOT_INLET_C:.0f}°C)",
+                f"{len({f.hostname for f in hot})} hosts throttling as a knock-on effect",
+                "fans already at maximum speed across the rack",
+            ),
+        )
 
     remaining = [f for f in findings if id(f) not in absorbed]
     return rack_findings + remaining
