@@ -139,3 +139,10 @@ def test_spares_command(capsys):
     assert code == 0 and "order one" in out and "cannot be finished tonight" in out
     code, _, err = run(capsys, "spares", "--stock", "disk")
     assert code == 2 and "part=count" in err
+
+
+def test_replay_command(capsys):
+    code, out, _ = run(capsys, "replay", "--hours", "4", "--step", "60")
+    assert code == 0 and "nobody fixes anything" in out
+    assert out.count("\n  0") + out.count(":00") >= 5
+    assert "breached" in out
