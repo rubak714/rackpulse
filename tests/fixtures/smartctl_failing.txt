@@ -1,0 +1,10 @@
+smartctl 7.4 2023-08-01 r5530 [x86_64-linux-6.8.0] (local build)
+
+=== START OF READ SMART DATA SECTION ===
+SMART overall-health self-assessment test result: PASSED
+
+ID# ATTRIBUTE_NAME          FLAG     VALUE WORST THRESH TYPE      UPDATED  WHEN_FAILED RAW_VALUE
+  5 Reallocated_Sector_Ct   0x0033   088   088   010    Pre-fail  Always       -       212
+194 Temperature_Celsius     0x0022   041   052   000    Old_age   Always       -       41
+197 Current_Pending_Sector  0x0012   100   100   000    Old_age   Always       -       16
+198 Offline_Uncorrectable   0x0010   100   100   000    Old_age   Offline      -       16
