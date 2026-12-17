@@ -1,5 +1,5 @@
 name: 🐛 Bug report
-description: Something in RackPulse misbehaved. Let's find the root cause together.
+description: Something in RackPulse misbehaved. We will find the root cause together.
 labels: [bug]
 body:
   - type: markdown
