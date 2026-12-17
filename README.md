@@ -368,39 +368,40 @@ Each page ends with self-check questions. No peeking.
 
 ## 🛣️ Roadmap
 
-Things I'd love to add next. Ideas and pull requests are very welcome!
+What I want to add next. Ideas and pull requests are very welcome!
 
 - [x] Component diagnostics for disks, PSUs, NICs, DIMMs, fans and CPUs
 - [x] Rack-level correlation for power feeds, ToR switches and cooling
 - [x] SLA triage, safety gate, blameless RCA, offline dashboard
 - [ ] `BMC_UNRESPONSIVE` and `OPTIC_DOM_DRIFT` fault modes (slow failures are sneaky)
-- [ ] Replay mode: step through a shift minute by minute and watch SLA clocks tick
-- [ ] Spare-parts inventory, so triage knows when you *can't* fix something tonight
-- [ ] Import real `smartctl` and `ethtool` output so the rules can run on a real machine
-- [ ] Shift hand-over report: what's open, what's at risk, what the next shift should know
+- [ ] Replay mode: step through a shift minute by minute and watch the SLA clocks
+- [ ] Spare-parts stock, so triage knows when you *cannot* fix something tonight
+- [ ] Read real `smartctl` and `ethtool` output so the rules can run on a real machine
+- [ ] Shift hand-over report: what is open, what is at risk, what the next shift needs to know
 
 ## 🤝 Contributing
 
-Found a bug, know a failure mode I've missed, or have a better five whys? I'd genuinely love
-to hear it. Start with [CONTRIBUTING.md](CONTRIBUTING.md); there's even an issue form for
-[proposing a new fault mode](../../issues/new?template=new_fault_mode.yml).
-Please be kind: we follow a [Code of Conduct](CODE_OF_CONDUCT.md).
+Found a bug, know a failure I missed, or have a better five whys? I would really love to
+hear it. Start with [CONTRIBUTING.md](CONTRIBUTING.md). There is even an issue form for
+[suggesting a new fault](../../issues/new?template=new_fault_mode.yml).
+Please be kind, we follow a [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## 🙏 Acknowledgements
 
-- Built with help from **[Claude](https://claude.ai)** (Anthropic's AI assistant) as a pair
-  programmer: drafting code, tests and docs, which I reviewed, ran, questioned and learned from.
-- The fishbone diagram is Kaoru Ishikawa's; the five whys come from the Toyota Production
-  System. Both are still the best tools I know for turning a bad night into a better process.
-- Every data center technician who has ever written a good runbook. You're the real heroes
-  of 3am.
+- **[Claude](https://claude.ai)** (Anthropic's AI assistant) was my pair programmer and my
+  teacher on this project. It helped write code, tests and docs, and explained the data
+  center concepts I did not know yet. I reviewed it, ran it, asked a lot of questions and
+  learned from it. The full story is in [my learning journey](docs/learning-journey/README.md).
+- The fishbone diagram comes from Kaoru Ishikawa and the five whys from the Toyota
+  Production System. Still the best tools I know to turn a bad night into a better process.
+- Every data center technician who ever wrote a good runbook. You are the real heroes of 3am.
 
 ## 📄 License
 
-[MIT](LICENSE). Use it, learn from it, break it on purpose. That's what it's for.
+[MIT](LICENSE). Use it, learn from it, break it on purpose. That is what it is for.
 
 <div align="center">
 <br>
-<sub>Made with curiosity, lots of coffee ☕ and a deep respect for everyone who keeps the cloud running.<br>
+<sub>Made with curiosity, a lot of coffee ☕ and big respect for everyone who keeps the cloud running.<br>
 If this made you smile or taught you something, a ⭐ would make my day.</sub>
 </div>
