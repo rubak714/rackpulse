@@ -11,7 +11,7 @@ cause analysis so it never happens again.
 [![CI](https://github.com/rubak714/rackpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/rackpulse/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%20%E2%86%92%203.13-3776AB?logo=python&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-0aac23)
-![Tests](https://img.shields.io/badge/tests-190%2B-0aac23)
+![Tests](https://img.shields.io/badge/tests-180%2B%20passing-0aac23)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff9900)](LICENSE)
 
 [Quick start](#-quick-start-60-seconds) ·
