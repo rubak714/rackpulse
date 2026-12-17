@@ -10,7 +10,7 @@ drafts of every doc page.
 
 **What I did:**
 
-- **Chose the goal.** I picked the AWS Data Center Operations role in Frankfurt and
+- **Chose the goal.** I picked a Data Center Operations role as my target and
   decided the project had to show its core skills: hardware and network diagnosis, working
   within SLAs, root cause analysis, and safety culture.
 - **Directed the work.** I set the requirements: original diagrams, GitHub best
