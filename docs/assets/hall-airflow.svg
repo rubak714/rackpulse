@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-labelledby="t d" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
-  <title id="t">Hot aisle and cold aisle airflow in the simulated FRA60 hall</title>
+  <title id="t">Hot aisle and cold aisle airflow in the simulated data hall</title>
   <desc id="d">Two rows of racks face each other across a contained cold aisle. Cool air rises from the raised floor into the cold aisle, passes through the servers front to back, and leaves as hot air into the hot aisles, where it returns to the cooling units. A propped-open containment door lets hot air leak back, which is the RACK_HOT_AISLE fault.</desc>
   <defs>
     <marker id="cold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5b8ac2"/></marker>
