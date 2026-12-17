@@ -4,6 +4,23 @@ All notable changes to RackPulse are written down here, newest first.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 uses [semantic versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-17
+
+### Added
+- Two slow-failure faults: `OPTIC_DOM_DRIFT` and `BMC_UNRESPONSIVE`, with a BMC on every server.
+- `rackpulse explain CODE`: the full story of one fault.
+- `rackpulse forecast`: which incidents breach in the next few hours.
+- `rackpulse handover`: a shift hand-over report in Markdown.
+- `rackpulse check smart|nic FILE`: run the rules on real `smartctl` and `ethtool` output.
+- `--json` for `scan` and `triage`.
+- A learning journey, an open "how this was built" page, and a hands-on proof page.
+- Runbook for an unresponsive BMC, Makefile, Dependabot and a `py.typed` marker.
+
+### Changed
+- Bigger, clearer rack view in the dashboard, and a large workflow diagram in the README.
+- All docs rewritten in plain words, without contractions or long dashes.
+- Default night shift is now seed 253.
+
 ## [0.1.0] - 2026-12-17
 
 The first release: a full night shift, from alarm to RCA.
