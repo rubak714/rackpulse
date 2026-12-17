@@ -160,7 +160,7 @@ _register(
         ),
         hazards=("esd", "electrical"),
         five_whys=(
-            "Why is the server on one PSU? PSU-B reports failed with zero output.",
+            "Why is the server on one PSU? One of its two PSUs reports failed with zero output.",
             "Why did PSU-B fail? An internal capacitor failed after a long service life.",
             "Why so old? This PSU model is past its recommended replacement age.",
             "Why wasn't it replaced? No age-based PSU refresh is tracked for this fleet.",
@@ -536,7 +536,7 @@ _register(
         ),
         hazards=("electrical", "arc_flash"),
         five_whys=(
-            "Why did every B-side PSU lose input? PDU-B stopped supplying power.",
+            "Why did every PSU on one side lose input? That side's PDU stopped supplying power.",
             "Why? Its upstream breaker tripped.",
             "Why tripped? The rack's B-feed load exceeded the breaker rating.",
             "Why overloaded? New servers were added without updating the power budget.",
