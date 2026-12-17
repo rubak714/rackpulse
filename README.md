@@ -72,10 +72,10 @@ pip install -e .
 rackpulse triage        # what is broken tonight, and where do I go first?
 ```
 
-<p align="center"><img src="docs/assets/demo-triage.png" alt="rackpulse triage output: eight incidents sorted by severity and SLA time left, with a hot aisle in rack B04 at the top" width="820"></p>
+<p align="center"><img src="docs/assets/demo-triage.png" alt="rackpulse triage output: eight incidents sorted by severity and SLA time left, with a hot aisle in rack B03 at the top" width="820"></p>
 
-This is the default **night shift**: one emergency for a whole rack, two SLAs already
-breached, one at risk, and a few tired parts. The tool says go to rack B04 first, and it
+This is the default **night shift**: one emergency for a whole rack, four SLAs already
+breached, one at risk, and a few tired parts. The tool says go to rack B03 first, and it
 says why. (Small spoiler: the servers are fine. The air is not.)
 
 Then try the rest:
