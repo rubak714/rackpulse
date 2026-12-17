@@ -72,3 +72,21 @@ def test_forecast_lists_what_breaches_next_soonest_first():
 def test_forecast_skips_already_breached():
     late = finding("FAN_FAILED", 60 * 30, "late")
     assert triage.forecast(triage.open_incidents([late], NOW), NOW, hours=100) == []
+
+
+def test_replay_shows_breaches_as_the_clock_moves():
+    a = finding("DISK_FAILED", 60 * 3, "a")  # SEV2, about 1h left
+    incidents = triage.open_incidents([a], NOW)
+    snaps = triage.replay(incidents, NOW, hours=2, step_minutes=30)
+    assert len(snaps) == 5
+    assert snaps[0].by_state.get("breached", 0) == 0
+    assert snaps[-1].by_state == {"breached": 1}
+    went_red = [s for s in snaps if s.newly_breached]
+    assert len(went_red) == 1 and went_red[0].newly_breached == (incidents[0].id,)
+
+
+def test_replay_rejects_a_zero_step():
+    import pytest
+
+    with pytest.raises(ValueError):
+        triage.replay([], NOW, hours=1, step_minutes=0)
