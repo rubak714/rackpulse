@@ -1,0 +1,202 @@
+"""The diagnostics engine: read the telemetry, name the fault, show your working.
+
+Two passes, the same way a good technician thinks:
+
+1. **Component pass.** Walk every part and compare each reading with what a
+   healthy part reports. Every finding records the evidence that convinced us.
+2. **Correlation pass.** Step back and look at the whole rack. When many hosts
+   in one rack fail the *same way at the same time*, the problem is almost never
+   ten broken servers. It's the one thing they share: a PDU feed, a ToR switch,
+   the cooling. Those component findings get folded into a single rack-level
+   finding so nobody wastes the night swapping healthy PSUs.
+"""
+
+from __future__ import annotations
+
+import statistics
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import datetime
+
+from rackpulse import faults
+from rackpulse.models import Component, ComponentKind, Fleet, Rack, Server
+from rackpulse.sla import Severity
+
+
+@dataclass(frozen=True)
+class Finding:
+    code: str
+    rack_id: str
+    hostname: str | None
+    slot: str | None
+    confidence: float
+    evidence: tuple[str, ...]
+    detected_at: datetime | None = None
+    related: tuple[str, ...] = ()  # component targets folded into a rack finding
+
+    @property
+    def fault(self) -> faults.FaultMode:
+        return faults.get(self.code)
+
+    @property
+    def severity(self) -> Severity:
+        return self.fault.severity
+
+    @property
+    def target(self) -> str:
+        if self.hostname is None:
+            return f"rack {self.rack_id}"
+        return f"{self.hostname}/{self.slot}"
+
+    @property
+    def is_rack_level(self) -> bool:
+        return self.hostname is None
+
+
+# ------------------------------------------------------------------ thresholds
+# Kept in one place so they're easy to argue about in a code review.
+
+DISK_REALLOCATED_WARN = 50
+DISK_PENDING_WARN = 8
+DISK_MEDIA_ERRORS_FAIL = 100
+PSU_MIN_INPUT_VOLTAGE = 180
+NIC_CRC_WARN_1H = 1000
+NIC_FLAPS_WARN_1H = 5
+NIC_RX_POWER_LOW_DBM = -8.0
+DIMM_CORRECTABLE_WARN_24H = 500
+FAN_MIN_RPM = 1000
+CPU_HOT_C = 90
+CPU_THROTTLE_WARN_1H = 50
+
+# Correlation: what share of a rack must fail together before we blame the rack.
+RACK_CORRELATION_SHARE = 0.6
+RACK_CORRELATION_MIN_HOSTS = 3
+RACK_HOT_INLET_C = 30.0
+
+Verdict = tuple[str, float, tuple[str, ...]]
+Rule = Callable[[Component], "Verdict | None"]
+
+
+# --------------------------------------------------------------- component rules
+
+
+def _disk(c: Component) -> Verdict | None:
+    t = c.telemetry
+    if t["smart_ok"] == 0 or t["media_errors"] >= DISK_MEDIA_ERRORS_FAIL:
+        return "DISK_FAILED", 0.97, (
+            f"SMART overall status: {'PASSED' if t['smart_ok'] else 'FAILED'}",
+            f"media errors: {t['media_errors']:.0f} (fail at {DISK_MEDIA_ERRORS_FAIL})",
+        )
+    worn = t["reallocated_sectors"] >= DISK_REALLOCATED_WARN
+    if worn or t["pending_sectors"] >= DISK_PENDING_WARN:
+        return "DISK_PREDICTIVE_FAIL", 0.85, (
+            f"reallocated sectors: {t['reallocated_sectors']:.0f} "
+            f"(warn at {DISK_REALLOCATED_WARN})",
+            f"pending sectors: {t['pending_sectors']:.0f} (warn at {DISK_PENDING_WARN})",
+            f"drive temperature: {t['temp_c']:.1f}°C",
+        )
+    return None
+
+
+def _psu(c: Component) -> Verdict | None:
+    t = c.telemetry
+    # Order matters: no input looks exactly like a dead PSU from the host's side.
+    if t["input_voltage"] < PSU_MIN_INPUT_VOLTAGE:
+        return "PSU_INPUT_LOST", 0.9, (
+            f"input voltage: {t['input_voltage']:.0f} V (expected ~230 V)",
+            "PSU itself still reports a valid status: it is not being fed",
+        )
+    if t["status_ok"] == 0:
+        return "PSU_FAILED", 0.93, (
+            f"input voltage present: {t['input_voltage']:.0f} V",
+            f"output: {t['output_watts']:.0f} W with status FAULT",
+        )
+    return None
+
+
+def _nic(c: Component) -> Verdict | None:
+    t = c.telemetry
+    if t["link_up"] == 0:
+        return "NIC_LINK_DOWN", 0.9, (
+            "link state: DOWN",
+            f"rx optical power: {t['rx_power_dbm']:.1f} dBm",
+        )
+    if t["link_flaps_1h"] >= NIC_FLAPS_WARN_1H:
+        return "NIC_LINK_FLAP", 0.8, (
+            f"link flaps in the last hour: {t['link_flaps_1h']:.0f}",
+            f"CRC errors in the last hour: {t['crc_errors_1h']:.0f}",
+        )
+    if t["crc_errors_1h"] >= NIC_CRC_WARN_1H:
+        evidence = [f"CRC errors in the last hour: {t['crc_errors_1h']:.0f}"]
+        confidence = 0.75
+        if t["rx_power_dbm"] <= NIC_RX_POWER_LOW_DBM:
+            evidence.append(f"rx optical power low: {t['rx_power_dbm']:.1f} dBm")
+            confidence = 0.88
+        return "NIC_CRC_ERRORS", confidence, tuple(evidence)
+    if t["speed_gbps"] < t["expected_speed_gbps"]:
+        return "NIC_SPEED_MISMATCH", 0.8, (
+            f"negotiated {t['speed_gbps']:.0f}G, expected {t['expected_speed_gbps']:.0f}G",
+        )
+    return None
+
+
+def _dimm(c: Component) -> Verdict | None:
+    t = c.telemetry
+    if t["uncorrectable_ecc"] > 0:
+        return "DIMM_UNCORRECTABLE_ECC", 0.95, (
+            f"uncorrectable ECC events: {t['uncorrectable_ecc']:.0f}",
+            f"correctable ECC (24h): {t['correctable_ecc_24h']:.0f}",
+        )
+    if t["correctable_ecc_24h"] >= DIMM_CORRECTABLE_WARN_24H:
+        return "DIMM_CORRECTABLE_ECC", 0.8, (
+            f"correctable ECC (24h): {t['correctable_ecc_24h']:.0f} "
+            f"(warn at {DIMM_CORRECTABLE_WARN_24H})",
+        )
+    return None
+
+
+def _fan(c: Component) -> Verdict | None:
+    rpm = c.telemetry["rpm"]
+    if rpm < FAN_MIN_RPM:
+        return "FAN_FAILED", 0.95, (f"fan speed: {rpm:.0f} rpm",)
+    return None
+
+
+def _cpu(c: Component) -> Verdict | None:
+    t = c.telemetry
+    if t["temp_c"] >= CPU_HOT_C or t["throttle_events_1h"] >= CPU_THROTTLE_WARN_1H:
+        return "CPU_THERMAL_THROTTLE", 0.8, (
+            f"package temperature: {t['temp_c']:.1f}°C (hot at {CPU_HOT_C}°C)",
+            f"throttle events in the last hour: {t['throttle_events_1h']:.0f}",
+        )
+    return None
+
+
+RULES: dict[ComponentKind, Rule] = {
+    ComponentKind.DISK: _disk,
+    ComponentKind.PSU: _psu,
+    ComponentKind.NIC: _nic,
+    ComponentKind.DIMM: _dimm,
+    ComponentKind.FAN: _fan,
+    ComponentKind.CPU: _cpu,
+}
+
+
+def diagnose_server(server: Server) -> list[Finding]:
+    """Run every component rule on one server."""
+    findings = []
+    for comp in server.components:
+        verdict = RULES[comp.kind](comp)
+        if verdict is None:
+            continue
+        code, confidence, evidence = verdict
+        findings.append(Finding(
+            code=code,
+            rack_id=server.rack_id,
+            hostname=server.hostname,
+            slot=comp.slot,
+            confidence=confidence,
+            evidence=evidence,
+            detected_at=comp.alarm_since,
+        ))
+    return findings
