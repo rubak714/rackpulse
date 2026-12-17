@@ -4,7 +4,7 @@ I want to be open about how this project was made, because I think that is the m
 useful thing I can share.
 
 When I started RackPulse, I did not have hands-on experience in a data center. I knew some
-IT basics, but a lot of the words in the job description (PDU feeds, ToR switches, ECC
+IT basics, but a lot of data center words (PDU feeds, ToR switches, ECC
 storms, SMART counters, LOTO) were new to me or only half clear.
 
 I built this project together with **Claude**, an AI assistant, as my pair programmer and

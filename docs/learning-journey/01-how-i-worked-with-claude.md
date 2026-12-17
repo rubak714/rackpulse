@@ -20,7 +20,7 @@ How to use an AI assistant to *learn* something, and not only to get an answer t
 ## What Claude did in this project
 
 To be clear about it: Claude wrote a large part of the first version of the code, tests
-and docs, following the plan we made together around the job description. My part was
+and docs, following the plan we made together around the core duties of a DCO role. My part was
 asking for what I needed, reviewing, running, questioning, learning, and changing things
 until they made sense to me. The commits are mine because I take ownership of the result
 and I can explain it.
