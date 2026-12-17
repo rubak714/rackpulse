@@ -1,0 +1,6 @@
+Settings for eth0:
+	Supported ports: [ FIBRE ]
+	Speed: 10000Mb/s
+	Duplex: Full
+	Port: FIBRE
+	Link detected: yes

@@ -1,0 +1,7 @@
+NIC statistics:
+     rx_packets: 918273645
+     tx_packets: 873625110
+     rx_bytes: 1203948572910
+     rx_crc_errors: 5874
+     rx_errors: 5874
+     tx_errors: 0
