@@ -45,7 +45,7 @@
       <rect width="170" height="70" rx="8" fill="#1b2633" stroke="#3a4b60"/>
       <rect x="10" y="12" width="32" height="46" rx="3" fill="#2a3644"/><rect x="48" y="12" width="32" height="46" rx="3" fill="#2a3644"/>
       <rect x="86" y="12" width="32" height="46" rx="3" fill="#2a3644"/><rect x="124" y="12" width="32" height="46" rx="3" fill="#fbb315"/>
-      <text x="0" y="88" fill="#eef2f6" font-weight="600">Disks D0–D3</text>
+      <text x="0" y="88" fill="#eef2f6" font-weight="600">Disks D0 to D3</text>
       <text x="0" y="104" fill="#9aa8b6" font-size="10.5">DISK_PREDICTIVE_FAIL</text><text x="0" y="118" fill="#9aa8b6" font-size="10.5">DISK_FAILED</text>
     </g>
     <!-- PSUs -->
@@ -80,7 +80,7 @@
       <g fill="none" stroke="#9aa8b6" stroke-width="2">
         <circle cx="40" cy="23" r="15"/><circle cx="130" cy="23" r="15"/><circle cx="220" cy="23" r="15"/><circle cx="310" cy="23" r="15"/>
       </g>
-      <text x="0" y="64" fill="#eef2f6" font-weight="600">Fans FAN1–FAN4 <tspan fill="#9aa8b6" font-weight="400" font-size="10.5">· FAN_FAILED</tspan></text>
+      <text x="0" y="64" fill="#eef2f6" font-weight="600">Fans FAN1 to FAN4 <tspan fill="#9aa8b6" font-weight="400" font-size="10.5">· FAN_FAILED</tspan></text>
     </g>
   </g>
   <!-- airflow -->
