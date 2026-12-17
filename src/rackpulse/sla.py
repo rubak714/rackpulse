@@ -1,0 +1,112 @@
+"""Severity levels and the SLA clock.
+
+Every incident starts two timers the moment it's detected: one for *responding*
+(someone owns it and is on the way) and one for *resolving* (the customer impact
+is gone). The numbers below are illustrative targets for a simulated site, not
+any real company's internal SLAs, but the shape is the same everywhere: the
+bigger the blast radius, the shorter the fuse.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from enum import Enum
+
+
+class Severity(str, Enum):
+    SEV1 = "SEV1"  # Many hosts or a whole rack down, customers feel it now
+    SEV2 = "SEV2"  # One host down or redundancy lost, one more failure hurts
+    SEV3 = "SEV3"  # Degraded but serving; a part is telling us it's tired
+    SEV4 = "SEV4"  # Cosmetic or capacity-only; fix on the next planned visit
+
+    @property
+    def rank(self) -> int:
+        """Lower rank means more urgent."""
+        return int(self.value[-1])
+
+
+@dataclass(frozen=True)
+class SlaPolicy:
+    respond_within: timedelta
+    resolve_within: timedelta
+
+
+DEFAULT_POLICY: dict[Severity, SlaPolicy] = {
+    Severity.SEV1: SlaPolicy(timedelta(minutes=5), timedelta(hours=1)),
+    Severity.SEV2: SlaPolicy(timedelta(minutes=15), timedelta(hours=4)),
+    Severity.SEV3: SlaPolicy(timedelta(hours=1), timedelta(hours=24)),
+    Severity.SEV4: SlaPolicy(timedelta(hours=4), timedelta(hours=72)),
+}
+
+# When less than this share of the resolve window is left, we shout early.
+AT_RISK_FRACTION = 0.25
+
+
+class SlaState(str, Enum):
+    ON_TRACK = "on-track"
+    AT_RISK = "at-risk"
+    BREACHED = "breached"
+    MET = "met"
+
+
+@dataclass(frozen=True)
+class SlaClock:
+    """A snapshot of one incident's timers at a given moment."""
+
+    severity: Severity
+    opened_at: datetime
+    now: datetime
+    acknowledged_at: datetime | None = None
+    resolved_at: datetime | None = None
+    policy: SlaPolicy | None = None
+
+    @property
+    def _policy(self) -> SlaPolicy:
+        return self.policy or DEFAULT_POLICY[self.severity]
+
+    @property
+    def respond_deadline(self) -> datetime:
+        return self.opened_at + self._policy.respond_within
+
+    @property
+    def resolve_deadline(self) -> datetime:
+        return self.opened_at + self._policy.resolve_within
+
+    @property
+    def time_left(self) -> timedelta:
+        """Time left on the resolve timer (negative once breached)."""
+        end = self.resolved_at or self.now
+        return self.resolve_deadline - end
+
+    @property
+    def response_breached(self) -> bool:
+        responded = self.acknowledged_at or self.now
+        return responded > self.respond_deadline
+
+    @property
+    def fraction_left(self) -> float:
+        window = self._policy.resolve_within.total_seconds()
+        return max(0.0, self.time_left.total_seconds() / window)
+
+    @property
+    def state(self) -> SlaState:
+        if self.resolved_at is not None:
+            return SlaState.MET if self.resolved_at <= self.resolve_deadline else SlaState.BREACHED
+        if self.time_left.total_seconds() < 0 or self.response_breached:
+            return SlaState.BREACHED
+        if self.fraction_left < AT_RISK_FRACTION:
+            return SlaState.AT_RISK
+        return SlaState.ON_TRACK
+
+
+def humanize(delta: timedelta) -> str:
+    """Render a duration the way you'd say it out loud: '2h 05m', '-14m'."""
+    seconds = int(delta.total_seconds())
+    sign = "-" if seconds < 0 else ""
+    seconds = abs(seconds)
+    hours, rem = divmod(seconds, 3600)
+    minutes = rem // 60
+    if hours:
+        return f"{sign}{hours}h {minutes:02d}m"
+    return f"{sign}{minutes}m"
