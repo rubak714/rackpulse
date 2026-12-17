@@ -50,6 +50,34 @@ def cmd_faults(args: argparse.Namespace, s: Style) -> int:
     return 0
 
 
+def cmd_scan(args: argparse.Namespace, s: Style) -> int:
+    scenario, findings, _ = _load(args)
+    _banner(s, scenario)
+    if not findings:
+        print(s("✔ Every part in the hall is healthy.", "green", "bold"))
+        return 0
+    print(s(f"{len(findings)} finding(s), most urgent first", "bold"))
+    print()
+    for f in findings:
+        print(f"{s.severity(f.severity.value)}  {s(f.code, 'bold')}  {s(f.target, 'cyan')}  "
+              f"{s(f'{f.confidence:.0%} confident', 'dim')}")
+        print(f"      {f.fault.title}")
+        for line in f.evidence:
+            print(s(f"      • {line}", "dim"))
+        if f.related:
+            print(s(f"      • folded {len(f.related)} component alarms into this one", "dim"))
+        print()
+    if args.check:
+        card = diagnostics.score(findings, scenario.injected)
+        print(s("Check against ground truth:", "bold"),
+              f"precision {card.precision:.0%}, recall {card.recall:.0%}")
+        for miss in card.missed:
+            print(s(f"  missed: {miss}", "red"))
+        for fa in card.false_alarms:
+            print(s(f"  false alarm: {fa}", "yellow"))
+    return 0
+
+
 # ------------------------------------------------------------------------ parser
 
 
@@ -59,16 +87,24 @@ def build_parser() -> argparse.ArgumentParser:
         description="Diagnose, triage, fix safely and learn why: a DCO toolkit.",
     )
     parser.add_argument("--version", action="version", version=f"rackpulse {__version__}")
-    parser.add_argument("--no-color", action="store_true", help="plain output, no ANSI colours")
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--no-color", action="store_true", help="plain output, no ANSI colours")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    def command(name: str, help: str) -> argparse.ArgumentParser:
+        # Every command understands --no-color, wherever you type it.
+        return sub.add_parser(name, help=help, parents=[common])
 
     def scenario_args(p: argparse.ArgumentParser) -> argparse.ArgumentParser:
         p.add_argument("--scenario", default="night-shift", choices=list(simulator.SCENARIOS))
         p.add_argument("--seed", type=int, default=7, help="same seed, same broken parts")
         return p
 
-    sub.add_parser("scenarios", help="list practice scenarios").set_defaults(fn=cmd_scenarios)
-    sub.add_parser("faults", help="list the fault catalogue").set_defaults(fn=cmd_faults)
+    command("scenarios", "list practice scenarios").set_defaults(fn=cmd_scenarios)
+    command("faults", "list the fault catalogue").set_defaults(fn=cmd_faults)
+    scan = scenario_args(command("scan", "diagnose every part in the hall"))
+    scan.add_argument("--check", action="store_true", help="score against the ground truth")
+    scan.set_defaults(fn=cmd_scan)
     return parser
 
 
