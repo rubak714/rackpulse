@@ -37,3 +37,9 @@ def test_quiet_handover():
     md = handover.build_handover([], simulator.DEFAULT_NOW)
     assert "All quiet" in md
     assert md.count("_None._") == 3
+
+
+def test_handover_lists_missing_parts():
+    _, md = report(seed=253)
+    assert "## Parts" in md
+    assert "order one" in md
