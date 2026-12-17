@@ -52,19 +52,33 @@ main { padding:8px 32px 40px; display:grid; gap:24px; }
 section { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
 section h2 { margin:0 0 14px; font-size:15px; color:var(--muted); font-weight:600;
              text-transform:uppercase; letter-spacing:.8px; }
-.row { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:16px; align-items:flex-end; }
-.row-label { width:52px; color:var(--muted); font-weight:600; align-self:center; }
-.rack { width:112px; border:2px solid var(--line); border-radius:8px; padding:6px; background:#111a23; }
-.rack.alert { border-color:#dc3c3d; box-shadow:0 0 0 3px rgba(220,60,61,.18); }
-.rack h3 { margin:0 0 6px; font-size:12px; display:flex; justify-content:space-between; }
-.tor { height:14px; border-radius:3px; margin-bottom:4px; font-size:10px; line-height:14px;
-       text-align:center; color:#0b0b0b; font-weight:700; }
-.slot { height:16px; border-radius:3px; margin-top:2px; font-size:10px; line-height:16px;
-        padding:0 5px; display:flex; justify-content:space-between; color:#0b0b0b;
-        font-weight:600; cursor:default; }
-.slot.ok { background:rgba(10,172,35,.22); color:var(--ink); }
+.row { display:grid; grid-template-columns:64px repeat(4, minmax(170px, 1fr)); gap:16px;
+       margin-bottom:20px; align-items:stretch; }
+.row-label { color:var(--muted); font-weight:700; align-self:center; font-size:13px;
+             writing-mode:vertical-rl; transform:rotate(180deg); letter-spacing:2px;
+             text-align:center; justify-self:center; }
+.rack { border:2px solid #34455a; border-radius:12px; padding:10px 10px 12px;
+        background:linear-gradient(180deg, #1a2532 0%, #10171f 100%);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 6px 18px rgba(0,0,0,.35); }
+.rack.alert { border-color:#dc3c3d; box-shadow:0 0 0 4px rgba(220,60,61,.20), 0 6px 18px rgba(0,0,0,.35); }
+.rack h3 { margin:0 0 8px; font-size:15px; display:flex; justify-content:space-between;
+           align-items:center; letter-spacing:.5px; }
+.pill { font-size:11px; font-weight:700; padding:2px 8px; border-radius:20px; color:#0b0b0b; }
+.tor { height:22px; border-radius:5px; margin-bottom:6px; font-size:11px; line-height:22px;
+       text-align:center; color:#0b0b0b; font-weight:800; letter-spacing:.4px; }
+.slot { height:24px; border-radius:5px; margin-top:4px; font-size:11.5px; line-height:24px;
+        padding:0 8px; display:flex; gap:8px; align-items:center; color:#0b0b0b;
+        font-weight:600; cursor:default; border:1px solid rgba(255,255,255,.04); }
+.slot .u { font-variant-numeric:tabular-nums; min-width:28px; }
+.slot .what { flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:10.5px;
+              font-weight:700; }
+.slot .led { width:7px; height:7px; border-radius:50%; background:#0aac23; box-shadow:0 0 6px #0aac23; }
+.slot.ok { background:#15241d; color:#cfe8d5; }
 .slot.degraded { background:#fbb315; }
+.slot.degraded .led { background:#0b0b0b; box-shadow:none; }
 .slot.failed { background:#dc3c3d; color:#fff; }
+.slot.failed .led { background:#fff; box-shadow:0 0 6px #fff; }
+.slot:hover { outline:2px solid #ff9900; }
 .legend { display:flex; gap:18px; color:var(--muted); font-size:12px; margin-top:4px; }
 .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px;
             vertical-align:-2px; }
@@ -113,9 +127,11 @@ def _slot(server: Server, issues: list[str]) -> str:
     tip = f"{server.hostname} · U{server.u_position:02d}\n{label} · inlet {server.inlet_temp_c}°C"
     if issues:
         tip += "\n" + "\n".join(issues)
+    what = issues[0].split(" (")[0].replace(": ", " · ") if issues else ""
     return (
         f'<div class="slot {health}" data-tip="{escape(tip)}">'
-        f"<span>U{server.u_position:02d}</span><span>{icon}</span></div>"
+        f'<span class="led"></span><span class="u">U{server.u_position:02d}</span>'
+        f'<span class="what">{escape(what)}</span><span>{icon}</span></div>'
     )
 
 
@@ -135,7 +151,8 @@ def _rack(rack: Rack, issues: dict[str, list[str]], rack_alerts: set[str]) -> st
     )
     return (
         f'<div class="rack{alert}"><h3><span>{escape(rack.rack_id)}</span>'
-        f'<span class="muted">{STATUS[rack.health.value][1]}</span></h3>'
+        f'<span class="pill" style="background:{STATUS[rack.health.value][0]}">'
+        f"{STATUS[rack.health.value][1]} {STATUS[rack.health.value][2]}</span></h3>"
         f'<div class="tor" style="background:{colour}" data-tip="{escape(tor_tip)}">'
         f"ToR {icon}</div>{slots}</div>"
     )
