@@ -1,0 +1,40 @@
+name: 🐛 Bug report
+description: Something in RackPulse misbehaved. Let's find the root cause together.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this! A good bug report is a mini RCA:
+        what you saw, what you expected, and how to make it happen again.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      placeholder: "rackpulse scan --scenario hot-aisle flagged every CPU separately instead of the rack"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Exact command (with --seed)
+      description: The seed makes the fleet reproducible, so please include it.
+      placeholder: rackpulse scan --scenario night-shift --seed 7 --check
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and Python
+      placeholder: rackpulse 0.1.0 on Python 3.12
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or traceback
+      render: shell

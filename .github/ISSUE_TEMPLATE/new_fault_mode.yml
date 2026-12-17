@@ -1,0 +1,39 @@
+name: 🔧 New fault mode
+description: Teach RackPulse a new way that hardware breaks.
+labels: [fault-catalogue, enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every fault in the catalogue needs the full story. If you've seen this one on a real
+        data hall floor, your experience is exactly what we're after.
+  - type: input
+    id: title
+    attributes:
+      label: Fault title
+      placeholder: "BMC unresponsive: host healthy but out-of-band management lost"
+    validations:
+      required: true
+  - type: textarea
+    id: symptoms
+    attributes:
+      label: Symptoms (what the telemetry shows)
+    validations:
+      required: true
+  - type: textarea
+    id: repair
+    attributes:
+      label: Repair steps, in order
+    validations:
+      required: true
+  - type: textarea
+    id: hazards
+    attributes:
+      label: Safety hazards while repairing it
+      description: ESD, electrical, laser, hot surfaces, manual handling...
+    validations:
+      required: true
+  - type: textarea
+    id: whys
+    attributes:
+      label: A typical five whys
