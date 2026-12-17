@@ -88,3 +88,13 @@ def test_scorecard_counts_misses_and_false_alarms():
     card = diagnostics.score([], sc.injected)
     assert card.recall == 0.0 and card.precision == 1.0
     assert len(card.missed) == len(sc.injected)
+
+
+def test_finding_to_dict_is_json_ready():
+    import json
+
+    sc = simulator.build_scenario("pdu-feed-b", seed=2)
+    data = diagnostics.diagnose_fleet(sc.fleet)[0].to_dict()
+    assert json.loads(json.dumps(data)) == data
+    assert data["severity"] == "SEV1" and data["hostname"] is None
+    assert len(data["related"]) == 10
