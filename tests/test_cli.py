@@ -93,3 +93,10 @@ def test_triage_json_keeps_queue_order(capsys):
     ranks = [int(i["finding"]["severity"][-1]) for i in queue]
     assert ranks == sorted(ranks)
     assert {"id", "sla_state", "seconds_left"} <= set(queue[0])
+
+
+def test_forecast_command(capsys):
+    code, out, _ = run(capsys, "forecast", "--hours", "6")
+    assert code == 0 and "breaches at" in out
+    _, out, _ = run(capsys, "forecast", "--scenario", "quiet-shift", "--hours", "0.01")
+    assert "Nothing breaches" in out
