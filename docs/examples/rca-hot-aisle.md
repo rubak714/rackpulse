@@ -1,4 +1,4 @@
-# RCA INC-FRA60-0008: Rack-wide high inlet temperature: cooling or containment problem
+# RCA INC-DC01-0008: Rack-wide high inlet temperature: cooling or containment problem
 
 > This is a blameless review. People acted on the information and tools they had; the actions below fix systems and processes, not individuals.
 
@@ -19,26 +19,26 @@ This is a shared-cause event: **20 component alarms** in the rack were folded in
 
 <details><summary>Affected components</summary>
 
-- `fra60-b03-u02/CPU0`
-- `fra60-b03-u02/CPU1`
-- `fra60-b03-u06/CPU0`
-- `fra60-b03-u06/CPU1`
-- `fra60-b03-u10/CPU0`
-- `fra60-b03-u10/CPU1`
-- `fra60-b03-u14/CPU0`
-- `fra60-b03-u14/CPU1`
-- `fra60-b03-u18/CPU0`
-- `fra60-b03-u18/CPU1`
-- `fra60-b03-u22/CPU0`
-- `fra60-b03-u22/CPU1`
-- `fra60-b03-u26/CPU0`
-- `fra60-b03-u26/CPU1`
-- `fra60-b03-u30/CPU0`
-- `fra60-b03-u30/CPU1`
-- `fra60-b03-u34/CPU0`
-- `fra60-b03-u34/CPU1`
-- `fra60-b03-u38/CPU0`
-- `fra60-b03-u38/CPU1`
+- `dc01-b03-u02/CPU0`
+- `dc01-b03-u02/CPU1`
+- `dc01-b03-u06/CPU0`
+- `dc01-b03-u06/CPU1`
+- `dc01-b03-u10/CPU0`
+- `dc01-b03-u10/CPU1`
+- `dc01-b03-u14/CPU0`
+- `dc01-b03-u14/CPU1`
+- `dc01-b03-u18/CPU0`
+- `dc01-b03-u18/CPU1`
+- `dc01-b03-u22/CPU0`
+- `dc01-b03-u22/CPU1`
+- `dc01-b03-u26/CPU0`
+- `dc01-b03-u26/CPU1`
+- `dc01-b03-u30/CPU0`
+- `dc01-b03-u30/CPU1`
+- `dc01-b03-u34/CPU0`
+- `dc01-b03-u34/CPU1`
+- `dc01-b03-u38/CPU0`
+- `dc01-b03-u38/CPU1`
 
 </details>
 

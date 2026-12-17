@@ -1,11 +1,11 @@
-# RCA INC-FRA60-0007: PSU has no input power: suspect cord, PDU outlet or upstream feed
+# RCA INC-DC01-0007: PSU has no input power: suspect cord, PDU outlet or upstream feed
 
 > This is a blameless review. People acted on the information and tools they had; the actions below fix systems and processes, not individuals.
 
 | | |
 |---|---|
 | **Severity** | SEV2 |
-| **Where** | fra60-a01-u34/PSU-A (rack A01) |
+| **Where** | dc01-a01-u34/PSU-A (rack A01) |
 | **Detected** | 2026-12-16 23:24 |
 | **SLA** | at-risk, 24m left on the resolve timer |
 | **Diagnosis confidence** | 90% |
@@ -13,7 +13,7 @@
 
 ## What happened
 
-PSU has no input power: suspect cord, PDU outlet or upstream feed. Diagnostics flagged **fra60-a01-u34/PSU-A** with fault code `PSU_INPUT_LOST`.
+PSU has no input power: suspect cord, PDU outlet or upstream feed. Diagnostics flagged **dc01-a01-u34/PSU-A** with fault code `PSU_INPUT_LOST`.
 
 ## Evidence
 
