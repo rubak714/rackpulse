@@ -3,7 +3,7 @@
 rackpulse scan --scenario night-shift      # what is broken, and how do we know?
 rackpulse triage                           # where do I go first?
 rackpulse safety PSU_FAILED                # what keeps me safe while I fix it?
-rackpulse rca INC-FRA60-0001               # why did it break?
+rackpulse rca INC-DC01-0001               # why did it break?
 rackpulse dashboard -o out/dashboard.html  # the whole hall on one screen
 """
 
@@ -323,7 +323,7 @@ def build_parser() -> argparse.ArgumentParser:
     safety.add_argument("--markdown", metavar="FILE", help="also save it as a Markdown checklist")
     safety.set_defaults(fn=cmd_safety)
     rca_cmd = scenario_args(command("rca", "write a root cause analysis report"))
-    rca_cmd.add_argument("incident", nargs="?", help="incident id, e.g. INC-FRA60-0001")
+    rca_cmd.add_argument("incident", nargs="?", help="incident id, e.g. INC-DC01-0001")
     rca_cmd.add_argument("--all", action="store_true", help="one report per open incident")
     rca_cmd.add_argument("-o", "--out", metavar="DIR", help="write reports into DIR")
     rca_cmd.set_defaults(fn=cmd_rca)

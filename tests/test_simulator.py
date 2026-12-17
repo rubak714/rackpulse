@@ -11,7 +11,7 @@ def test_fleet_shape_and_naming():
     assert [r.rack_id for r in fleet.racks] == ["A01", "A02", "B01", "B02"]
     assert fleet.server_count == 12
     first = fleet.racks[0].servers[0]
-    assert first.hostname == "fra60-a01-u02"
+    assert first.hostname == "dc01-a01-u02"
     assert len(first.by_kind(ComponentKind.PSU)) == 2
 
 

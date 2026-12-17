@@ -59,7 +59,7 @@ def _serial(rng: random.Random, prefix: str) -> str:
 
 
 def build_fleet(
-    site: str = "FRA60",
+    site: str = "DC01",
     rows: str = "AB",
     racks_per_row: int = 4,
     servers_per_rack: int = 10,

@@ -35,7 +35,7 @@ def _table(incidents: list[Incident], now: datetime) -> list[str]:
 def build_handover(
     incidents: list[Incident],
     now: datetime,
-    site: str = "FRA60",
+    site: str = "DC01",
     outgoing: str = "Outgoing shift",
     horizon_hours: float = 4,
 ) -> str:

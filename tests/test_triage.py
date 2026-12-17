@@ -13,7 +13,7 @@ def finding(code, minutes_ago, host="h1"):
 
 def test_one_incident_per_finding_with_stable_ids():
     incidents = triage.open_incidents([finding("FAN_FAILED", 5), finding("DISK_FAILED", 50)], NOW)
-    assert [i.id for i in incidents] == ["INC-FRA60-0001", "INC-FRA60-0002"]
+    assert [i.id for i in incidents] == ["INC-DC01-0001", "INC-DC01-0002"]
     # Oldest detection gets the lowest number.
     assert incidents[0].finding.code == "DISK_FAILED"
 

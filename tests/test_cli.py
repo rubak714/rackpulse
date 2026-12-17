@@ -36,8 +36,8 @@ def test_safety_checklist_can_be_saved(capsys, tmp_path):
 
 
 def test_rca_for_one_incident_and_for_all(capsys, tmp_path):
-    code, out, _ = run(capsys, "rca", "INC-FRA60-0001", "--scenario", "hot-aisle")
-    assert code == 0 and out.startswith("# RCA INC-FRA60-0001")
+    code, out, _ = run(capsys, "rca", "INC-DC01-0001", "--scenario", "hot-aisle")
+    assert code == 0 and out.startswith("# RCA INC-DC01-0001")
     code, out, _ = run(capsys, "rca", "--all", "-o", str(tmp_path), "--scenario", "quiet-shift")
     assert code == 0
     assert len(list(tmp_path.glob("INC-*.md"))) == 3

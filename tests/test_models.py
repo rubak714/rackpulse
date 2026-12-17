@@ -57,7 +57,7 @@ def test_rack_health_counts_tor_uplinks():
 
 def test_fleet_lookups():
     server = Server("h1", "R1", 1)
-    fleet = Fleet("FRA60", [Rack("R1", "A", [server])])
+    fleet = Fleet("DC01", [Rack("R1", "A", [server])])
     assert fleet.server("h1") is server
     assert fleet.rack("R1").servers == [server]
     assert fleet.server_count == 1

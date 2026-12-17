@@ -57,7 +57,7 @@ class Incident:
 def open_incidents(
     findings: list[Finding],
     now: datetime,
-    site: str = "FRA60",
+    site: str = "DC01",
     auto_acknowledge: bool = True,
 ) -> list[Incident]:
     """Open one incident per finding.
