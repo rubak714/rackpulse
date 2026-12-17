@@ -199,3 +199,60 @@ Want the engine's answer for a whole hall?
 ```bash
 rackpulse scan --scenario hot-aisle --seed 5 --check
 ```
+
+---
+
+## 🦺 Safety first (and second, and third)
+
+No repair can start until its safety checklist is fully ticked. That's not a guideline in
+the docs; it's [enforced in code](src/rackpulse/safety.py):
+
+```python
+gate = SafetyGate.for_fault("PSU_FAILED")
+gate.require_cleared()
+# SafetyGateError: Repair for PSU_FAILED is blocked: 11 safety item(s) still open.
+```
+
+Every checklist is built from the fault's real hazards, on top of four checks that apply
+to every single job. The fourth one is my favourite:
+
+> **Stop-work authority:** if anything feels unsafe, stop and escalate. Nobody will mind.
+
+Read more in [Safety culture](docs/safety-culture.md): the hazard map, the hierarchy of
+controls in data hall terms, and why near misses are the cheapest lessons there are.
+
+---
+
+## 📝 Root cause analysis, the blameless way
+
+Fixing the box is tonight's job. Fixing the *reason* is this week's.
+
+```bash
+rackpulse rca INC-FRA60-0008 -o out/rca     # one incident
+rackpulse rca --all -o out/rca              # every open incident
+```
+
+Every report contains: what happened, the evidence, a timeline, **five whys**, a **fishbone
+diagram** that renders right here on GitHub, repair steps, prevention actions with owners,
+and safety notes. Have a look at a real one:
+
+- 🌡️ [Hot aisle in rack B04](docs/examples/rca-hot-aisle.md) (rack-level, 20 alarms folded into one)
+- 🔌 [A failed power supply](docs/examples/rca-psu-failed.md) (single component, SLA at risk)
+
+A taste of the fishbone for a hot aisle:
+
+```mermaid
+flowchart LR
+    HEAD(["Rack-wide high inlet temperature"])
+    BEq["Equipment"]:::bone --> HEAD
+    BEn["Environment"]:::bone --> HEAD
+    BMe["Method"]:::bone --> HEAD
+    BPe["People"]:::bone --> HEAD
+    c1["CRAH unit fault"]:::cause --> BEq
+    c2["Hot air recirculation"]:::cause --> BEn
+    c3["No delivery checklist<br/>for contained aisles"]:::cause --> BMe
+    c4["Door propped open"]:::cause --> BPe
+    classDef bone fill:#232F3E,color:#FFFFFF,stroke:#FF9900,stroke-width:2px
+    classDef cause fill:#FFF7E6,color:#232F3E,stroke:#FF9900
+    style HEAD fill:#D13212,color:#FFFFFF,stroke:#7A1D0B,stroke-width:3px
+```
