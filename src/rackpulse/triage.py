@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from rackpulse.diagnostics import Finding
 from rackpulse.sla import DEFAULT_POLICY, SlaClock, SlaState
@@ -124,3 +124,20 @@ def summarize(incidents: list[Incident], now: datetime) -> ShiftSummary:
         by_state=dict(Counter(i.clock(now).state.value for i in queue)),
         first_up=queue[0] if queue else None,
     )
+
+
+def forecast(incidents: list[Incident], now: datetime, hours: float) -> list[Incident]:
+    """Incidents that will breach within ``hours`` if nobody resolves them.
+
+    Good for the start of a shift: what turns red before my break if I do nothing?
+    Already breached incidents are left out, they are in the queue anyway.
+    """
+    horizon = timedelta(hours=hours)
+    soon = []
+    for inc in triage(incidents, now):
+        clock = inc.clock(now)
+        if clock.state is SlaState.BREACHED:
+            continue
+        if clock.time_left <= horizon:
+            soon.append(inc)
+    return sorted(soon, key=lambda i: i.clock(now).time_left)
