@@ -1,10 +1,9 @@
 """Severity levels and the SLA clock.
 
-Every incident starts two timers the moment it's detected: one for *responding*
-(someone owns it and is on the way) and one for *resolving* (the customer impact
-is gone). The numbers below are illustrative targets for a simulated site, not
-any real company's internal SLAs, but the shape is the same everywhere: the
-bigger the blast radius, the shorter the fuse.
+Every incident starts two timers when it is detected: one to respond (someone
+owns it and is on the way) and one to resolve (the customer impact is gone).
+The numbers are example targets for a simulated site, not any real company's
+SLAs. The idea is the same everywhere though: bigger impact, shorter deadline.
 """
 
 from __future__ import annotations
@@ -17,7 +16,7 @@ from enum import Enum
 class Severity(str, Enum):
     SEV1 = "SEV1"  # Many hosts or a whole rack down, customers feel it now
     SEV2 = "SEV2"  # One host down or redundancy lost, one more failure hurts
-    SEV3 = "SEV3"  # Degraded but serving; a part is telling us it's tired
+    SEV3 = "SEV3"  # Degraded but serving; a part is telling us it is tired
     SEV4 = "SEV4"  # Cosmetic or capacity-only; fix on the next planned visit
 
     @property
@@ -101,7 +100,7 @@ class SlaClock:
 
 
 def humanize(delta: timedelta) -> str:
-    """Render a duration the way you'd say it out loud: '2h 05m', '-14m'."""
+    """Render a duration the way you would say it out loud: '2h 05m', '-14m'."""
     seconds = int(delta.total_seconds())
     sign = "-" if seconds < 0 else ""
     seconds = abs(seconds)
