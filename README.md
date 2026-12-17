@@ -100,18 +100,7 @@ Add `--json` to `scan` or `triage` if you want to feed the results into another 
 RackPulse follows a fault the same way a technician does: **notice it, understand it,
 decide how urgent it is, fix it safely, learn from it.**
 
-```mermaid
-flowchart LR
-    A["🏭 Simulate<br/>80 servers, 8 racks,<br/>17 fault modes"] --> B["🔍 Diagnose<br/>from telemetry only"]
-    B --> C["🧩 Correlate<br/>10 alarms → 1 cause"]
-    C --> D["⏱️ Triage<br/>severity + SLA clock"]
-    D --> E["🦺 Safety gate<br/>no ticks, no repair"]
-    E --> F["🔧 Repair<br/>runbook steps"]
-    F --> G["📝 RCA<br/>5 whys + fishbone"]
-    G -. "prevention actions" .-> A
-    style E fill:#14261a,stroke:#0aac23,color:#eef2f6
-    style C fill:#2b2410,stroke:#fbb315,color:#eef2f6
-```
+<p align="center"><img src="docs/assets/workflow.svg" alt="Seven steps from alarm to lesson: simulate, diagnose, correlate, triage, safety gate, repair, learn with an RCA, and prevention actions loop back" width="100%"></p>
 
 | What | In practice | Where |
 |---|---|---|
