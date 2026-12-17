@@ -13,7 +13,8 @@ the date, the steps, photos and what I learned. Nothing goes in here that did no
 2. Copy [`TEMPLATE.md`](TEMPLATE.md) to `entries/YYYY-MM-DD-short-name.md`.
 3. Do the job, **safely**, taking photos as you go (into `photos/`).
 4. Fill in the entry honestly, including what went wrong. Those are the best parts.
-5. Tick it off in the progress table.
+5. Tick it off in the progress table, and add a dated screenshot to the
+   [proof page](proof.md).
 
 ## Practice exercises
 
