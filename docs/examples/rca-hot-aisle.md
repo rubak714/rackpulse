@@ -5,46 +5,46 @@
 | | |
 |---|---|
 | **Severity** | SEV1 |
-| **Where** | rack B04 |
-| **Detected** | 2026-12-17 02:49 |
-| **SLA** | on-track, 49m left on the resolve timer |
+| **Where** | rack B03 |
+| **Detected** | 2026-12-17 02:57 |
+| **SLA** | on-track, 57m left on the resolve timer |
 | **Diagnosis confidence** | 90% |
 | **Author** | On-shift DCO technician |
 
 ## What happened
 
-Rack-wide high inlet temperature: cooling or containment problem. Diagnostics flagged **rack B04** with fault code `RACK_HOT_AISLE`.
+Rack-wide high inlet temperature: cooling or containment problem. Diagnostics flagged **rack B03** with fault code `RACK_HOT_AISLE`.
 
 This is a shared-cause event: **20 component alarms** in the rack were folded into one incident, because they failed the same way at the same time.
 
 <details><summary>Affected components</summary>
 
-- `fra60-b04-u02/CPU0`
-- `fra60-b04-u02/CPU1`
-- `fra60-b04-u06/CPU0`
-- `fra60-b04-u06/CPU1`
-- `fra60-b04-u10/CPU0`
-- `fra60-b04-u10/CPU1`
-- `fra60-b04-u14/CPU0`
-- `fra60-b04-u14/CPU1`
-- `fra60-b04-u18/CPU0`
-- `fra60-b04-u18/CPU1`
-- `fra60-b04-u22/CPU0`
-- `fra60-b04-u22/CPU1`
-- `fra60-b04-u26/CPU0`
-- `fra60-b04-u26/CPU1`
-- `fra60-b04-u30/CPU0`
-- `fra60-b04-u30/CPU1`
-- `fra60-b04-u34/CPU0`
-- `fra60-b04-u34/CPU1`
-- `fra60-b04-u38/CPU0`
-- `fra60-b04-u38/CPU1`
+- `fra60-b03-u02/CPU0`
+- `fra60-b03-u02/CPU1`
+- `fra60-b03-u06/CPU0`
+- `fra60-b03-u06/CPU1`
+- `fra60-b03-u10/CPU0`
+- `fra60-b03-u10/CPU1`
+- `fra60-b03-u14/CPU0`
+- `fra60-b03-u14/CPU1`
+- `fra60-b03-u18/CPU0`
+- `fra60-b03-u18/CPU1`
+- `fra60-b03-u22/CPU0`
+- `fra60-b03-u22/CPU1`
+- `fra60-b03-u26/CPU0`
+- `fra60-b03-u26/CPU1`
+- `fra60-b03-u30/CPU0`
+- `fra60-b03-u30/CPU1`
+- `fra60-b03-u34/CPU0`
+- `fra60-b03-u34/CPU1`
+- `fra60-b03-u38/CPU0`
+- `fra60-b03-u38/CPU1`
 
 </details>
 
 ## Evidence
 
-- median inlet temperature 34.1°C (alarm at 30°C)
+- median inlet temperature 34.7°C (alarm at 30°C)
 - 10 hosts throttling as a knock-on effect
 - fans already at maximum speed across the rack
 
@@ -52,8 +52,8 @@ This is a shared-cause event: **20 component alarms** in the rack were folded in
 
 | Time | Event |
 |---|---|
-| 2026-12-17 02:49 | Alarm raised, incident opened |
-| 2026-12-17 02:51 | Acknowledged and owned on shift |
+| 2026-12-17 02:57 | Alarm raised, incident opened |
+| 2026-12-17 02:59 | Acknowledged and owned on shift |
 | 2026-12-17 03:00 | This report generated |
 
 ## Five whys
