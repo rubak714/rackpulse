@@ -12,4 +12,5 @@ instead. You will get a reply within a few days, and credit in the release notes
 
 | Version | Supported |
 |---|---|
-| 0.1.x | ✅ |
+| 0.2.x | ✅ |
+| 0.1.x | ❌ |
