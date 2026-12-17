@@ -236,6 +236,20 @@ def _cpu(c: Component) -> Verdict | None:
     return None
 
 
+def _bmc(c: Component) -> Verdict | None:
+    t = c.telemetry
+    if t["responding"] == 0:
+        return (
+            "BMC_UNRESPONSIVE",
+            0.85,
+            (
+                "BMC does not answer on the management network",
+                f"event log free space at last contact: {t['sel_free_pct']:.0f}%",
+            ),
+        )
+    return None
+
+
 RULES: dict[ComponentKind, Rule] = {
     ComponentKind.DISK: _disk,
     ComponentKind.PSU: _psu,
@@ -243,6 +257,7 @@ RULES: dict[ComponentKind, Rule] = {
     ComponentKind.DIMM: _dimm,
     ComponentKind.FAN: _fan,
     ComponentKind.CPU: _cpu,
+    ComponentKind.BMC: _bmc,
 }
 
 
