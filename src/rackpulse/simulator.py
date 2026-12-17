@@ -143,7 +143,9 @@ def inject_rack_fault(rack: Rack, code: str, since: datetime) -> InjectedFault:
             for fan in server.by_kind(ComponentKind.FAN):
                 fan.telemetry["rpm"] = 14800
             for cpu in server.by_kind(ComponentKind.CPU):
-                cpu.telemetry["temp_c"] = round(cpu.telemetry["temp_c"] + 16, 1)
+                # Hot air in means hot silicon: CPUs start throttling to survive.
+                cpu.telemetry["temp_c"] = round(cpu.telemetry["temp_c"] + 26, 1)
+                cpu.telemetry["throttle_events_1h"] = 75
                 cpu.health = Health.DEGRADED
                 cpu.alarm_since = since
     elif code == "RACK_PDU_FEED_LOST":
