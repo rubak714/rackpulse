@@ -333,3 +333,29 @@ ruff format --check src tests   # formatting
   repair steps, hazards, exactly five whys, a fishbone and prevention actions, or the build
   goes red. *A fault without a repair is just a complaint.*
 - **Escaping test** for the dashboard, because hostnames are data, and data can be cheeky.
+
+---
+
+## 🔧 Where the code meets my hands
+
+A simulator can teach logic, but not the feel of a DIMM latch clicking into place. So I
+keep a separate [**hands-on lab log**](docs/hands-on-lab/README.md): thirteen practical
+exercises (reseating RAM, running memory tests, reading SMART data, rebuilding a RAID 1,
+crimping and testing cables, re-pasting a CPU...), each mapped to a fault mode in RackPulse.
+Every entry has a date, the steps, photos, and what I learned, including what went wrong
+first. Especially that.
+
+## 📚 Learn with me
+
+Building this meant learning a lot, so I wrote it down. If you're starting out in data
+center work too, these might save you some time:
+
+| Read | You'll learn |
+|---|---|
+| [Server hardware](docs/knowledge/server-hardware.md) | FRUs, BMC/IPMI/Redfish, SMART, RAID, ECC memory, POST |
+| [Networking for the data hall](docs/knowledge/networking.md) | OSI layers for technicians, ToR and leaf-spine, optics vs. DAC, CRC |
+| [Power and cooling](docs/knowledge/power-and-cooling.md) | A/B feeds, PDUs, UPS, N+1 vs. 2N, hot and cold aisles |
+| [Troubleshooting method](docs/knowledge/troubleshooting-method.md) | A repeatable loop, five whys, fishbones, MTTR and MTBF |
+| [Runbooks](docs/runbooks/README.md) | Step-by-step repairs with decision flowcharts |
+
+Each page ends with self-check questions. No peeking.
