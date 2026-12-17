@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" role="img" aria-labelledby="t d" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">Anatomy of a RackPulse rack and server</title>
+  <desc id="d">Front view of a rack with a top-of-rack switch and servers, A and B power feeds from two PDUs, and an exploded server showing disks, PSUs, NIC, DIMMs, fans and CPUs, each labelled with the fault codes RackPulse can diagnose.</desc>
+  <rect width="760" height="560" rx="16" fill="#0f1720"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#eef2f6">Anatomy of a rack <tspan fill="#ff9900">·</tspan> what RackPulse watches</text>
+
+  <!-- PDUs -->
+  <rect x="40" y="80" width="18" height="440" rx="4" fill="#24384d" stroke="#5b8ac2"/>
+  <text x="49" y="72" font-size="11" fill="#5b8ac2" text-anchor="middle">PDU-A</text>
+  <rect x="262" y="80" width="18" height="440" rx="4" fill="#3d2a1a" stroke="#ff9900"/>
+  <text x="271" y="72" font-size="11" fill="#ff9900" text-anchor="middle">PDU-B</text>
+
+  <!-- rack frame -->
+  <rect x="70" y="80" width="180" height="440" rx="8" fill="#141d27" stroke="#3a4b60" stroke-width="2"/>
+  <!-- ToR -->
+  <rect x="82" y="92" width="156" height="26" rx="4" fill="#1f3b2a" stroke="#0aac23"/>
+  <text x="160" y="110" font-size="12" fill="#d9f5de" text-anchor="middle">ToR switch · 4 uplinks</text>
+  <!-- servers -->
+  <g font-size="10" fill="#9aa8b6">
+    <rect x="82" y="128" width="156" height="34" rx="4" fill="#1b2633" stroke="#3a4b60"/><text x="90" y="149">U38</text>
+    <rect x="82" y="168" width="156" height="34" rx="4" fill="#1b2633" stroke="#3a4b60"/><text x="90" y="189">U34</text>
+    <rect x="82" y="208" width="156" height="34" rx="4" fill="#3a2f12" stroke="#fbb315" stroke-width="2"/><text x="90" y="229" fill="#fbb315">U30 !</text>
+    <rect x="82" y="248" width="156" height="34" rx="4" fill="#1b2633" stroke="#3a4b60"/><text x="90" y="269">U26</text>
+    <rect x="82" y="288" width="156" height="34" rx="4" fill="#1b2633" stroke="#3a4b60"/><text x="90" y="309">U22</text>
+    <rect x="82" y="328" width="156" height="34" rx="4" fill="#1b2633" stroke="#3a4b60"/><text x="90" y="349">U18</text>
+    <rect x="82" y="368" width="156" height="34" rx="4" fill="#1b2633" stroke="#3a4b60"/><text x="90" y="389">U14</text>
+    <rect x="82" y="408" width="156" height="34" rx="4" fill="#1b2633" stroke="#3a4b60"/><text x="90" y="429">U10</text>
+    <rect x="82" y="448" width="156" height="34" rx="4" fill="#1b2633" stroke="#3a4b60"/><text x="90" y="469">U06</text>
+    <rect x="82" y="488" width="156" height="24" rx="4" fill="#1b2633" stroke="#3a4b60"/><text x="90" y="504">U02</text>
+  </g>
+  <!-- power cords for U30 -->
+  <path d="M58 225 H82" stroke="#5b8ac2" stroke-width="2"/>
+  <path d="M238 225 H262" stroke="#ff9900" stroke-width="2"/>
+
+  <!-- zoom lines -->
+  <path d="M238 208 L330 110 M238 242 L330 520" stroke="#fbb315" stroke-dasharray="4 4" fill="none"/>
+
+  <!-- exploded server -->
+  <rect x="330" y="110" width="400" height="410" rx="12" fill="#141d27" stroke="#fbb315" stroke-width="2"/>
+  <text x="350" y="138" font-size="14" font-weight="700" fill="#eef2f6">fra60-a01-u30 · inside the box</text>
+
+  <g font-size="12">
+    <!-- disks -->
+    <g transform="translate(350,156)">
+      <rect width="170" height="70" rx="8" fill="#1b2633" stroke="#3a4b60"/>
+      <rect x="10" y="12" width="32" height="46" rx="3" fill="#2a3644"/><rect x="48" y="12" width="32" height="46" rx="3" fill="#2a3644"/>
+      <rect x="86" y="12" width="32" height="46" rx="3" fill="#2a3644"/><rect x="124" y="12" width="32" height="46" rx="3" fill="#fbb315"/>
+      <text x="0" y="88" fill="#eef2f6" font-weight="600">Disks D0–D3</text>
+      <text x="0" y="104" fill="#9aa8b6" font-size="10.5">DISK_PREDICTIVE_FAIL</text><text x="0" y="118" fill="#9aa8b6" font-size="10.5">DISK_FAILED</text>
+    </g>
+    <!-- PSUs -->
+    <g transform="translate(540,156)">
+      <rect width="170" height="70" rx="8" fill="#1b2633" stroke="#3a4b60"/>
+      <rect x="10" y="14" width="70" height="42" rx="4" fill="#24384d" stroke="#5b8ac2"/><text x="45" y="40" fill="#cfe0f5" text-anchor="middle" font-size="11">PSU-A</text>
+      <rect x="90" y="14" width="70" height="42" rx="4" fill="#3d2a1a" stroke="#ff9900"/><text x="125" y="40" fill="#ffe2b8" text-anchor="middle" font-size="11">PSU-B</text>
+      <text x="0" y="88" fill="#eef2f6" font-weight="600">Power supplies (A+B feeds)</text>
+      <text x="0" y="104" fill="#9aa8b6" font-size="10.5">PSU_FAILED</text><text x="0" y="118" fill="#9aa8b6" font-size="10.5">PSU_INPUT_LOST</text>
+    </g>
+    <!-- DIMMs + CPU -->
+    <g transform="translate(350,292)">
+      <rect width="170" height="70" rx="8" fill="#1b2633" stroke="#3a4b60"/>
+      <rect x="12" y="14" width="44" height="42" rx="4" fill="#2a3644" stroke="#9aa8b6"/><text x="34" y="39" fill="#eef2f6" text-anchor="middle" font-size="10">CPU0</text>
+      <rect x="62" y="10" width="6" height="50" fill="#5b8ac2"/><rect x="72" y="10" width="6" height="50" fill="#5b8ac2"/>
+      <rect x="92" y="10" width="6" height="50" fill="#5b8ac2"/><rect x="102" y="10" width="6" height="50" fill="#5b8ac2"/>
+      <rect x="116" y="14" width="44" height="42" rx="4" fill="#2a3644" stroke="#9aa8b6"/><text x="138" y="39" fill="#eef2f6" text-anchor="middle" font-size="10">CPU1</text>
+      <text x="0" y="88" fill="#eef2f6" font-weight="600">CPUs and DIMMs</text>
+      <text x="0" y="104" fill="#9aa8b6" font-size="10.5">CPU_THERMAL_THROTTLE</text><text x="0" y="118" fill="#9aa8b6" font-size="10.5">DIMM_*_ECC (correctable, fatal)</text>
+    </g>
+    <!-- NIC -->
+    <g transform="translate(540,292)">
+      <rect width="170" height="70" rx="8" fill="#1b2633" stroke="#3a4b60"/>
+      <rect x="14" y="22" width="90" height="26" rx="4" fill="#2a3644" stroke="#9aa8b6"/><text x="59" y="39" fill="#eef2f6" text-anchor="middle" font-size="10">NIC0 25G</text>
+      <path d="M104 35 C130 35 130 15 160 15" stroke="#c38bff" stroke-width="3" fill="none"/>
+      <text x="0" y="88" fill="#eef2f6" font-weight="600">Network card + optic</text>
+      <text x="0" y="104" fill="#9aa8b6" font-size="10.5">NIC_LINK_DOWN · NIC_LINK_FLAP</text><text x="0" y="118" fill="#9aa8b6" font-size="10.5">NIC_CRC_ERRORS · SPEED</text>
+    </g>
+    <!-- fans -->
+    <g transform="translate(350,422)">
+      <rect width="360" height="46" rx="8" fill="#1b2633" stroke="#3a4b60"/>
+      <g fill="none" stroke="#9aa8b6" stroke-width="2">
+        <circle cx="40" cy="23" r="15"/><circle cx="130" cy="23" r="15"/><circle cx="220" cy="23" r="15"/><circle cx="310" cy="23" r="15"/>
+      </g>
+      <text x="0" y="64" fill="#eef2f6" font-weight="600">Fans FAN1–FAN4 <tspan fill="#9aa8b6" font-weight="400" font-size="10.5">· FAN_FAILED</tspan></text>
+    </g>
+  </g>
+  <!-- airflow -->
+  <text x="350" y="512" font-size="11" fill="#5b8ac2">cold aisle ➜ front</text>
+  <text x="710" y="512" font-size="11" fill="#ff6b6b" text-anchor="end">rear ➜ hot aisle</text>
+</svg>
