@@ -78,3 +78,36 @@ def triage(incidents: list[Incident], now: datetime) -> list[Incident]:
     """Return the open incidents in the order you should work them."""
     open_ones = [i for i in incidents if i.resolved_at is None]
     return sorted(open_ones, key=lambda i: priority_key(i, now))
+
+
+@dataclass(frozen=True)
+class ShiftSummary:
+    total: int
+    by_severity: dict[str, int]
+    by_state: dict[str, int]
+    first_up: Incident | None
+
+    def headline(self) -> str:
+        if not self.total:
+            return "All quiet on the data hall floor. Go grab a coffee."
+        breached = self.by_state.get(SlaState.BREACHED.value, 0)
+        risk = self.by_state.get(SlaState.AT_RISK.value, 0)
+        sev1 = self.by_severity.get("SEV1", 0)
+        parts = [f"{self.total} open incident{'s' if self.total != 1 else ''}"]
+        if sev1:
+            parts.append(f"{sev1} SEV1")
+        if breached:
+            parts.append(f"{breached} breached")
+        if risk:
+            parts.append(f"{risk} at risk")
+        return ", ".join(parts) + "."
+
+
+def summarize(incidents: list[Incident], now: datetime) -> ShiftSummary:
+    queue = triage(incidents, now)
+    return ShiftSummary(
+        total=len(queue),
+        by_severity=dict(Counter(i.finding.severity.value for i in queue)),
+        by_state=dict(Counter(i.clock(now).state.value for i in queue)),
+        first_up=queue[0] if queue else None,
+    )
