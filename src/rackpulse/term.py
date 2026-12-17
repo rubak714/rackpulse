@@ -1,0 +1,51 @@
+"""Tiny terminal styling helpers. No dependencies, respects NO_COLOR."""
+
+from __future__ import annotations
+
+import os
+import sys
+
+_CODES = {
+    "bold": "1",
+    "dim": "2",
+    "red": "31",
+    "green": "32",
+    "yellow": "33",
+    "blue": "34",
+    "magenta": "35",
+    "cyan": "36",
+    "orange": "38;5;208",
+}
+
+SEVERITY_STYLE = {"SEV1": "red", "SEV2": "orange", "SEV3": "yellow", "SEV4": "blue"}
+STATE_STYLE = {"breached": "red", "at-risk": "orange", "on-track": "green", "met": "green"}
+HEALTH_STYLE = {"ok": "green", "degraded": "yellow", "failed": "red"}
+
+
+class Style:
+    def __init__(self, enabled: bool | None = None) -> None:
+        if enabled is None:
+            enabled = sys.stdout.isatty() and "NO_COLOR" not in os.environ
+        self.enabled = enabled
+
+    def __call__(self, text: str, *styles: str) -> str:
+        if not self.enabled or not styles:
+            return text
+        codes = ";".join(_CODES[s] for s in styles)
+        return f"\033[{codes}m{text}\033[0m"
+
+    def severity(self, sev: str) -> str:
+        return self(sev, "bold", SEVERITY_STYLE.get(sev, "bold"))
+
+    def state(self, state: str) -> str:
+        return self(state, STATE_STYLE.get(state, "dim"))
+
+    def health(self, health: str) -> str:
+        return self(health, HEALTH_STYLE.get(health, "dim"))
+
+
+def bar(fraction: float, width: int = 12) -> str:
+    """A little progress bar for 'how much SLA time is left'."""
+    fraction = min(max(fraction, 0.0), 1.0)
+    filled = round(fraction * width)
+    return "█" * filled + "░" * (width - filled)
