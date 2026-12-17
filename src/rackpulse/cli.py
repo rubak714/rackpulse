@@ -23,6 +23,7 @@ from rackpulse import (
     parsers,
     rca,
     simulator,
+    spares,
     triage,
 )
 from rackpulse.safety import SafetyGate
@@ -287,6 +288,31 @@ def cmd_check(args: argparse.Namespace, s: Style) -> int:
     return 1
 
 
+def cmd_spares(args: argparse.Namespace, s: Style) -> int:
+    try:
+        stock = spares.parse_stock(args.stock or "")
+    except ValueError as err:
+        print(s(str(err), "red"), file=sys.stderr)
+        return 2
+    scenario, _, incidents = _load(args)
+    _banner(s, scenario)
+    plans = spares.plan_parts(incidents, scenario.now, stock)
+    style = {"reserved": "green", "not needed": "dim", "out of stock": "red"}
+    for plan in plans:
+        inc = plan.incident
+        print(
+            f"  {s.severity(inc.finding.severity.value)}  {inc.id}  "
+            f"{inc.finding.target:<24} {s(plan.note, style[plan.status.value])}"
+        )
+    missing = [p for p in plans if p.status is spares.PartStatus.OUT_OF_STOCK]
+    print()
+    if missing:
+        print(s(f"{len(missing)} job(s) cannot be finished tonight without new parts.", "bold"))
+    else:
+        print(s("Every job that needs a part has one. Nice shelf.", "green", "bold"))
+    return 0
+
+
 # ------------------------------------------------------------------------ parser
 
 
@@ -345,6 +371,9 @@ def build_parser() -> argparse.ArgumentParser:
     chk.add_argument("file", help="saved command output")
     chk.add_argument("--link", metavar="FILE", help="for nic: saved plain 'ethtool eth0' output")
     chk.set_defaults(fn=cmd_check)
+    sp = scenario_args(command("spares", "reserve spare parts for the queue, most urgent first"))
+    sp.add_argument("--stock", metavar="PART=N,...", help="override the shelf, e.g. disk=0,psu=2")
+    sp.set_defaults(fn=cmd_spares)
     return parser
 
 
