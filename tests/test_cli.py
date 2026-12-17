@@ -75,3 +75,11 @@ def test_explain_rack_fault_has_no_symptom_list(capsys):
     _, out, _ = run(capsys, "explain", "RACK_TOR_DOWN")
     assert "whole rack" in out
     assert "What you will see" not in out
+
+
+def test_scan_json_is_machine_readable(capsys):
+    import json
+
+    code, out, _ = run(capsys, "scan", "--scenario", "tor-down", "--json")
+    data = json.loads(out)
+    assert code == 0 and data[0]["code"] == "RACK_TOR_DOWN"

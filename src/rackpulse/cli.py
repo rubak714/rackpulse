@@ -10,6 +10,7 @@ rackpulse dashboard -o out/dashboard.html  # the whole hall on one screen
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -63,6 +64,9 @@ def cmd_faults(args: argparse.Namespace, s: Style) -> int:
 
 def cmd_scan(args: argparse.Namespace, s: Style) -> int:
     scenario, findings, _ = _load(args)
+    if args.json:
+        print(json.dumps([f.to_dict() for f in findings], indent=2))
+        return 0
     _banner(s, scenario)
     if not findings:
         print(s("✔ Every part in the hall is healthy.", "green", "bold"))
@@ -233,6 +237,7 @@ def build_parser() -> argparse.ArgumentParser:
     command("faults", "list the fault catalogue").set_defaults(fn=cmd_faults)
     scan = scenario_args(command("scan", "diagnose every part in the hall"))
     scan.add_argument("--check", action="store_true", help="score against the ground truth")
+    scan.add_argument("--json", action="store_true", help="print findings as JSON")
     scan.set_defaults(fn=cmd_scan)
     scenario_args(command("triage", "the incident queue, in the order to work it")).set_defaults(
         fn=cmd_triage
