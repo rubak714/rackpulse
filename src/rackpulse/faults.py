@@ -462,3 +462,96 @@ _register(FaultMode(
     },
     prevention=("Add torque specs and a torque driver to CPU procedures",),
 ))
+
+# ------------------------------------------------------------------ rack/site level
+
+_register(FaultMode(
+    code="RACK_HOT_AISLE",
+    kind=None,
+    title="Rack-wide high inlet temperature: cooling or containment problem",
+    severity=Severity.SEV1,
+    health=Health.DEGRADED,
+    repair=(
+        "Treat as a facilities event: escalate to the cooling/mechanical team now",
+        "Check containment doors and missing blanking panels around the rack",
+        "Look for a failed CRAH/CRAC unit or a closed floor tile upstream",
+        "Do not swap server parts: they are victims, not the cause",
+    ),
+    hazards=("heat_stress",),
+    five_whys=(
+        "Why are inlet temps high? Hot exhaust air is mixing back into the cold aisle.",
+        "Why mixing? A containment door was propped open.",
+        "Why propped open? It was blocking a cart during a delivery.",
+        "Why not closed after? No one owned the door once the delivery was done.",
+        "Why no owner? Deliveries into contained aisles have no checklist.",
+    ),
+    fishbone={
+        "Equipment": ("CRAH unit fault", "Failed containment door closer"),
+        "Environment": ("Hot air recirculation",),
+        "Method": ("No delivery checklist for contained aisles",),
+        "People": ("Door propped open",),
+        "Measurement": ("Inlet sensors only per row, not per rack",),
+    },
+    prevention=("Add a containment check to delivery procedures", "Fit door-open alarms"),
+))
+
+_register(FaultMode(
+    code="RACK_PDU_FEED_LOST",
+    kind=None,
+    title="One power feed lost across a rack: PDU or upstream breaker",
+    severity=Severity.SEV1,
+    health=Health.DEGRADED,
+    repair=(
+        "Every host is now on a single feed: one more fault drops the whole rack",
+        "Escalate to facilities/electrical; do not open the PDU yourself",
+        "Check the PDU display and upstream breaker status with the electrical team",
+        "Once restored, confirm every PSU on that feed reports input again",
+    ),
+    hazards=("electrical", "arc_flash"),
+    five_whys=(
+        "Why did every B-side PSU lose input? PDU-B stopped supplying power.",
+        "Why? Its upstream breaker tripped.",
+        "Why tripped? The rack's B-feed load exceeded the breaker rating.",
+        "Why overloaded? New servers were added without updating the power budget.",
+        "Why no budget update? Capacity planning and installs use separate spreadsheets.",
+    ),
+    fishbone={
+        "Equipment": ("Breaker tripped", "PDU controller fault"),
+        "Method": ("Power budget not checked before install",),
+        "Measurement": ("Per-feed load not alerted near limit",),
+        "People": ("Planning and install teams not synced",),
+    },
+    prevention=(
+        "Gate new installs on an updated power budget",
+        "Alert at 80% of breaker rating per feed",
+    ),
+))
+
+_register(FaultMode(
+    code="RACK_TOR_DOWN",
+    kind=None,
+    title="Top-of-rack switch down or isolated: whole rack unreachable",
+    severity=Severity.SEV1,
+    health=Health.FAILED,
+    repair=(
+        "Confirm many hosts in one rack lost link at the same moment (it's the switch)",
+        "Check ToR power, status LEDs and console access",
+        "Check uplink optics and cables from the ToR to the aggregation layer",
+        "Coordinate with network engineering before power cycling or replacing the ToR",
+    ),
+    hazards=("electrical", "laser"),
+    five_whys=(
+        "Why is the rack unreachable? All ToR uplinks went down together.",
+        "Why together? The ToR rebooted into a bad state after a power blip.",
+        "Why a power blip? Both ToR PSUs were plugged into the same PDU feed.",
+        "Why the same feed? The cabling diagram showed A/B but the install didn't follow it.",
+        "Why not caught? No A/B feed verification at rack handover.",
+    ),
+    fishbone={
+        "Equipment": ("Switch software crash", "Failed switch PSU"),
+        "Method": ("No A/B power verification at handover",),
+        "Materials": ("Uplink optic failure",),
+        "People": ("Diagram not followed",),
+    },
+    prevention=("Verify A/B power diversity at rack handover",),
+))
