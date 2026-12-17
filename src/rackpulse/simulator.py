@@ -164,3 +164,35 @@ def inject_rack_fault(rack: Rack, code: str, since: datetime) -> InjectedFault:
     else:  # pragma: no cover - guarded by the catalogue
         raise ValueError(f"No injector for {code}")
     return InjectedFault(code, rack.rack_id)
+
+
+COMPONENT_FAULT_WEIGHTS: dict[str, int] = {
+    "DISK_PREDICTIVE_FAIL": 6,
+    "DISK_FAILED": 3,
+    "PSU_FAILED": 2,
+    "PSU_INPUT_LOST": 2,
+    "NIC_LINK_DOWN": 2,
+    "NIC_CRC_ERRORS": 4,
+    "NIC_LINK_FLAP": 3,
+    "NIC_SPEED_MISMATCH": 1,
+    "DIMM_CORRECTABLE_ECC": 4,
+    "DIMM_UNCORRECTABLE_ECC": 1,
+    "FAN_FAILED": 3,
+    "CPU_THERMAL_THROTTLE": 1,
+}
+
+
+def inject_random_faults(
+    fleet: Fleet, count: int, rng: random.Random, now: datetime,
+) -> list[InjectedFault]:
+    """Break ``count`` different servers with weighted, realistic faults."""
+    servers = list(fleet.servers())
+    victims = rng.sample(servers, k=min(count, len(servers)))
+    codes = list(COMPONENT_FAULT_WEIGHTS)
+    weights = list(COMPONENT_FAULT_WEIGHTS.values())
+    injected = []
+    for server in victims:
+        code = rng.choices(codes, weights)[0]
+        since = now - timedelta(minutes=rng.randrange(1, 900))
+        injected.append(inject_component_fault(server, code, since, rng=rng))
+    return injected
