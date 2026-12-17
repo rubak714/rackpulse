@@ -215,6 +215,27 @@ def cmd_explain(args: argparse.Namespace, s: Style) -> int:
     return 0
 
 
+def cmd_forecast(args: argparse.Namespace, s: Style) -> int:
+    scenario, _, incidents = _load(args)
+    _banner(s, scenario)
+    soon = triage.forecast(incidents, scenario.now, args.hours)
+    if not soon:
+        print(s(f"Nothing breaches in the next {args.hours:g}h. Good start.", "green", "bold"))
+        return 0
+    print(
+        s(f"{len(soon)} incident(s) will breach in the next {args.hours:g}h if untouched:", "bold")
+    )
+    print()
+    for inc in soon:
+        clock = inc.clock(scenario.now)
+        print(
+            f"  {s.severity(inc.finding.severity.value)}  {inc.id}  "
+            f"breaches at {clock.resolve_deadline:%H:%M} ({humanize(clock.time_left)} left)  "
+            f"{inc.finding.target}"
+        )
+    return 0
+
+
 # ------------------------------------------------------------------------ parser
 
 
@@ -261,6 +282,9 @@ def build_parser() -> argparse.ArgumentParser:
     explain = command("explain", "the full story of one fault: symptoms, repair, whys")
     explain.add_argument("code", type=str.upper, choices=sorted(faults.CATALOG), metavar="CODE")
     explain.set_defaults(fn=cmd_explain)
+    fc = scenario_args(command("forecast", "what breaches next if nobody acts"))
+    fc.add_argument("--hours", type=float, default=4, help="how far ahead to look (default 4)")
+    fc.set_defaults(fn=cmd_forecast)
     return parser
 
 
