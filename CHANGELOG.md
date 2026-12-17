@@ -4,6 +4,13 @@ All notable changes to RackPulse are written down here, newest first.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 uses [semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- `rackpulse spares`: reserve spare parts in triage order, with a `--stock` override.
+- A parts section in the shift hand-over.
+- `rackpulse replay`: move the clock forward and see which SLAs breach, hour by hour.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
