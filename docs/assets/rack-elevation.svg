@@ -37,7 +37,7 @@
 
   <!-- exploded server -->
   <rect x="330" y="110" width="400" height="410" rx="12" fill="#141d27" stroke="#fbb315" stroke-width="2"/>
-  <text x="350" y="138" font-size="14" font-weight="700" fill="#eef2f6">fra60-a01-u30 · inside the box</text>
+  <text x="350" y="138" font-size="14" font-weight="700" fill="#eef2f6">dc01-a01-u30 · inside the box</text>
 
   <g font-size="12">
     <!-- disks -->
