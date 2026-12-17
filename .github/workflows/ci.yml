@@ -39,7 +39,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       - run: pip install -e ".[dev]"
-      - run: pytest --cov=rackpulse --cov-report=term-missing
+      - run: pytest --cov=rackpulse --cov-report=term-missing --cov-fail-under=95
 
   smoke:
     name: Night-shift smoke run
