@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-labelledby="t d" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">Hot aisle and cold aisle airflow in the simulated FRA60 hall</title>
+  <desc id="d">Two rows of racks face each other across a contained cold aisle. Cool air rises from the raised floor into the cold aisle, passes through the servers front to back, and leaves as hot air into the hot aisles, where it returns to the cooling units. A propped-open containment door lets hot air leak back, which is the RACK_HOT_AISLE fault.</desc>
+  <defs>
+    <marker id="cold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5b8ac2"/></marker>
+    <marker id="hot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff6b6b"/></marker>
+  </defs>
+  <rect width="760" height="380" rx="16" fill="#0f1720"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#eef2f6">Following the air <tspan fill="#ff9900">·</tspan> why a hot aisle is a facilities problem</text>
+
+  <!-- zones -->
+  <rect x="30" y="70" width="170" height="230" rx="10" fill="#2a1416" opacity=".85"/>
+  <text x="115" y="92" font-size="13" fill="#ff8a8a" text-anchor="middle" font-weight="600">HOT AISLE</text>
+  <rect x="290" y="70" width="180" height="230" rx="10" fill="#122236" stroke="#5b8ac2" stroke-dasharray="6 5"/>
+  <text x="380" y="92" font-size="13" fill="#9cc2f0" text-anchor="middle" font-weight="600">COLD AISLE (contained)</text>
+  <rect x="560" y="70" width="170" height="230" rx="10" fill="#2a1416" opacity=".85"/>
+  <text x="645" y="92" font-size="13" fill="#ff8a8a" text-anchor="middle" font-weight="600">HOT AISLE</text>
+
+  <!-- racks row A (front faces right) -->
+  <g>
+    <rect x="210" y="110" width="70" height="170" rx="6" fill="#1b2633" stroke="#3a4b60" stroke-width="2"/>
+    <text x="245" y="200" font-size="13" fill="#eef2f6" text-anchor="middle" transform="rotate(-90 245 200)">Row A racks</text>
+  </g>
+  <g>
+    <rect x="480" y="110" width="70" height="170" rx="6" fill="#1b2633" stroke="#3a4b60" stroke-width="2"/>
+    <text x="515" y="200" font-size="13" fill="#eef2f6" text-anchor="middle" transform="rotate(90 515 200)">Row B racks</text>
+  </g>
+
+  <!-- raised floor -->
+  <rect x="30" y="306" width="700" height="18" rx="4" fill="#16263a"/>
+  <text x="380" y="319" font-size="11" fill="#9cc2f0" text-anchor="middle">raised floor plenum · ~18–24°C supply air from the cooling units</text>
+  <path d="M380 304 V250" stroke="#5b8ac2" stroke-width="4" marker-end="url(#cold)"/>
+  <path d="M340 304 V260" stroke="#5b8ac2" stroke-width="3" marker-end="url(#cold)"/>
+  <path d="M420 304 V260" stroke="#5b8ac2" stroke-width="3" marker-end="url(#cold)"/>
+
+  <!-- through servers -->
+  <path d="M330 170 H214" stroke="#5b8ac2" stroke-width="4" marker-end="url(#cold)"/>
+  <path d="M206 200 H120" stroke="#ff6b6b" stroke-width="4" marker-end="url(#hot)"/>
+  <path d="M430 170 H546" stroke="#5b8ac2" stroke-width="4" marker-end="url(#cold)"/>
+  <path d="M554 200 H640" stroke="#ff6b6b" stroke-width="4" marker-end="url(#hot)"/>
+  <!-- return -->
+  <path d="M80 200 C60 150 70 120 100 110" stroke="#ff6b6b" stroke-width="3" fill="none" stroke-dasharray="5 5" marker-end="url(#hot)"/>
+  <path d="M680 200 C700 150 690 120 660 110" stroke="#ff6b6b" stroke-width="3" fill="none" stroke-dasharray="5 5" marker-end="url(#hot)"/>
+  <text x="115" y="250" font-size="11" fill="#ffb3b3" text-anchor="middle">~35–45°C exhaust</text>
+  <text x="645" y="250" font-size="11" fill="#ffb3b3" text-anchor="middle">back to cooling</text>
+
+  <!-- the fault: open door -->
+  <g transform="translate(462,124)">
+    <path d="M0 0 L26 -22" stroke="#fbb315" stroke-width="4"/>
+    <path d="M40 -12 C20 -2 10 10 -20 24" stroke="#ff6b6b" stroke-width="3" fill="none" marker-end="url(#hot)"/>
+  </g>
+  <rect x="290" y="338" width="440" height="32" rx="8" fill="#2b2410" stroke="#fbb315"/>
+  <text x="302" y="358" font-size="11.5" fill="#ffe6a6">⚠ Door propped open ➜ hot air leaks into the cold aisle ➜ <tspan font-weight="700">RACK_HOT_AISLE</tspan></text>
+  <text x="30" y="360" font-size="12" fill="#9aa8b6">Servers are the victims, not the cause.</text>
+</svg>
