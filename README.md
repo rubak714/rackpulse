@@ -11,7 +11,7 @@ them safely, and write the root cause analysis so the same thing does not break 
 [![CI](https://github.com/rubak714/rackpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/rackpulse/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%20%E2%86%92%203.13-3776AB?logo=python&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-0aac23)
-![Tests](https://img.shields.io/badge/tests-180%2B%20passing-0aac23)
+![Tests](https://img.shields.io/badge/tests-220%2B%20passing-0aac23)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff9900)](LICENSE)
 
 [Quick start](#-quick-start-60-seconds) ·
@@ -96,7 +96,7 @@ decide how urgent it is, fix it safely, learn from it.**
 
 ```mermaid
 flowchart LR
-    A["🏭 Simulate<br/>80 servers, 8 racks,<br/>15 fault modes"] --> B["🔍 Diagnose<br/>from telemetry only"]
+    A["🏭 Simulate<br/>80 servers, 8 racks,<br/>17 fault modes"] --> B["🔍 Diagnose<br/>from telemetry only"]
     B --> C["🧩 Correlate<br/>10 alarms → 1 cause"]
     C --> D["⏱️ Triage<br/>severity + SLA clock"]
     D --> E["🦺 Safety gate<br/>no ticks, no repair"]
@@ -302,7 +302,7 @@ left, the incident turns **at risk**, so it gets attention before it breaches an
 rackpulse/
 ├── src/rackpulse/
 │   ├── models.py        # fleet → rack → server → component, with healthy baselines
-│   ├── faults.py        # 15 fault modes: symptoms, repairs, hazards, 5 whys, fishbones
+│   ├── faults.py        # 17 fault modes: symptoms, repairs, hazards, 5 whys, fishbones
 │   ├── simulator.py     # seeded fleet + fault injection + named scenarios
 │   ├── diagnostics.py   # component rules + rack-level correlation + scoring
 │   ├── sla.py           # severities, timers, at-risk and breach logic
@@ -311,7 +311,7 @@ rackpulse/
 │   ├── rca.py           # blameless Markdown reports with Mermaid fishbones
 │   ├── dashboard.py     # one-file offline HTML dashboard
 │   └── cli.py           # the `rackpulse` command
-├── tests/               # 180+ tests, including ground-truth scoring
+├── tests/               # 220+ tests, including ground-truth scoring
 └── docs/
     ├── architecture.md  # diagrams: data flow, sequence, lifecycle, decision tree
     ├── runbooks/        # disks, power, network, memory, thermal
@@ -340,7 +340,7 @@ The full tour with five diagrams is in [docs/architecture.md](docs/architecture.
 
 ```bash
 pip install -e ".[dev]"
-pytest                          # 180+ tests in under a second
+pytest                          # 220+ tests in under a second
 ruff check src tests            # lint
 ruff format --check src tests   # formatting
 ```
