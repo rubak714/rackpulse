@@ -1,9 +1,9 @@
-"""The physical world, as data.
+"""The fleet model: site, racks, servers and parts.
 
-A fleet is a site full of racks, a rack is a column of servers, and a server is
-a box of parts that each report a little telemetry. That's all the model needs
-to be: close enough to a real data hall that the diagnostics feel honest,
-small enough that you can read every line of it with a coffee in hand.
+A fleet is a site full of racks. A rack is a column of servers. A server is a
+box of parts, and every part reports a few numbers (telemetry). I kept it this
+small on purpose, so I can read the whole file in one go and still trust the
+diagnostics built on top of it.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ def worst(healths: list[Health]) -> Health:
 
 
 # What a perfectly happy part looks like. Every diagnostic rule measures
-# against these numbers, the same way you'd compare a reading to the spec sheet.
+# against these numbers, the same way you would compare a reading to the spec sheet.
 BASELINE_TELEMETRY: dict[ComponentKind, dict[str, float]] = {
     ComponentKind.DISK: {
         "smart_ok": 1,
