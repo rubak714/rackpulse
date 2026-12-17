@@ -72,6 +72,8 @@ rackpulse rca INC-DC01-0008             # a blameless root cause analysis in Mar
 rackpulse dashboard -o out/hall.html     # the whole hall on one screen, works offline
 rackpulse forecast --hours 4             # what turns red before my break if I do nothing?
 rackpulse handover -o out/handover.md    # the report the next shift reads first
+rackpulse spares --stock psu=0            # which jobs have a spare part on the shelf tonight?
+rackpulse replay --hours 8               # watch the shift go red if nobody acts
 rackpulse explain OPTIC_DOM_DRIFT        # the whole story of one fault
 rackpulse check smart sda.txt            # run the disk rules on real smartctl output
 ```
