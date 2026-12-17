@@ -85,7 +85,13 @@ rackpulse scan                           # every finding, with the evidence behi
 rackpulse safety RACK_HOT_AISLE          # the checklist you tick BEFORE you touch anything
 rackpulse rca INC-FRA60-0008             # a blameless root cause analysis in Markdown
 rackpulse dashboard -o out/hall.html     # the whole hall on one screen, works offline
+rackpulse forecast --hours 4             # what turns red before my break if I do nothing?
+rackpulse handover -o out/handover.md    # the report the next shift reads first
+rackpulse explain OPTIC_DOM_DRIFT        # the whole story of one fault
+rackpulse check smart sda.txt            # run the disk rules on real smartctl output
 ```
+
+Add `--json` to `scan` or `triage` if you want to feed the results into another tool.
 
 ---
 
