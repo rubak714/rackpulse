@@ -3,10 +3,10 @@
 Runbooks are what you reach for when an alarm goes off and your brain is still waking up.
 Each one follows the same shape so you never have to hunt for the bit you need:
 
-1. **Before you touch anything**: safety, and how to make sure it's the right box.
+1. **Before you touch anything**: safety, and how to make sure it is the right box.
 2. **Diagnose**: a flowchart from symptom to cause, cheapest check first.
 3. **Repair**: the physical steps.
-4. **Verify and close**: how you *know* it's fixed.
+4. **Verify and close**: how you *know* it is fixed.
 5. **Learn**: what goes into the RCA.
 
 | Runbook | Fault codes | Typical severity |
@@ -18,7 +18,7 @@ Each one follows the same shape so you never have to hunt for the bit you need:
 | [Thermal: fans, CPUs and cooling](thermal.md) | `FAN_FAILED`, `CPU_THERMAL_THROTTLE`, `RACK_HOT_AISLE` | SEV3 to SEV1 |
 
 > **Golden rule:** one change at a time, and test after each one. If you swap the cable,
-> the optic and the NIC all at once and it works, you've fixed it but you've learned nothing,
+> the optic and the NIC all at once and it works, you have fixed it but you have learned nothing,
 > and the RCA will say "unknown".
 
 Every runbook pairs with a safety checklist you can print:
