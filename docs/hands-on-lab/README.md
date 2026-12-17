@@ -5,7 +5,7 @@ DIMM latch feels when it clicks, how stiff a fresh drive caddy is, how easy it i
 the wrong cable.
 
 This folder is where I log **real practice that I actually did**, on real hardware, with
-the date, the steps, photos and what I learned. Nothing goes in here that didn't happen.
+the date, the steps, photos and what I learned. Nothing goes in here that did not happen.
 
 ## How it works
 
@@ -33,7 +33,7 @@ basic toolkit cover most of them.
 | 9 | Clean and replace a CPU cooler's thermal paste; compare temps before/after | Thermal management, torque pattern | `CPU_THERMAL_THROTTLE` | ☐ |
 | 10 | Replace a case fan; watch temps and fan speeds in the BIOS or `sensors` | Cooling, airflow direction | `FAN_FAILED` | ☐ |
 | 11 | Test a PSU with a PSU tester or multimeter (never open it) | Power safety, voltage rails | `PSU_*` | ☐ |
-| 12 | Set up a small home network: router, switch, two devices, static IPs | Layers 1–3, addressing | `RACK_TOR_DOWN` | ☐ |
+| 12 | Set up a small home network: router, switch, two devices, static IPs | Layers 1 to 3, addressing | `RACK_TOR_DOWN` | ☐ |
 | 13 | Write a five-whys RCA for something that broke at home | Root cause thinking | `rca.py` | ☐ |
 
 > **Safety first, even at home.** Unplug and discharge before opening anything, use an ESD
