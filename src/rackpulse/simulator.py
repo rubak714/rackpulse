@@ -22,6 +22,7 @@ SERVER_LAYOUT: dict[ComponentKind, tuple[str, ...]] = {
     ComponentKind.DIMM: ("DIMM-A1", "DIMM-A2", "DIMM-B1", "DIMM-B2"),
     ComponentKind.FAN: ("FAN1", "FAN2", "FAN3", "FAN4"),
     ComponentKind.CPU: ("CPU0", "CPU1"),
+    ComponentKind.BMC: ("BMC",),
 }
 
 # "Now" for the simulation: the middle of a night shift, when things break.
