@@ -14,7 +14,16 @@ import json
 import sys
 from pathlib import Path
 
-from rackpulse import __version__, dashboard, diagnostics, faults, rca, simulator, triage
+from rackpulse import (
+    __version__,
+    dashboard,
+    diagnostics,
+    faults,
+    handover,
+    rca,
+    simulator,
+    triage,
+)
 from rackpulse.safety import SafetyGate
 from rackpulse.sla import humanize
 from rackpulse.term import STATE_STYLE, Style, bar
@@ -236,6 +245,21 @@ def cmd_forecast(args: argparse.Namespace, s: Style) -> int:
     return 0
 
 
+def cmd_handover(args: argparse.Namespace, s: Style) -> int:
+    scenario, _, incidents = _load(args)
+    report = handover.build_handover(
+        incidents, scenario.now, site=scenario.fleet.site, horizon_hours=args.hours
+    )
+    if args.out:
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(report, encoding="utf-8")
+        print(s("✔", "green"), f"hand-over written to {out}")
+    else:
+        print(report)
+    return 0
+
+
 # ------------------------------------------------------------------------ parser
 
 
@@ -285,6 +309,10 @@ def build_parser() -> argparse.ArgumentParser:
     fc = scenario_args(command("forecast", "what breaches next if nobody acts"))
     fc.add_argument("--hours", type=float, default=4, help="how far ahead to look (default 4)")
     fc.set_defaults(fn=cmd_forecast)
+    ho = scenario_args(command("handover", "write the shift hand-over report"))
+    ho.add_argument("--hours", type=float, default=4, help="breach look-ahead (default 4)")
+    ho.add_argument("-o", "--out", metavar="FILE", help="write it to FILE instead of printing")
+    ho.set_defaults(fn=cmd_handover)
     return parser
 
 
