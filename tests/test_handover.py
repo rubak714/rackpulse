@@ -40,6 +40,7 @@ def test_quiet_handover():
 
 
 def test_handover_lists_missing_parts():
-    _, md = report(seed=253)
-    assert "## Parts" in md
+    incidents, md = report(seed=253)
+    assert "Every job that needs a part has one" in md
+    md = handover.build_handover(incidents, simulator.DEFAULT_NOW, stock={})
     assert "order one" in md
