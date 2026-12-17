@@ -1,0 +1,60 @@
+from datetime import timedelta
+
+from rackpulse import diagnostics, simulator, triage
+from rackpulse.diagnostics import Finding
+from rackpulse.sla import SlaState
+
+NOW = simulator.DEFAULT_NOW
+
+
+def finding(code, minutes_ago, host="h1"):
+    return Finding(code, "A01", host, "X", 0.9, ("e",), NOW - timedelta(minutes=minutes_ago))
+
+
+def test_one_incident_per_finding_with_stable_ids():
+    incidents = triage.open_incidents([finding("FAN_FAILED", 5), finding("DISK_FAILED", 50)], NOW)
+    assert [i.id for i in incidents] == ["INC-FRA60-0001", "INC-FRA60-0002"]
+    # Oldest detection gets the lowest number.
+    assert incidents[0].finding.code == "DISK_FAILED"
+
+
+def test_auto_acknowledge_only_once_half_the_response_window_has_passed():
+    fresh, old = triage.open_incidents(
+        [finding("RACK_TOR_DOWN", 1), finding("RACK_HOT_AISLE", 20)], NOW
+    )[::-1]
+    assert fresh.acknowledged_at is None
+    assert old.acknowledged_at == old.opened_at + timedelta(minutes=2, seconds=30)
+
+
+def test_severity_beats_lateness():
+    late_sev3 = finding("FAN_FAILED", 60 * 30, "late")
+    fresh_sev1 = finding("RACK_PDU_FEED_LOST", 1, "fresh")
+    queue = triage.triage(triage.open_incidents([late_sev3, fresh_sev1], NOW), NOW)
+    assert queue[0].finding.code == "RACK_PDU_FEED_LOST"
+    assert queue[1].clock(NOW).state is SlaState.BREACHED
+
+
+def test_within_a_severity_the_closest_to_breach_goes_first():
+    a = finding("DISK_FAILED", 30, "a")
+    b = finding("DISK_FAILED", 200, "b")
+    queue = triage.triage(triage.open_incidents([a, b], NOW), NOW)
+    assert [i.finding.hostname for i in queue] == ["b", "a"]
+
+
+def test_resolved_incidents_leave_the_queue():
+    inc = triage.open_incidents([finding("FAN_FAILED", 5)], NOW)
+    inc[0].resolved_at = NOW
+    assert triage.triage(inc, NOW) == []
+
+
+def test_summary_headline():
+    sc = simulator.build_scenario("night-shift", seed=7)
+    incidents = triage.open_incidents(diagnostics.diagnose_fleet(sc.fleet), sc.now)
+    summary = triage.summarize(incidents, sc.now)
+    assert summary.total == len(incidents)
+    assert summary.first_up.finding.severity.value == "SEV1"
+    assert "SEV1" in summary.headline()
+
+
+def test_quiet_summary():
+    assert "quiet" in triage.summarize([], NOW).headline()
