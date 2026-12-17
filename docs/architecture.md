@@ -83,7 +83,7 @@ sequenceDiagram
     CLI->>Gate: build checklist from hazards
     Gate-->>Tech: electrical · arc flash · stop-work authority
     Note over Tech,Gate: No ticks, no repair. Facilities owns the PDU.
-    Tech->>CLI: rackpulse rca INC-FRA60-0008 -o out/rca
+    Tech->>CLI: rackpulse rca INC-DC01-0008 -o out/rca
     CLI->>RCA: five whys + fishbone + actions
     RCA-->>Tech: blameless Markdown report
 ```

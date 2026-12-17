@@ -68,7 +68,7 @@ Then try the rest:
 ```bash
 rackpulse scan                           # every finding, with the evidence behind it
 rackpulse safety RACK_HOT_AISLE          # the checklist you tick BEFORE you touch anything
-rackpulse rca INC-FRA60-0008             # a blameless root cause analysis in Markdown
+rackpulse rca INC-DC01-0008             # a blameless root cause analysis in Markdown
 rackpulse dashboard -o out/hall.html     # the whole hall on one screen, works offline
 rackpulse forecast --hours 4             # what turns red before my break if I do nothing?
 rackpulse handover -o out/handover.md    # the report the next shift reads first
@@ -109,7 +109,7 @@ decide how urgent it is, fix it safely, learn from it.**
 
 ```text
 ╔══════════════════════════════════════════════════════════════════╗
-║  INC-FRA60-HONESTY            SEV: none (honesty never breaches) ║
+║  INC-DC01-HONESTY            SEV: none (honesty never breaches) ║
 ╠══════════════════════════════════════════════════════════════════╣
 ║  Reported by : Rubaiya                                           ║
 ║  Symptom     : a hiring manager wonders "who really built this?" ║
@@ -286,7 +286,7 @@ controls for a data hall, and why near misses are the cheapest lessons you can g
 Fixing the box is the job for tonight. Fixing the reason is the job for this week.
 
 ```bash
-rackpulse rca INC-FRA60-0008 -o out/rca     # one incident
+rackpulse rca INC-DC01-0008 -o out/rca     # one incident
 rackpulse rca --all -o out/rca              # every open incident
 ```
 
