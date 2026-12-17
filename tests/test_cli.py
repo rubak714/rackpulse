@@ -1,0 +1,63 @@
+import pytest
+
+from rackpulse import cli
+
+
+def run(capsys, *argv):
+    code = cli.main([*argv, "--no-color"])
+    out = capsys.readouterr()
+    return code, out.out, out.err
+
+
+def test_scenarios_and_faults_listings(capsys):
+    assert run(capsys, "scenarios")[1].count("\n") >= 5
+    assert "RACK_PDU_FEED_LOST" in run(capsys, "faults")[1]
+
+
+def test_scan_with_check_scores_perfectly(capsys):
+    code, out, _ = run(capsys, "scan", "--scenario", "night-shift", "--seed", "3", "--check")
+    assert code == 0
+    assert "precision 100%, recall 100%" in out
+    assert "\033[" not in out  # --no-color really means no colour
+
+
+def test_triage_tells_you_where_to_go_first(capsys):
+    code, out, _ = run(capsys, "triage", "--scenario", "tor-down")
+    assert code == 0
+    assert "Go first:" in out and "SEV1" in out
+
+
+def test_safety_checklist_can_be_saved(capsys, tmp_path):
+    target = tmp_path / "check.md"
+    code, out, _ = run(capsys, "safety", "nic_link_down", "--markdown", str(target))
+    assert code == 0
+    assert "Never look into an optic" in out
+    assert target.read_text().startswith("### Safety checklist")
+
+
+def test_rca_for_one_incident_and_for_all(capsys, tmp_path):
+    code, out, _ = run(capsys, "rca", "INC-FRA60-0001", "--scenario", "hot-aisle")
+    assert code == 0 and out.startswith("# RCA INC-FRA60-0001")
+    code, out, _ = run(capsys, "rca", "--all", "-o", str(tmp_path), "--scenario", "quiet-shift")
+    assert code == 0
+    assert len(list(tmp_path.glob("INC-*.md"))) == 3
+
+
+def test_rca_unknown_incident_is_a_friendly_error(capsys):
+    code, _, err = run(capsys, "rca", "INC-NOPE")
+    assert code == 2
+    assert "Open incidents" in err
+
+
+def test_dashboard_writes_html(capsys, tmp_path):
+    target = tmp_path / "d" / "dash.html"
+    code, _, _ = run(capsys, "dashboard", "-o", str(target))
+    assert code == 0
+    html = target.read_text()
+    assert html.startswith("<!DOCTYPE html>")
+    assert "Rack elevations" in html
+
+
+def test_unknown_command_exits_with_usage():
+    with pytest.raises(SystemExit):
+        cli.main(["reboot-everything"])
