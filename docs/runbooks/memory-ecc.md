@@ -12,7 +12,7 @@ error, which crashes the host.
 
 ```mermaid
 flowchart LR
-    N["0–2 / day<br/>normal"]:::ok --> S["≥ 500 / day<br/>correctable storm"]:::warn --> U["uncorrectable<br/>host crash / fenced"]:::bad
+    N["0 to 2 / day<br/>normal"]:::ok --> S["≥ 500 / day<br/>correctable storm"]:::warn --> U["uncorrectable<br/>host crash / fenced"]:::bad
     classDef ok fill:#14261a,stroke:#0aac23,color:#eef2f6
     classDef warn fill:#2b2410,stroke:#fbb315,color:#eef2f6
     classDef bad fill:#3a1414,stroke:#dc3c3d,color:#fff
@@ -21,7 +21,7 @@ flowchart LR
 ## Before you touch anything
 
 - Get the host drained. Memory swaps need the server powered down.
-- Identify the **exact slot** from the memory error or machine-check log. Don't guess from
+- Identify the **exact slot** from the memory error or machine-check log. Do not guess from
   the motherboard silkscreen alone; compare it with the vendor's slot map.
 
 ## Repair
