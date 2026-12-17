@@ -42,6 +42,17 @@ class Incident:
     def title(self) -> str:
         return self.finding.fault.title
 
+    def to_dict(self, now: datetime) -> dict:
+        clock = self.clock(now)
+        return {
+            "id": self.id,
+            "opened_at": self.opened_at.isoformat(),
+            "acknowledged_at": self.acknowledged_at.isoformat() if self.acknowledged_at else None,
+            "sla_state": clock.state.value,
+            "seconds_left": int(clock.time_left.total_seconds()),
+            "finding": self.finding.to_dict(),
+        }
+
 
 def open_incidents(
     findings: list[Finding],
