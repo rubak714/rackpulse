@@ -340,3 +340,65 @@ _register(FaultMode(
     },
     prevention=("Label and separate spares by speed", "Check negotiated speed before closing"),
 ))
+
+# --------------------------------------------------------------------------- memory
+
+_register(FaultMode(
+    code="DIMM_CORRECTABLE_ECC",
+    kind=ComponentKind.DIMM,
+    title="DIMM logging a storm of correctable ECC errors",
+    severity=Severity.SEV3,
+    health=Health.DEGRADED,
+    symptoms={"correctable_ecc_24h": 2600},
+    repair=(
+        "Pull the memory error log to confirm one specific DIMM, not the whole channel",
+        "Schedule a drain of the host: correctable storms often turn uncorrectable",
+        "Power down, ESD strap on, replace the DIMM in the identified slot",
+        "Run a memory test and confirm the counter stays at zero",
+    ),
+    hazards=("esd", "hot_surface"),
+    five_whys=(
+        "Why is the host noisy? One DIMM logs thousands of correctable errors per day.",
+        "Why that DIMM? A memory cell on it is failing.",
+        "Why failing? This DIMM batch has a known early-life defect.",
+        "Why still in service? The batch advisory wasn't matched against installed serials.",
+        "Why not matched? Vendor advisories aren't linked to the asset database.",
+    ),
+    fishbone={
+        "Equipment": ("Failing DRAM cell", "Marginal memory controller channel"),
+        "Materials": ("Defective DIMM batch",),
+        "Measurement": ("ECC threshold too high to warn early",),
+        "Method": ("Vendor advisories not cross-checked",),
+    },
+    prevention=("Match vendor advisories against installed serials automatically",),
+))
+
+_register(FaultMode(
+    code="DIMM_UNCORRECTABLE_ECC",
+    kind=ComponentKind.DIMM,
+    title="Uncorrectable memory error: host crashed or was fenced",
+    severity=Severity.SEV2,
+    health=Health.FAILED,
+    symptoms={"uncorrectable_ecc": 1, "correctable_ecc_24h": 4100},
+    repair=(
+        "Keep the host out of service: it is not safe to run customer workloads",
+        "Identify the DIMM from the machine-check log",
+        "Power down, ESD strap on, replace the DIMM, check the slot for debris",
+        "Run an extended memory test before returning the host to service",
+    ),
+    hazards=("esd", "hot_surface"),
+    five_whys=(
+        "Why did the host crash? An uncorrectable ECC error triggered a machine check.",
+        "Why uncorrectable? Correctable errors had been growing for days.",
+        "Why not acted on? The correctable error alert fired but nobody drained the host.",
+        "Why not drained? The runbook didn't say correctable storms need action.",
+        "Why not in the runbook? It was written before ECC storm data was collected.",
+    ),
+    fishbone={
+        "Equipment": ("Failed DIMM",),
+        "Method": ("Runbook ignored correctable storms",),
+        "Measurement": ("Storm alert lacked severity",),
+        "People": ("Alert fatigue",),
+    },
+    prevention=("Auto-drain hosts on correctable ECC storms", "Update the memory runbook"),
+))
