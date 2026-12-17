@@ -1,7 +1,7 @@
 # Troubleshooting method
 
 Good troubleshooting is less about knowing every answer and more about having a method
-that finds the answer reliably, even when you're tired.
+that finds the answer reliably, even when you are tired.
 
 ## A repeatable loop
 
@@ -19,7 +19,7 @@ flowchart LR
   is the idea behind RackPulse's correlation pass.
 - **Cheapest check first.** Reseat and clean before you replace. Replace the cable before the
   optic, the optic before the NIC, the NIC before the motherboard.
-- **One change at a time.** Otherwise you'll never know what fixed it.
+- **One change at a time.** Otherwise you will never know what fixed it.
 - **Verify with data**, not with "looks fine". Counters cleared and still at zero, readings
   back to baseline.
 
@@ -47,7 +47,7 @@ from fixating on the first cause it finds. `rackpulse rca` draws one for every i
 
 ## Self-check
 
-1. You swapped a cable and an optic at the same time and the link came back. What's wrong
+1. You swapped a cable and an optic at the same time and the link came back. What is wrong
    with that, and what will the RCA say?
 2. Write five whys for "the hot aisle door was left open".
 3. Why does severity matter more than lateness when ordering a queue?
