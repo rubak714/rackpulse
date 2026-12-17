@@ -9,7 +9,7 @@
 - **Never look into an optic or a fibre end.** The light is invisible and it can still hurt you.
 - Cap every unplugged fibre and optic straight away. Dust is the number one cause of CRC errors.
 - Check whether this is one host or the whole rack. If many hosts dropped in the same second,
-  it's the top-of-rack switch, not the servers.
+  it is the top-of-rack switch, not the servers.
 
 ## Diagnose: work up the layers, cheapest first
 
