@@ -13,7 +13,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from rackpulse import __version__, diagnostics, faults, rca, simulator, triage
+from rackpulse import __version__, dashboard, diagnostics, faults, rca, simulator, triage
 from rackpulse.safety import SafetyGate
 from rackpulse.sla import humanize
 from rackpulse.term import STATE_STYLE, Style, bar
@@ -154,6 +154,16 @@ def cmd_rca(args: argparse.Namespace, s: Style) -> int:
     return 0
 
 
+def cmd_dashboard(args: argparse.Namespace, s: Style) -> int:
+    scenario, findings, incidents = _load(args)
+    html = dashboard.render(scenario.fleet, findings, incidents, scenario.now, scenario.name)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    print(s("✔", "green"), f"dashboard written to {out}  (open it in any browser)")
+    return 0
+
+
 # ------------------------------------------------------------------------ parser
 
 
@@ -193,6 +203,9 @@ def build_parser() -> argparse.ArgumentParser:
     rca_cmd.add_argument("--all", action="store_true", help="one report per open incident")
     rca_cmd.add_argument("-o", "--out", metavar="DIR", help="write reports into DIR")
     rca_cmd.set_defaults(fn=cmd_rca)
+    dash = scenario_args(command("dashboard", "render the hall as a one-file HTML dashboard"))
+    dash.add_argument("-o", "--out", default="out/dashboard.html", metavar="FILE")
+    dash.set_defaults(fn=cmd_dashboard)
     return parser
 
 
