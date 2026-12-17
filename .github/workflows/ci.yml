@@ -40,3 +40,27 @@ jobs:
           cache: pip
       - run: pip install -e ".[dev]"
       - run: pytest --cov=rackpulse --cov-report=term-missing
+
+  smoke:
+    name: Night-shift smoke run
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Diagnose every scenario and check against ground truth
+        run: |
+          for s in quiet-shift night-shift pdu-feed-b hot-aisle tor-down; do
+            rackpulse scan --scenario "$s" --check --no-color | tee "scan-$s.txt"
+            grep -q "precision 100%, recall 100%" "scan-$s.txt"
+          done
+      - run: rackpulse triage --no-color
+      - run: rackpulse rca --all -o out/rca --no-color
+      - run: rackpulse dashboard -o out/dashboard.html --no-color
+      - uses: actions/upload-artifact@v4
+        with:
+          name: night-shift-report
+          path: out/
