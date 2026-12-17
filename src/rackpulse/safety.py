@@ -1,12 +1,12 @@
-"""Safety first, and not as a slogan.
+"""Safety comes first in RackPulse, and the code enforces it.
 
-No repair in RackPulse can start until its safety checklist is fully
-acknowledged. The checklist is built from the hazards of the fault in front of
-you (a PSU swap brings electrical controls, an optic swap brings laser safety)
-on top of a short set of checks that apply to *every* job.
+A repair cannot start until its safety checklist is fully ticked. The
+checklist comes from the hazards of the fault (a PSU swap adds electrical
+controls, an optic swap adds laser safety) plus a few checks that apply to
+every job.
 
-Anyone, at any level, can stop work if something doesn't feel right. That rule
-is written into the checklist itself, on purpose, so it's never forgotten.
+Anyone, at any level, can stop work if something does not feel right. That
+rule is written into every checklist so nobody forgets it.
 """
 
 from __future__ import annotations
