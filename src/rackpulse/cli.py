@@ -1,10 +1,10 @@
 """The ``rackpulse`` command line.
 
-    rackpulse scan --scenario night-shift      # what is broken, and how do we know?
-    rackpulse triage                           # where do I go first?
-    rackpulse safety PSU_FAILED                # what keeps me safe while I fix it?
-    rackpulse rca INC-FRA60-0001               # why did it break?
-    rackpulse dashboard -o out/dashboard.html  # the whole hall on one screen
+rackpulse scan --scenario night-shift      # what is broken, and how do we know?
+rackpulse triage                           # where do I go first?
+rackpulse safety PSU_FAILED                # what keeps me safe while I fix it?
+rackpulse rca INC-FRA60-0001               # why did it break?
+rackpulse dashboard -o out/dashboard.html  # the whole hall on one screen
 """
 
 from __future__ import annotations

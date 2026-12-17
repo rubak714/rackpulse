@@ -1,12 +1,12 @@
-"""A one-file HTML dashboard: the whole data hall on a single screen.
+"""A one-file HTML dashboard: the whole data hall on one screen.
 
-No build step, no JavaScript framework, no CDN. Open the file in any browser,
-even on an air-gapped laptop on the hall floor, and you get:
+No build step, no framework, no CDN. Open the file in any browser, even
+offline, and you get:
 
-* a headline and four numbers that tell you how the night is going,
-* rack elevations where every server is a coloured slot (with an icon, so
-  colour is never the only clue),
-* the incident queue with live-looking SLA bars, in the order to work it.
+* a headline and four numbers that show how the night is going,
+* rack views where every server is a slot with a colour and an icon (so colour
+  is never the only clue),
+* the incident queue with SLA bars, in the order to work it.
 """
 
 from __future__ import annotations
