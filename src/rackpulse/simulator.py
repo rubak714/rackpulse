@@ -196,3 +196,45 @@ def inject_random_faults(
         since = now - timedelta(minutes=rng.randrange(1, 900))
         injected.append(inject_component_fault(server, code, since, rng=rng))
     return injected
+
+
+# ----------------------------------------------------------------------- scenarios
+
+SCENARIOS: dict[str, str] = {
+    "quiet-shift": "A few tired parts across the hall. A good warm-up.",
+    "night-shift": "A realistic night: one rack-level emergency plus a pile of everyday faults.",
+    "pdu-feed-b": "Every B-side PSU in one rack loses input at once. Swap PSUs? Please don't.",
+    "hot-aisle": "One rack's inlet temperature spikes. Servers complain, cooling is to blame.",
+    "tor-down": "A whole rack drops off the network in the same second.",
+}
+
+
+def build_scenario(
+    name: str = "night-shift", seed: int = 7, now: datetime = DEFAULT_NOW,
+) -> Scenario:
+    if name not in SCENARIOS:
+        raise KeyError(f"Unknown scenario {name!r}. Try one of: {', '.join(SCENARIOS)}")
+    rng = random.Random(seed)
+    fleet = build_fleet(seed=seed)
+    scenario = Scenario(fleet=fleet, now=now, seed=seed, name=name)
+    racks = fleet.racks
+
+    def recent() -> datetime:
+        return now - timedelta(minutes=rng.randrange(1, 12))
+
+    if name == "quiet-shift":
+        scenario.injected += inject_random_faults(fleet, 3, rng, now)
+    elif name == "night-shift":
+        rack = rng.choice(racks)
+        code = rng.choice(["RACK_PDU_FEED_LOST", "RACK_HOT_AISLE", "RACK_TOR_DOWN"])
+        scenario.injected.append(inject_rack_fault(rack, code, recent()))
+        others = Fleet(fleet.site, [r for r in racks if r is not rack])
+        scenario.injected += inject_random_faults(others, 7, rng, now)
+    elif name == "pdu-feed-b":
+        rack = rng.choice(racks)
+        scenario.injected.append(inject_rack_fault(rack, "RACK_PDU_FEED_LOST", recent()))
+    elif name == "hot-aisle":
+        scenario.injected.append(inject_rack_fault(rng.choice(racks), "RACK_HOT_AISLE", recent()))
+    elif name == "tor-down":
+        scenario.injected.append(inject_rack_fault(rng.choice(racks), "RACK_TOR_DOWN", recent()))
+    return scenario
