@@ -180,6 +180,33 @@ def cmd_dashboard(args: argparse.Namespace, s: Style) -> int:
     return 0
 
 
+def cmd_explain(args: argparse.Namespace, s: Style) -> int:
+    fault = faults.get(args.code)
+    scope = fault.kind.value if fault.kind else "whole rack"
+    print(s(f"{fault.code}", "bold", "orange"), s(f"· {fault.severity.value} · {scope}", "dim"))
+    print(fault.title)
+    if fault.symptoms:
+        print()
+        print(s("What you will see", "bold"))
+        for key, value in fault.symptoms.items():
+            print(f"  • {key} = {value:g}")
+    print()
+    print(s("What to do", "bold"))
+    for n, step in enumerate(fault.repair, start=1):
+        print(f"  {n}. {step}")
+    print()
+    print(s("Why it usually happens", "bold"))
+    for n, why in enumerate(fault.five_whys, start=1):
+        print(f"  {n}. {why}")
+    print()
+    print(s("How to stop it happening again", "bold"))
+    for item in fault.prevention:
+        print(f"  • {item}")
+    print()
+    print(s(f"Hazards: {', '.join(fault.hazards)}  →  rackpulse safety {fault.code}", "dim"))
+    return 0
+
+
 # ------------------------------------------------------------------------ parser
 
 
@@ -222,6 +249,9 @@ def build_parser() -> argparse.ArgumentParser:
     dash = scenario_args(command("dashboard", "render the hall as a one-file HTML dashboard"))
     dash.add_argument("-o", "--out", default="out/dashboard.html", metavar="FILE")
     dash.set_defaults(fn=cmd_dashboard)
+    explain = command("explain", "the full story of one fault: symptoms, repair, whys")
+    explain.add_argument("code", type=str.upper, choices=sorted(faults.CATALOG), metavar="CODE")
+    explain.set_defaults(fn=cmd_explain)
     return parser
 
 
