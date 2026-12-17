@@ -168,4 +168,5 @@ SEV4 (respond in 4 hours, resolve in 72) is left off the chart so the others sta
 | `dashboard.py` | Offline HTML view of the whole hall | `render` |
 | `handover.py` | Shift hand-over report in Markdown | `build_handover` |
 | `parsers.py` | Read real `smartctl` and `ethtool` output | `parse_smartctl` |
+| `spares.py` | Reserve spare parts in triage order | `plan_parts` |
 | `cli.py` | The `rackpulse` command | `build_parser` |
