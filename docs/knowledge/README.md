@@ -4,7 +4,7 @@ Writing a diagnostics engine forces you to understand *why* hardware fails, not 
 it does. These notes collect the concepts I needed to build each part of RackPulse, written
 as study notes so anyone (including future me before an interview) can learn from them.
 
-| Topic | What's inside |
+| Topic | What is inside |
 |---|---|
 | [Server hardware](server-hardware.md) | Anatomy of a server, FRUs, BMC/IPMI, SMART, RAID, ECC memory, POST |
 | [Networking for the data hall](networking.md) | OSI layers for technicians, ToR/leaf-spine, optics vs. DAC, CRC errors, fibre care |
