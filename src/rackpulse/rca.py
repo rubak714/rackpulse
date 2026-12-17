@@ -58,3 +58,11 @@ def fishbone_mermaid(fault: faults.FaultMode) -> str:
         "```",
     ]
     return "\n".join(lines)
+
+
+def five_whys_table(fault: faults.FaultMode) -> str:
+    rows = ["| # | Question | Answer |", "|---|---|---|"]
+    for n, line in enumerate(fault.five_whys, start=1):
+        question, _, answer = line.partition("? ")
+        rows.append(f"| {n} | {question}? | {answer} |")
+    return "\n".join(rows)
