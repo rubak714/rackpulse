@@ -20,6 +20,7 @@ from rackpulse import (
     diagnostics,
     faults,
     handover,
+    parsers,
     rca,
     simulator,
     triage,
@@ -260,6 +261,32 @@ def cmd_handover(args: argparse.Namespace, s: Style) -> int:
     return 0
 
 
+def cmd_check(args: argparse.Namespace, s: Style) -> int:
+    text = Path(args.file).read_text(encoding="utf-8", errors="replace")
+    if args.tool == "smart":
+        parsed = parsers.parse_smartctl(text, slot=Path(args.file).stem)
+    else:
+        link = Path(args.link).read_text(encoding="utf-8") if args.link else ""
+        parsed = parsers.parse_ethtool(text, link, slot=Path(args.file).stem)
+    if not parsed.found:
+        print(s("Could not find any fields I know in that file. Is it the right output?", "red"))
+        return 2
+    print(s(f"Read {len(parsed.found)} field(s): {', '.join(parsed.found)}", "dim"))
+    verdict = diagnostics.RULES[parsed.component.kind](parsed.component)
+    if verdict is None:
+        print(s("✔ Looks healthy against RackPulse thresholds.", "green", "bold"))
+        return 0
+    code, confidence, evidence = verdict
+    fault = faults.get(code)
+    sure = s(f"{confidence:.0%} confident", "dim")
+    print(f"{s.severity(fault.severity.value)}  {s(code, 'bold')}  {sure}")
+    print(f"      {fault.title}")
+    for line in evidence:
+        print(s(f"      • {line}", "dim"))
+    print(s(f"Next: rackpulse explain {code}", "dim"))
+    return 1
+
+
 # ------------------------------------------------------------------------ parser
 
 
@@ -313,6 +340,11 @@ def build_parser() -> argparse.ArgumentParser:
     ho.add_argument("--hours", type=float, default=4, help="breach look-ahead (default 4)")
     ho.add_argument("-o", "--out", metavar="FILE", help="write it to FILE instead of printing")
     ho.set_defaults(fn=cmd_handover)
+    chk = command("check", "run the rules on real smartctl or ethtool output")
+    chk.add_argument("tool", choices=["smart", "nic"], help="smart: smartctl -a, nic: ethtool -S")
+    chk.add_argument("file", help="saved command output")
+    chk.add_argument("--link", metavar="FILE", help="for nic: saved plain 'ethtool eth0' output")
+    chk.set_defaults(fn=cmd_check)
     return parser
 
 
