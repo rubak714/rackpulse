@@ -13,7 +13,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from rackpulse import __version__, diagnostics, faults, simulator, triage
+from rackpulse import __version__, diagnostics, faults, rca, simulator, triage
 from rackpulse.safety import SafetyGate
 from rackpulse.sla import humanize
 from rackpulse.term import STATE_STYLE, Style, bar
@@ -129,6 +129,31 @@ def cmd_safety(args: argparse.Namespace, s: Style) -> int:
     return 0
 
 
+def cmd_rca(args: argparse.Namespace, s: Style) -> int:
+    scenario, _, incidents = _load(args)
+    if args.all:
+        chosen = incidents
+    else:
+        wanted = (args.incident or "").upper()
+        chosen = [i for i in incidents if i.id == wanted]
+        if not chosen:
+            ids = ", ".join(i.id for i in incidents) or "none"
+            print(s(f"No incident {args.incident!r} in this scenario. Open incidents: {ids}",
+                    "red"), file=sys.stderr)
+            return 2
+    for inc in chosen:
+        report = rca.build_report(inc, scenario.now)
+        if args.out:
+            out_dir = Path(args.out)
+            out_dir.mkdir(parents=True, exist_ok=True)
+            path = out_dir / f"{inc.id}.md"
+            path.write_text(report, encoding="utf-8")
+            print(s("✔", "green"), f"wrote {path}")
+        else:
+            print(report)
+    return 0
+
+
 # ------------------------------------------------------------------------ parser
 
 
@@ -163,6 +188,11 @@ def build_parser() -> argparse.ArgumentParser:
     safety.add_argument("code", type=str.upper, choices=sorted(faults.CATALOG), metavar="CODE")
     safety.add_argument("--markdown", metavar="FILE", help="also save it as a Markdown checklist")
     safety.set_defaults(fn=cmd_safety)
+    rca_cmd = scenario_args(command("rca", "write a root cause analysis report"))
+    rca_cmd.add_argument("incident", nargs="?", help="incident id, e.g. INC-FRA60-0001")
+    rca_cmd.add_argument("--all", action="store_true", help="one report per open incident")
+    rca_cmd.add_argument("-o", "--out", metavar="DIR", help="write reports into DIR")
+    rca_cmd.set_defaults(fn=cmd_rca)
     return parser
 
 
