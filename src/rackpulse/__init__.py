@@ -5,4 +5,4 @@ Center Operations technician: find the failing part, fix it safely, beat the
 SLA clock, and find out why it broke.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
