@@ -206,8 +206,8 @@ rackpulse scan --scenario hot-aisle --seed 5 --check
 
 ## 🦺 Safety first (and second, and third)
 
-No repair can start until its safety checklist is fully ticked. That's not a guideline in
-the docs; it's [enforced in code](src/rackpulse/safety.py):
+No repair can start until its safety checklist is fully ticked. This is not only written
+in the docs, it is [enforced in the code](src/rackpulse/safety.py):
 
 ```python
 gate = SafetyGate.for_fault("PSU_FAILED")
@@ -215,13 +215,13 @@ gate.require_cleared()
 # SafetyGateError: Repair for PSU_FAILED is blocked: 11 safety item(s) still open.
 ```
 
-Every checklist is built from the fault's real hazards, on top of four checks that apply
-to every single job. The fourth one is my favourite:
+Every checklist comes from the real hazards of that fault, plus four checks for every job.
+The fourth one is my favourite:
 
 > **Stop-work authority:** if anything feels unsafe, stop and escalate. Nobody will mind.
 
-Read more in [Safety culture](docs/safety-culture.md): the hazard map, the hierarchy of
-controls in data hall terms, and why near misses are the cheapest lessons there are.
+More in [Safety culture](docs/safety-culture.md): the hazard map, the hierarchy of
+controls for a data hall, and why near misses are the cheapest lessons you can get.
 
 ---
 
