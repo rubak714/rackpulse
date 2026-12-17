@@ -33,4 +33,5 @@ how I checked it, and what I still want to learn.
 | 10 | [Safety culture](10-safety-culture.md) | What can actually hurt you in a data hall? |
 | 11 | [Python and testing](11-python-and-testing.md) | How do I know my code is right? |
 | 12 | [Git and GitHub](12-git-and-github.md) | What makes a repository look professional? |
+| 14 | [Spare parts and time](14-spare-parts-and-time.md) | What if there is no spare on the shelf? |
 | 13 | [What I still need to learn](13-what-i-still-need-to-learn.md) | What can a simulator not teach me? |
