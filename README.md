@@ -45,6 +45,21 @@ something we can actually fix.
 
 ---
 
+## 🛠️ How this was built (honestly)
+
+**Claude, an AI assistant, wrote most of the code, tests and docs.** I chose the goal (the
+AWS Data Center Operations role), set the requirements and the quality bar, set the
+honesty rules you are reading right now, and I own this repository. I am learning every
+part of it so I can explain any file without notes, and I record that in my
+[learning journey](docs/learning-journey/README.md).
+
+Hands-on practice is a separate thing, and I only claim what I have done. My
+[hands-on proof page](docs/hands-on-lab/proof.md) shows dated screenshots from my own
+devices, and it stays empty until I do the work. Full details:
+[How this was built](docs/how-this-was-built.md).
+
+---
+
 ## 🚀 Quick start (60 seconds)
 
 You only need Python 3.10 or newer. No Docker, no cloud account, nothing else to install.
