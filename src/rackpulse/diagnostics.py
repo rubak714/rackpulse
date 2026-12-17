@@ -79,6 +79,7 @@ PSU_MIN_INPUT_VOLTAGE = 180
 NIC_CRC_WARN_1H = 1000
 NIC_FLAPS_WARN_1H = 5
 NIC_RX_POWER_LOW_DBM = -8.0
+NIC_RX_POWER_DRIFT_DBM = -6.0  # still working, but the margin is going
 DIMM_CORRECTABLE_WARN_24H = 500
 FAN_MIN_RPM = 1000
 CPU_HOT_C = 90
@@ -173,6 +174,15 @@ def _nic(c: Component) -> Verdict | None:
             evidence.append(f"rx optical power low: {t['rx_power_dbm']:.1f} dBm")
             confidence = 0.88
         return "NIC_CRC_ERRORS", confidence, tuple(evidence)
+    if t["rx_power_dbm"] <= NIC_RX_POWER_DRIFT_DBM:
+        return (
+            "OPTIC_DOM_DRIFT",
+            0.7,
+            (
+                f"rx optical power: {t['rx_power_dbm']:.1f} dBm (healthy is about -1 to -3)",
+                f"CRC errors still low: {t['crc_errors_1h']:.0f} in the last hour",
+            ),
+        )
     if t["speed_gbps"] < t["expected_speed_gbps"]:
         return (
             "NIC_SPEED_MISMATCH",
