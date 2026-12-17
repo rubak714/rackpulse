@@ -58,3 +58,32 @@ catalogue to find a fault.** The simulator uses the catalogue to *break* things;
 engine has to work out what broke from the telemetry alone, exactly like a technician
 reading a BMC log. The catalogue only comes back in later, to supply the title, the repair
 steps, the hazards and the five whys for a fault that has already been diagnosed.
+
+## A night shift, step by step
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Tech as 👩‍🔧 On-shift technician
+    participant CLI as rackpulse
+    participant Diag as Diagnostics
+    participant Tri as Triage
+    participant Gate as Safety gate
+    participant RCA as RCA
+
+    Tech->>CLI: rackpulse scan --scenario night-shift
+    CLI->>Diag: diagnose_fleet(fleet)
+    Diag->>Diag: component pass (every part vs. baseline)
+    Diag->>Diag: correlation pass (10× PSU-B input lost → one PDU feed)
+    Diag-->>CLI: findings + evidence
+    Tech->>CLI: rackpulse triage
+    CLI->>Tri: open incidents, start SLA clocks
+    Tri-->>Tech: "Go first: rack B02, SEV1, 53m left"
+    Tech->>CLI: rackpulse safety RACK_PDU_FEED_LOST
+    CLI->>Gate: build checklist from hazards
+    Gate-->>Tech: electrical · arc flash · stop-work authority
+    Note over Tech,Gate: No ticks, no repair. Facilities owns the PDU.
+    Tech->>CLI: rackpulse rca INC-FRA60-0008 -o out/rca
+    CLI->>RCA: five whys + fishbone + actions
+    RCA-->>Tech: blameless Markdown report
+```
