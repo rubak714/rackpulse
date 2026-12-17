@@ -422,6 +422,7 @@ center work too, these might save you some time:
 | Read | You will learn |
 |---|---|
 | [My learning journey](docs/learning-journey/README.md) | What I did not know, how I learned it, and what I still want to learn |
+| [What I watched and learned](docs/learning-journey/what-i-watched-and-learned.md) | The videos I study with, mapped to each topic |
 | [Server hardware](docs/knowledge/server-hardware.md) | FRUs, BMC/IPMI/Redfish, SMART, RAID, ECC memory, POST |
 | [Networking for the data hall](docs/knowledge/networking.md) | OSI layers for technicians, ToR and leaf-spine, optics vs. DAC, CRC |
 | [Power and cooling](docs/knowledge/power-and-cooling.md) | A/B feeds, PDUs, UPS, N+1 vs. 2N, hot and cold aisles |
