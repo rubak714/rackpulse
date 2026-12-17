@@ -73,6 +73,7 @@ def build_report(incident: Incident, now: datetime, author: str = "On-shift DCO 
     fault = f.fault
     clock = incident.clock(now)
     root_cause = fault.five_whys[-1].partition("? ")[2]
+    where = f.target if f.is_rack_level else f"{f.target} (rack {f.rack_id})"
 
     timeline = [f"| {incident.opened_at:%Y-%m-%d %H:%M} | Alarm raised, incident opened |"]
     if incident.acknowledged_at:
@@ -91,7 +92,7 @@ def build_report(incident: Incident, now: datetime, author: str = "On-shift DCO 
         "| | |",
         "|---|---|",
         f"| **Severity** | {fault.severity.value} |",
-        f"| **Where** | {f.target} (rack {f.rack_id}) |",
+        f"| **Where** | {where} |",
         f"| **Detected** | {incident.opened_at:%Y-%m-%d %H:%M} |",
         f"| **SLA** | {clock.state.value}, {humanize(clock.time_left)} left on the resolve timer |",
         f"| **Diagnosis confidence** | {f.confidence:.0%} |",
