@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from dataclasses import dataclass, field
+from datetime import datetime
 from enum import Enum
 
 
@@ -89,6 +90,8 @@ class Component:
     serial: str
     health: Health = Health.OK
     telemetry: dict[str, float] = field(default_factory=dict)
+    # When the BMC first logged an alarm for this part (None while healthy).
+    alarm_since: datetime | None = None
 
     def __post_init__(self) -> None:
         # Start from the healthy baseline and let callers override readings.
@@ -134,6 +137,8 @@ class Rack:
     servers: list[Server] = field(default_factory=list)
     tor_uplinks_total: int = 4
     tor_uplinks_up: int = 4
+    # When a rack-level alarm (cooling, power feed, ToR) first fired.
+    alarm_since: datetime | None = None
 
     @property
     def health(self) -> Health:
