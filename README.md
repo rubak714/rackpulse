@@ -359,3 +359,44 @@ center work too, these might save you some time:
 | [Runbooks](docs/runbooks/README.md) | Step-by-step repairs with decision flowcharts |
 
 Each page ends with self-check questions. No peeking.
+
+---
+
+## 🛣️ Roadmap
+
+Things I'd love to add next. Ideas and pull requests are very welcome!
+
+- [x] Component diagnostics for disks, PSUs, NICs, DIMMs, fans and CPUs
+- [x] Rack-level correlation for power feeds, ToR switches and cooling
+- [x] SLA triage, safety gate, blameless RCA, offline dashboard
+- [ ] `BMC_UNRESPONSIVE` and `OPTIC_DOM_DRIFT` fault modes (slow failures are sneaky)
+- [ ] Replay mode: step through a shift minute by minute and watch SLA clocks tick
+- [ ] Spare-parts inventory, so triage knows when you *can't* fix something tonight
+- [ ] Import real `smartctl` and `ethtool` output so the rules can run on a real machine
+- [ ] Shift hand-over report: what's open, what's at risk, what the next shift should know
+
+## 🤝 Contributing
+
+Found a bug, know a failure mode I've missed, or have a better five whys? I'd genuinely love
+to hear it. Start with [CONTRIBUTING.md](CONTRIBUTING.md); there's even an issue form for
+[proposing a new fault mode](../../issues/new?template=new_fault_mode.yml).
+Please be kind: we follow a [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## 🙏 Acknowledgements
+
+- Built with help from **[Claude](https://claude.ai)** (Anthropic's AI assistant) as a pair
+  programmer: drafting code, tests and docs, which I reviewed, ran, questioned and learned from.
+- The fishbone diagram is Kaoru Ishikawa's; the five whys come from the Toyota Production
+  System. Both are still the best tools I know for turning a bad night into a better process.
+- Every data center technician who has ever written a good runbook. You're the real heroes
+  of 3am.
+
+## 📄 License
+
+[MIT](LICENSE). Use it, learn from it, break it on purpose. That's what it's for.
+
+<div align="center">
+<br>
+<sub>Made with curiosity, lots of coffee ☕ and a deep respect for everyone who keeps the cloud running.<br>
+If this made you smile or taught you something, a ⭐ would make my day.</sub>
+</div>
