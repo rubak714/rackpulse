@@ -58,3 +58,17 @@ def test_summary_headline():
 
 def test_quiet_summary():
     assert "quiet" in triage.summarize([], NOW).headline()
+
+
+def test_forecast_lists_what_breaches_next_soonest_first():
+    a = finding("FAN_FAILED", 60 * 22, "a")  # SEV3, about 2h left
+    b = finding("DISK_FAILED", 60 * 3, "b")  # SEV2, about 1h left
+    c = finding("FAN_FAILED", 10, "c")  # SEV3, almost a full day left
+    incidents = triage.open_incidents([a, b, c], NOW)
+    soon = triage.forecast(incidents, NOW, hours=3)
+    assert [i.finding.hostname for i in soon] == ["b", "a"]
+
+
+def test_forecast_skips_already_breached():
+    late = finding("FAN_FAILED", 60 * 30, "late")
+    assert triage.forecast(triage.open_incidents([late], NOW), NOW, hours=100) == []
