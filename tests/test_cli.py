@@ -61,3 +61,17 @@ def test_dashboard_writes_html(capsys, tmp_path):
 def test_unknown_command_exits_with_usage():
     with pytest.raises(SystemExit):
         cli.main(["reboot-everything"])
+
+
+def test_explain_tells_the_whole_story(capsys):
+    code, out, _ = run(capsys, "explain", "psu_input_lost")
+    assert code == 0
+    for heading in ("What you will see", "What to do", "Why it usually happens"):
+        assert heading in out
+    assert "rackpulse safety PSU_INPUT_LOST" in out
+
+
+def test_explain_rack_fault_has_no_symptom_list(capsys):
+    _, out, _ = run(capsys, "explain", "RACK_TOR_DOWN")
+    assert "whole rack" in out
+    assert "What you will see" not in out
