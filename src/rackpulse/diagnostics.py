@@ -52,6 +52,22 @@ class Finding:
     def is_rack_level(self) -> bool:
         return self.hostname is None
 
+    def to_dict(self) -> dict:
+        """A JSON-friendly view, for scripts and other tools."""
+        return {
+            "code": self.code,
+            "severity": self.severity.value,
+            "title": self.fault.title,
+            "rack_id": self.rack_id,
+            "hostname": self.hostname,
+            "slot": self.slot,
+            "target": self.target,
+            "confidence": self.confidence,
+            "evidence": list(self.evidence),
+            "detected_at": self.detected_at.isoformat() if self.detected_at else None,
+            "related": list(self.related),
+        }
+
 
 # ------------------------------------------------------------------ thresholds
 # Kept in one place so they are easy to argue about in a code review.
