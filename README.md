@@ -227,21 +227,21 @@ controls for a data hall, and why near misses are the cheapest lessons you can g
 
 ## 📝 Root cause analysis, the blameless way
 
-Fixing the box is tonight's job. Fixing the *reason* is this week's.
+Fixing the box is the job for tonight. Fixing the reason is the job for this week.
 
 ```bash
 rackpulse rca INC-FRA60-0008 -o out/rca     # one incident
 rackpulse rca --all -o out/rca              # every open incident
 ```
 
-Every report contains: what happened, the evidence, a timeline, **five whys**, a **fishbone
-diagram** that renders right here on GitHub, repair steps, prevention actions with owners,
-and safety notes. Have a look at a real one:
+Every report has: what happened, the evidence, a timeline, **five whys**, a **fishbone
+diagram** that GitHub draws for you, repair steps, prevention actions with owners, and
+safety notes. Have a look at two real ones:
 
-- 🌡️ [Hot aisle in rack B04](docs/examples/rca-hot-aisle.md) (rack-level, 20 alarms folded into one)
-- 🔌 [A failed power supply](docs/examples/rca-psu-failed.md) (single component, SLA at risk)
+- 🌡️ [Hot aisle in rack B04](docs/examples/rca-hot-aisle.md) (whole rack, 20 alarms folded into one)
+- 🔌 [A failed power supply](docs/examples/rca-psu-failed.md) (one part, SLA at risk)
 
-A taste of the fishbone for a hot aisle:
+A small piece of the fishbone for a hot aisle:
 
 ```mermaid
 flowchart LR
