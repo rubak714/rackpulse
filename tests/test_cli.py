@@ -132,3 +132,10 @@ def test_check_rejects_unknown_text(capsys, tmp_path):
     junk.write_text("hello")
     code, out, _ = run(capsys, "check", "smart", str(junk))
     assert code == 2 and "right output" in out
+
+
+def test_spares_command(capsys):
+    code, out, _ = run(capsys, "spares", "--stock", "psu=0,disk=0")
+    assert code == 0 and "order one" in out and "cannot be finished tonight" in out
+    code, _, err = run(capsys, "spares", "--stock", "disk")
+    assert code == 2 and "part=count" in err
