@@ -314,3 +314,22 @@ Three design choices I made on purpose:
    tune in a code review.
 
 The full tour, with five diagrams, is in [docs/architecture.md](docs/architecture.md).
+
+---
+
+## ✅ Quality, because "it works on my machine" isn't a strategy
+
+```bash
+pip install -e ".[dev]"
+pytest                          # 180+ tests in well under a second
+ruff check src tests            # lint
+ruff format --check src tests   # formatting
+```
+
+- **CI on every push** across Python 3.10, 3.11, 3.12 and 3.13.
+- A **night-shift smoke job** runs every scenario end to end, checks the engine against
+  ground truth, and uploads the dashboard and RCAs as a downloadable artifact.
+- **Parametrised guard-rail tests:** every fault in the catalogue must have symptoms,
+  repair steps, hazards, exactly five whys, a fishbone and prevention actions, or the build
+  goes red. *A fault without a repair is just a complaint.*
+- **Escaping test** for the dashboard, because hostnames are data, and data can be cheeky.
