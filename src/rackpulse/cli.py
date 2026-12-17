@@ -11,8 +11,10 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
 from rackpulse import __version__, diagnostics, faults, simulator, triage
+from rackpulse.safety import SafetyGate
 from rackpulse.sla import humanize
 from rackpulse.term import STATE_STYLE, Style, bar
 
@@ -104,6 +106,29 @@ def cmd_triage(args: argparse.Namespace, s: Style) -> int:
     return 0
 
 
+def cmd_safety(args: argparse.Namespace, s: Style) -> int:
+    gate = SafetyGate.for_fault(args.code)
+    fault = faults.get(args.code)
+    print(s(f"Safety checklist · {fault.code}", "bold", "orange"))
+    print(f"{fault.title}")
+    print()
+    for hazard in gate.hazards:
+        print(f"  {s('⚠', 'yellow')}  {s(hazard.title, 'bold')}")
+    print()
+    for n, item in enumerate(gate.items, start=1):
+        tag = s(f" [{item.hazard}]", "dim") if item.hazard else ""
+        print(f"  {n:>2}. [ ] {item.text}{tag}")
+    print()
+    if args.markdown:
+        Path(args.markdown).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.markdown).write_text(gate.to_markdown(), encoding="utf-8")
+        print(s(f"Saved a printable copy to {args.markdown}", "green"))
+    print(s("Every box ticked? Then, and only then, start the repair:", "dim"))
+    for n, step in enumerate(fault.repair, start=1):
+        print(s(f"  {n}. {step}", "dim"))
+    return 0
+
+
 # ------------------------------------------------------------------------ parser
 
 
@@ -134,6 +159,10 @@ def build_parser() -> argparse.ArgumentParser:
     scenario_args(command("triage", "the incident queue, in the order to work it")).set_defaults(
         fn=cmd_triage
     )
+    safety = command("safety", "the safety checklist for a fault code")
+    safety.add_argument("code", type=str.upper, choices=sorted(faults.CATALOG), metavar="CODE")
+    safety.add_argument("--markdown", metavar="FILE", help="also save it as a Markdown checklist")
+    safety.set_defaults(fn=cmd_safety)
     return parser
 
 
