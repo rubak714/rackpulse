@@ -41,3 +41,32 @@ five times in a row.
 > safety thinking, the tests, and the effort. My real-world hands-on practice lives
 > separately in the [hands-on lab log](docs/hands-on-lab/README.md), where every entry is
 > something I actually did with my own hands.
+
+---
+
+## 🚀 Quick start (60 seconds)
+
+No dependencies, no Docker, no cloud account. Just Python 3.10 or newer.
+
+```bash
+git clone https://github.com/rubak714/rackpulse.git
+cd rackpulse
+pip install -e .
+
+rackpulse triage        # what's broken tonight, and where do I walk first?
+```
+
+<p align="center"><img src="docs/assets/demo-triage.png" alt="rackpulse triage output: eight incidents sorted by severity and SLA time left, with a hot aisle in rack B04 at the top" width="820"></p>
+
+That's the default **night shift**: one rack-level emergency, two breached SLAs, one at
+risk, and a few tired parts. The tool tells you to go to rack B04 first, and why. (Spoiler:
+it's not the servers. It's the air.)
+
+Then keep going:
+
+```bash
+rackpulse scan                           # every finding, with the evidence behind it
+rackpulse safety RACK_HOT_AISLE          # the checklist you tick BEFORE touching anything
+rackpulse rca INC-FRA60-0008             # a blameless root cause analysis, in Markdown
+rackpulse dashboard -o out/hall.html     # the whole hall on one screen, works offline
+```
