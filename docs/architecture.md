@@ -106,3 +106,30 @@ stateDiagram-v2
     Acknowledged --> Breached: resolve window missed
     Breached --> SafetyCheck: still fix it, safely
 ```
+
+## How the correlation pass thinks
+
+This is the heart of the tool, and it's the part that turns a list of alarms into an
+actual diagnosis.
+
+```mermaid
+flowchart TD
+    A["Findings in one rack"] --> B{"≥ 60% of hosts<br/>lost input on the<br/>same PSU slot?"}
+    B -- yes --> PDU["🔌 RACK_PDU_FEED_LOST<br/>call facilities, don't swap PSUs"]
+    B -- no --> C{"ToR uplinks all down<br/>or ≥ 60% links down?"}
+    C -- yes --> TOR["🔀 RACK_TOR_DOWN<br/>it's the switch, not the servers"]
+    C -- no --> D{"Median inlet<br/>≥ 30°C?"}
+    D -- yes --> HOT["🌡️ RACK_HOT_AISLE<br/>cooling problem, CPUs are victims"]
+    D -- no --> E["Keep each component finding<br/>and fix them one by one"]
+    PDU --> F["Fold the member alarms<br/>into one incident"]
+    TOR --> F
+    HOT --> F
+
+    style PDU fill:#3a1414,stroke:#dc3c3d,color:#fff
+    style TOR fill:#3a1414,stroke:#dc3c3d,color:#fff
+    style HOT fill:#3a1414,stroke:#dc3c3d,color:#fff
+    style E fill:#14261a,stroke:#0aac23,color:#eef2f6
+```
+
+The thresholds live at the top of `diagnostics.py` as named constants, so they're easy to
+find, argue about and tune.
