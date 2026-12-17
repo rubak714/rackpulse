@@ -28,7 +28,7 @@
 
   <!-- raised floor -->
   <rect x="30" y="306" width="700" height="18" rx="4" fill="#16263a"/>
-  <text x="380" y="319" font-size="11" fill="#9cc2f0" text-anchor="middle">raised floor plenum · ~18–24°C supply air from the cooling units</text>
+  <text x="380" y="319" font-size="11" fill="#9cc2f0" text-anchor="middle">raised floor plenum · ~18 to 24°C supply air from the cooling units</text>
   <path d="M380 304 V250" stroke="#5b8ac2" stroke-width="4" marker-end="url(#cold)"/>
   <path d="M340 304 V260" stroke="#5b8ac2" stroke-width="3" marker-end="url(#cold)"/>
   <path d="M420 304 V260" stroke="#5b8ac2" stroke-width="3" marker-end="url(#cold)"/>
@@ -41,7 +41,7 @@
   <!-- return -->
   <path d="M80 200 C60 150 70 120 100 110" stroke="#ff6b6b" stroke-width="3" fill="none" stroke-dasharray="5 5" marker-end="url(#hot)"/>
   <path d="M680 200 C700 150 690 120 660 110" stroke="#ff6b6b" stroke-width="3" fill="none" stroke-dasharray="5 5" marker-end="url(#hot)"/>
-  <text x="115" y="250" font-size="11" fill="#ffb3b3" text-anchor="middle">~35–45°C exhaust</text>
+  <text x="115" y="250" font-size="11" fill="#ffb3b3" text-anchor="middle">~35 to 45°C exhaust</text>
   <text x="645" y="250" font-size="11" fill="#ffb3b3" text-anchor="middle">back to cooling</text>
 
   <!-- the fault: open door -->
