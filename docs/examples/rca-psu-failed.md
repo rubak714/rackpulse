@@ -32,7 +32,7 @@ Power supply failed: server running on a single PSU. Diagnostics flagged **fra60
 
 | # | Question | Answer |
 |---|---|---|
-| 1 | Why is the server on one PSU? | PSU-B reports failed with zero output. |
+| 1 | Why is the server on one PSU? | One of its two PSUs reports failed with zero output. |
 | 2 | Why did PSU-B fail? | An internal capacitor failed after a long service life. |
 | 3 | Why so old? | This PSU model is past its recommended replacement age. |
 | 4 | Why wasn't it replaced? | No age-based PSU refresh is tracked for this fleet. |
@@ -81,3 +81,4 @@ flowchart LR
 
 - **Electrostatic discharge can silently damage components.** Wrist strap clipped to a bare-metal ground point and tested.
 - **Live power inside the rack.** Identify which PDU feed powers what before touching any cord.
+
