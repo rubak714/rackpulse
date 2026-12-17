@@ -390,6 +390,28 @@ Each page ends with self-check questions. No peeking.
 
 ---
 
+## 💡 What I care about
+
+<!-- DRAFT for rubaiya: rewrite these in your own words before you share the repo. -->
+
+- **Honesty over hype.** I say what I did and what I did not do. If I have not done
+  something yet, I say "not yet", and then I go and do it.
+- **Safety before speed.** A fast repair that hurts someone is a failure. I like that
+  this project makes safety impossible to skip.
+- **Learning by asking why.** I ask the basic questions, then I ask why until it makes
+  sense, then I check it myself.
+- **Owning the result.** If my name is on it, I can explain it, and I fix it when it breaks.
+- **Kindness in teams.** Blameless reviews, clear docs, and helping the next person on shift.
+
+## 🎯 What I am doing next
+
+- [ ] Hands-on lab exercises on my own PC, with [dated proof](docs/hands-on-lab/proof.md)
+- [ ] My own fault mode in RackPulse, written and committed by me
+- [ ] Explain every module out loud without notes
+- [ ] Study for a hardware certification (for example CompTIA A+)
+
+---
+
 ## 🛣️ Roadmap
 
 What I want to add next. Ideas and pull requests are very welcome!
