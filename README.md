@@ -147,3 +147,55 @@ cause is the one thing those servers share:
 And because the simulator remembers what it *really* broke, every run can be scored.
 Across all five scenarios and many seeds, the engine scores **100% precision and 100%
 recall** (and there's a [test](tests/test_diagnostics.py) that keeps it that way).
+
+---
+
+## 🎯 Practice mode: can you beat the engine?
+
+Every scenario is seeded, so you and a friend can run the exact same broken hall and
+compare answers. Read the clues, make your call, then open the answer.
+
+| Scenario | The night you're in for |
+|---|---|
+| `quiet-shift` | A few tired parts across the hall. A good warm-up. |
+| `night-shift` | One rack-level emergency plus a pile of everyday faults. *(default)* |
+| `pdu-feed-b` | Every B-side PSU in one rack loses input at once. |
+| `hot-aisle` | One rack's inlet temperature spikes. |
+| `tor-down` | A whole rack drops off the network in the same second. |
+
+**Puzzle 1.** Ten servers, same rack. Every PSU-B reports `input_voltage: 0`. Every PSU-A
+reports double its usual load. What do you do?
+
+<details><summary>Show the answer</summary>
+
+Don't touch a single PSU. The PSUs are fine; they just aren't being fed. This is
+`RACK_PDU_FEED_LOST`, a **SEV1**, because every host is now one fault away from going dark.
+Escalate to facilities and electrical with the rack ID and feed letter, and keep clear of the
+PDU. Run `rackpulse safety RACK_PDU_FEED_LOST` to see why (hint: arc flash).
+</details>
+
+**Puzzle 2.** One host, CRC errors at ~5,000 an hour, rx optical power at -10 dBm, link up.
+Cable, optic or NIC?
+
+<details><summary>Show the answer</summary>
+
+None of them yet. Inspect the fibre end-face first: low light plus CRC errors is very often
+just **dirt**. Inspect, clean, inspect again, clear the counters and watch for five minutes.
+Only then swap the cable, then the optic, then the NIC, one at a time. See the
+[network runbook](docs/runbooks/network-links.md).
+</details>
+
+**Puzzle 3.** A CPU is at 97°C and throttling. You have thermal paste in your pocket. Go?
+
+<details><summary>Show the answer</summary>
+
+Check the **inlet** temperature first. If the air going into the server is hot, the whole
+rack will look like this, and re-pasting CPUs fixes nothing. If inlet is normal and only
+this CPU is hot, *then* look at fans, airflow and the heatsink.
+</details>
+
+Want the engine's answer for a whole hall?
+
+```bash
+rackpulse scan --scenario hot-aisle --seed 5 --check
+```
