@@ -263,20 +263,20 @@ flowchart LR
 
 ## ⏱️ Severity and the SLA clock
 
-Every incident starts two timers the moment it's detected. *(Illustrative targets for the
-simulation, not any company's real internal SLAs.)*
+Every incident starts two timers when it is detected. *(These are example targets for the
+simulation, not the real internal SLAs of any company.)*
 
 | Severity | Means | Respond within | Resolve within |
 |---|---|---|---|
-| 🔴 **SEV1** | A whole rack, or many hosts, affected right now | 5 min | 1 h |
-| 🟠 **SEV2** | One host down, or redundancy lost | 15 min | 4 h |
-| 🟡 **SEV3** | Degraded but serving; a part is getting tired | 1 h | 24 h |
+| 🔴 **SEV1** | A whole rack, or many servers, affected right now | 5 min | 1 h |
+| 🟠 **SEV2** | One server down, or the backup (redundancy) is gone | 15 min | 4 h |
+| 🟡 **SEV3** | Still working but a part is getting tired | 1 h | 24 h |
 | 🔵 **SEV4** | Cosmetic or capacity only | 4 h | 72 h |
 
-The queue is sorted by **severity first**, then SLA state (breached → at risk → on track),
-then time left. A SEV1 that's on track still beats a late SEV3, because a dead rack hurts
-more people than a tired disk. When less than a quarter of the window is left, the
-incident turns **at-risk**, so it gets attention *before* it breaches, not after.
+The queue is sorted by **severity first**, then SLA state (breached, then at risk, then on
+track), then time left. A SEV1 that is on track still goes before a late SEV3, because a
+dead rack hurts more people than a tired disk. When less than a quarter of the time is
+left, the incident turns **at risk**, so it gets attention before it breaches and not after.
 
 ---
 
