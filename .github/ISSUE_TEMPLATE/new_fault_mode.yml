@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Every fault in the catalogue needs the full story. If you've seen this one on a real
-        data hall floor, your experience is exactly what we're after.
+        Every fault in the catalogue needs the full story. If you have seen this one on a real
+        data hall floor, I would really like to hear about it.
   - type: input
     id: title
     attributes:
