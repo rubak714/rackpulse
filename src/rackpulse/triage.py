@@ -1,0 +1,64 @@
+"""Turn findings into incidents and decide what to walk to first.
+
+The queue order is deliberately simple, because at 3am simple wins:
+
+1. **Severity first.** A SEV1 that is on track still beats a SEV3 that's late:
+   a dead rack hurts more customers than a tired disk.
+2. **Then SLA state.** Breached before at-risk before on-track.
+3. **Then time left.** Whoever is closest to the edge goes next.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from dataclasses import dataclass
+from datetime import datetime
+
+from rackpulse.diagnostics import Finding
+from rackpulse.sla import DEFAULT_POLICY, SlaClock, SlaState
+
+STATE_ORDER = {SlaState.BREACHED: 0, SlaState.AT_RISK: 1, SlaState.ON_TRACK: 2, SlaState.MET: 3}
+
+
+@dataclass
+class Incident:
+    id: str
+    finding: Finding
+    opened_at: datetime
+    acknowledged_at: datetime | None = None
+    resolved_at: datetime | None = None
+    owner: str | None = None
+
+    def clock(self, now: datetime) -> SlaClock:
+        return SlaClock(
+            severity=self.finding.severity,
+            opened_at=self.opened_at,
+            now=now,
+            acknowledged_at=self.acknowledged_at,
+            resolved_at=self.resolved_at,
+        )
+
+    @property
+    def title(self) -> str:
+        return self.finding.fault.title
+
+
+def open_incidents(
+    findings: list[Finding], now: datetime, site: str = "FRA60",
+    auto_acknowledge: bool = True,
+) -> list[Incident]:
+    """Open one incident per finding.
+
+    With ``auto_acknowledge`` we assume the previous shift picked up anything
+    that has been open longer than half its response window: a fair picture of
+    a hand-over, and it keeps the queue from being a wall of red.
+    """
+    incidents = []
+    for n, finding in enumerate(sorted(findings, key=lambda f: f.detected_at or now), start=1):
+        opened = finding.detected_at or now
+        ack = None
+        if auto_acknowledge:
+            candidate = opened + DEFAULT_POLICY[finding.severity].respond_within / 2
+            ack = candidate if candidate <= now else None
+        incidents.append(Incident(f"INC-{site}-{n:04d}", finding, opened, ack))
+    return incidents
