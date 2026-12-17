@@ -279,3 +279,38 @@ def diagnose_fleet(fleet: Fleet) -> list[Finding]:
         per_rack = [f for server in rack.servers for f in diagnose_server(server)]
         findings.extend(correlate_rack(rack, per_rack))
     return sorted(findings, key=lambda f: (f.severity.rank, f.rack_id, f.target))
+
+
+# ------------------------------------------------------------- practice scoring
+
+
+@dataclass(frozen=True)
+class Scorecard:
+    correct: tuple[str, ...]
+    missed: tuple[str, ...]
+    false_alarms: tuple[str, ...]
+
+    @property
+    def precision(self) -> float:
+        found = len(self.correct) + len(self.false_alarms)
+        return len(self.correct) / found if found else 1.0
+
+    @property
+    def recall(self) -> float:
+        truth = len(self.correct) + len(self.missed)
+        return len(self.correct) / truth if truth else 1.0
+
+
+def score(findings: list[Finding], injected: list) -> Scorecard:
+    """Compare findings with the simulator's ground truth (``InjectedFault``s)."""
+
+    def key_finding(f: Finding) -> str:
+        return f"{f.code}@{f.rack_id if f.is_rack_level else f.hostname + '/' + str(f.slot)}"
+
+    found = {key_finding(f) for f in findings}
+    truth = {f"{i.code}@{i.target}" for i in injected}
+    return Scorecard(
+        correct=tuple(sorted(found & truth)),
+        missed=tuple(sorted(truth - found)),
+        false_alarms=tuple(sorted(found - truth)),
+    )
