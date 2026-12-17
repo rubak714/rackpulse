@@ -363,6 +363,15 @@ RAID 1, crimping and testing cables, new thermal paste on a CPU...). Each one is
 fault in RackPulse. Every entry has a date, the steps, photos and what I learned, including
 what went wrong the first time. That part most of all.
 
+### 📸 Hands-on proof
+
+| Exercise | Date | Proof |
+|---|---|---|
+| *First entries coming soon* | | [proof page](docs/hands-on-lab/proof.md) |
+
+I add a row here only after I have done the exercise on my own device, with a dated
+screenshot or photo.
+
 ## 📚 Learn with me
 
 I had to learn a lot to build this, so I wrote it down. If you are starting out in data
