@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" role="img" aria-labelledby="t d" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title id="t">How RackPulse follows a fault</title>
+<desc id="d">Seven steps: simulate, diagnose, correlate, triage, safety gate, repair, learn with an RCA, and prevention actions loop back to the start.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa8b6"/></marker>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity=".45"/></filter></defs>
+<rect width="1100" height="620" rx="20" fill="#0f1720"/>
+<text x="40" y="58" font-size="30" font-weight="800" fill="#eef2f6">From alarm to lesson <tspan fill="#ff9900">·</tspan> <tspan font-weight="500" fill="#9aa8b6" font-size="22">how RackPulse follows a fault</tspan></text>
+<path d="M266 195.0 L302 195.0" stroke="#9aa8b6" stroke-width="3" marker-end="url(#ar)" fill="none"/>
+<path d="M536 195.0 L572 195.0" stroke="#9aa8b6" stroke-width="3" marker-end="url(#ar)" fill="none"/>
+<path d="M806 195.0 L842 195.0" stroke="#9aa8b6" stroke-width="3" marker-end="url(#ar)" fill="none"/>
+<path d="M960.0 286 L960.0 372" stroke="#9aa8b6" stroke-width="3" marker-end="url(#ar)" fill="none"/>
+<path d="M844 465.0 L808 465.0" stroke="#9aa8b6" stroke-width="3" marker-end="url(#ar)" fill="none"/>
+<path d="M574 465.0 L538 465.0" stroke="#9aa8b6" stroke-width="3" marker-end="url(#ar)" fill="none"/>
+<path d="M310 465.0 L150.0 465.0 L150.0 288" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#ar)" fill="none"/>
+<text x="150.0" y="499.0" font-size="16" fill="#ff8a8a" text-anchor="middle" font-weight="600">prevention actions</text>
+<text x="150.0" y="521.0" font-size="14" fill="#9aa8b6" text-anchor="middle">make the next night quieter</text>
+<g filter="url(#sh)"><rect x="40" y="110" width="220" height="170" rx="16" fill="#17212c" stroke="#5b8ac2" stroke-width="2.5"/></g>
+<rect x="56" y="110" width="188" height="6" rx="3" fill="#5b8ac2"/>
+<circle cx="70" cy="150" r="17" fill="#5b8ac2"/><text x="70" y="157" font-size="18" font-weight="800" fill="#0b0b0b" text-anchor="middle">1</text>
+<text x="238" y="160" font-size="30" text-anchor="end">🏭</text>
+<text x="58" y="205" font-size="23" font-weight="800" fill="#eef2f6">Simulate</text>
+<text x="58" y="234" font-size="15.5" fill="#c3ccd6">80 servers · 8 racks</text>
+<text x="58" y="256" font-size="15.5" fill="#9aa8b6">17 fault modes</text>
+<g filter="url(#sh)"><rect x="310" y="110" width="220" height="170" rx="16" fill="#17212c" stroke="#5b8ac2" stroke-width="2.5"/></g>
+<rect x="326" y="110" width="188" height="6" rx="3" fill="#5b8ac2"/>
+<circle cx="340" cy="150" r="17" fill="#5b8ac2"/><text x="340" y="157" font-size="18" font-weight="800" fill="#0b0b0b" text-anchor="middle">2</text>
+<text x="508" y="160" font-size="30" text-anchor="end">🔍</text>
+<text x="328" y="205" font-size="23" font-weight="800" fill="#eef2f6">Diagnose</text>
+<text x="328" y="234" font-size="15.5" fill="#c3ccd6">read the telemetry</text>
+<text x="328" y="256" font-size="15.5" fill="#9aa8b6">no peeking at answers</text>
+<g filter="url(#sh)"><rect x="580" y="110" width="220" height="170" rx="16" fill="#17212c" stroke="#fbb315" stroke-width="2.5"/></g>
+<rect x="596" y="110" width="188" height="6" rx="3" fill="#fbb315"/>
+<circle cx="610" cy="150" r="17" fill="#fbb315"/><text x="610" y="157" font-size="18" font-weight="800" fill="#0b0b0b" text-anchor="middle">3</text>
+<text x="778" y="160" font-size="30" text-anchor="end">🧩</text>
+<text x="598" y="205" font-size="23" font-weight="800" fill="#eef2f6">Correlate</text>
+<text x="598" y="234" font-size="15.5" fill="#c3ccd6">10 alarms → 1 cause</text>
+<text x="598" y="256" font-size="15.5" fill="#9aa8b6">think rack, not box</text>
+<g filter="url(#sh)"><rect x="850" y="110" width="220" height="170" rx="16" fill="#17212c" stroke="#ff9900" stroke-width="2.5"/></g>
+<rect x="866" y="110" width="188" height="6" rx="3" fill="#ff9900"/>
+<circle cx="880" cy="150" r="17" fill="#ff9900"/><text x="880" y="157" font-size="18" font-weight="800" fill="#0b0b0b" text-anchor="middle">4</text>
+<text x="1048" y="160" font-size="30" text-anchor="end">⏱️</text>
+<text x="868" y="205" font-size="23" font-weight="800" fill="#eef2f6">Triage</text>
+<text x="868" y="234" font-size="15.5" fill="#c3ccd6">severity first</text>
+<text x="868" y="256" font-size="15.5" fill="#9aa8b6">then the SLA clock</text>
+<g filter="url(#sh)"><rect x="850" y="380" width="220" height="170" rx="16" fill="#17212c" stroke="#0aac23" stroke-width="2.5"/></g>
+<rect x="866" y="380" width="188" height="6" rx="3" fill="#0aac23"/>
+<circle cx="880" cy="420" r="17" fill="#0aac23"/><text x="880" y="427" font-size="18" font-weight="800" fill="#0b0b0b" text-anchor="middle">5</text>
+<text x="1048" y="430" font-size="30" text-anchor="end">🦺</text>
+<text x="868" y="475" font-size="23" font-weight="800" fill="#eef2f6">Safety gate</text>
+<text x="868" y="504" font-size="15.5" fill="#c3ccd6">no ticks,</text>
+<text x="868" y="526" font-size="15.5" fill="#9aa8b6">no repair</text>
+<g filter="url(#sh)"><rect x="580" y="380" width="220" height="170" rx="16" fill="#17212c" stroke="#c38bff" stroke-width="2.5"/></g>
+<rect x="596" y="380" width="188" height="6" rx="3" fill="#c38bff"/>
+<circle cx="610" cy="420" r="17" fill="#c38bff"/><text x="610" y="427" font-size="18" font-weight="800" fill="#0b0b0b" text-anchor="middle">6</text>
+<text x="778" y="430" font-size="30" text-anchor="end">🔧</text>
+<text x="598" y="475" font-size="23" font-weight="800" fill="#eef2f6">Repair</text>
+<text x="598" y="504" font-size="15.5" fill="#c3ccd6">runbook steps</text>
+<text x="598" y="526" font-size="15.5" fill="#9aa8b6">one change at a time</text>
+<g filter="url(#sh)"><rect x="310" y="380" width="220" height="170" rx="16" fill="#17212c" stroke="#ff6b6b" stroke-width="2.5"/></g>
+<rect x="326" y="380" width="188" height="6" rx="3" fill="#ff6b6b"/>
+<circle cx="340" cy="420" r="17" fill="#ff6b6b"/><text x="340" y="427" font-size="18" font-weight="800" fill="#0b0b0b" text-anchor="middle">7</text>
+<text x="508" y="430" font-size="30" text-anchor="end">📝</text>
+<text x="328" y="475" font-size="23" font-weight="800" fill="#eef2f6">Learn (RCA)</text>
+<text x="328" y="504" font-size="15.5" fill="#c3ccd6">five whys + fishbone</text>
+<text x="328" y="526" font-size="15.5" fill="#9aa8b6">prevention actions</text>
+</svg>
