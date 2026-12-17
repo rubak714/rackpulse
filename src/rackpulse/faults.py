@@ -539,7 +539,7 @@ _register(FaultMode(
         "Check uplink optics and cables from the ToR to the aggregation layer",
         "Coordinate with network engineering before power cycling or replacing the ToR",
     ),
-    hazards=("electrical", "laser"),
+    hazards=("electrical", "laser", "manual_handling"),
     five_whys=(
         "Why is the rack unreachable? All ToR uplinks went down together.",
         "Why together? The ToR rebooted into a bad state after a power blip.",
