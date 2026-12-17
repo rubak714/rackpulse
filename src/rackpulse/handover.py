@@ -13,6 +13,7 @@ from datetime import datetime
 from rackpulse import faults
 from rackpulse.safety import HAZARDS
 from rackpulse.sla import SlaState, humanize
+from rackpulse.spares import PartStatus, plan_parts
 from rackpulse.triage import Incident, forecast, summarize, triage
 
 
@@ -76,6 +77,13 @@ def build_handover(
     out += ["## Already breached", "", *_table(breached, now)]
     out += [f"## Will breach in the next {horizon_hours:g}h", "", *_table(soon, now)]
     out += ["## Waiting (on track)", "", *_table(waiting, now)]
+    missing = [p for p in plan_parts(incidents, now) if p.status is PartStatus.OUT_OF_STOCK]
+    out += ["## Parts", ""]
+    if missing:
+        out += [f"- {p.incident.id}: {p.note}" for p in missing]
+    else:
+        out.append("- Every job that needs a part has one on the shelf.")
+    out.append("")
     out += ["## Be careful with", ""]
     out += [f"- **{HAZARDS[k].title}.** {HAZARDS[k].controls[0]}." for k in hazards] or [
         "- Nothing special."
