@@ -109,21 +109,21 @@ flowchart LR
 
 <p align="center"><img src="docs/assets/dashboard.png" alt="RackPulse dashboard: headline numbers, rack elevations with coloured and iconed server slots, and the incident queue with SLA bars" width="900"></p>
 
-Every server is a slot in its rack, drawn top-down like a real rack elevation. Hover over
-a slot to see its hostname, inlet temperature and every alarm on it. Each status has an
-**icon as well as a colour** (✓ ! ✕), because a dashboard that only works if you can tell
-red from green isn't finished yet.
+Every server is a slot in its rack, drawn from the top down like a real rack. Hover over a
+slot and you see the hostname, inlet temperature and every alarm on it. Each status has an
+**icon and a colour** (✓ ! ✕). If a dashboard only works for people who can tell red from
+green, it is not finished.
 
 ```bash
 rackpulse dashboard -o out/hall.html && open out/hall.html   # or xdg-open on Linux
 ```
 
 <details>
-<summary><b>📐 What's actually inside a rack? (click to open the diagram)</b></summary>
+<summary><b>📐 What is inside a rack? (click to open the diagram)</b></summary>
 <br>
 <p align="center"><img src="docs/assets/rack-elevation.svg" alt="Exploded view of a rack and one server, with each component labelled with the fault codes RackPulse can diagnose" width="760"></p>
 
-Every part in that picture has a healthy baseline in [`models.py`](src/rackpulse/models.py),
+Every part in this picture has a healthy baseline in [`models.py`](src/rackpulse/models.py)
 and at least one way to fail in [`faults.py`](src/rackpulse/faults.py).
 </details>
 
