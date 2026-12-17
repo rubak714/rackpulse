@@ -62,3 +62,19 @@ def open_incidents(
             ack = candidate if candidate <= now else None
         incidents.append(Incident(f"INC-{site}-{n:04d}", finding, opened, ack))
     return incidents
+
+
+def priority_key(incident: Incident, now: datetime) -> tuple:
+    clock = incident.clock(now)
+    return (
+        incident.finding.severity.rank,
+        STATE_ORDER[clock.state],
+        clock.time_left,
+        incident.id,
+    )
+
+
+def triage(incidents: list[Incident], now: datetime) -> list[Incident]:
+    """Return the open incidents in the order you should work them."""
+    open_ones = [i for i in incidents if i.resolved_at is None]
+    return sorted(open_ones, key=lambda i: priority_key(i, now))
