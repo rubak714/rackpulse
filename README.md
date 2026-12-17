@@ -109,7 +109,7 @@ decide how urgent it is, fix it safely, learn from it.**
 
 ```text
 ╔══════════════════════════════════════════════════════════════════╗
-║  INC-DC01-HONESTY            SEV: none (honesty never breaches) ║
+║  INC-DC01-HONESTY             SEV: none (honesty never breaches) ║
 ╠══════════════════════════════════════════════════════════════════╣
 ║  Reported by : Rubaiya                                           ║
 ║  Symptom     : a hiring manager wonders "who really built this?" ║
@@ -124,7 +124,7 @@ decide how urgent it is, fix it safely, learn from it.**
 
 | Job | 🤖 Claude | 🙋 Me |
 |---|:---:|:---:|
-| Picked the goal: the AWS DCO role in Frankfurt | | ✅ |
+| Picked the goal: a Data Center Operations role | | ✅ |
 | Set the bar, the rules and the tone | | ✅ |
 | Made the one big rule: **nothing here claims what I have not done** | | ✅ |
 | Wrote most of the code, tests and docs | ✅ | |
