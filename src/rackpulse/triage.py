@@ -141,3 +141,38 @@ def forecast(incidents: list[Incident], now: datetime, hours: float) -> list[Inc
         if clock.time_left <= horizon:
             soon.append(inc)
     return sorted(soon, key=lambda i: i.clock(now).time_left)
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    at: datetime
+    by_state: dict[str, int]
+    newly_breached: tuple[str, ...]
+
+
+def replay(
+    incidents: list[Incident], start: datetime, hours: float, step_minutes: int = 60
+) -> list[Snapshot]:
+    """Move the clock forward and watch what happens if nobody fixes anything.
+
+    It is a "what if we do nothing" view of a shift: every step shows how many
+    incidents are on track, at risk or breached, and which ones just went red.
+    """
+    if step_minutes <= 0:
+        raise ValueError("step_minutes must be positive")
+    snapshots = []
+    breached_before: set[str] = set()
+    steps = int(hours * 60 // step_minutes)
+    for n in range(steps + 1):
+        at = start + timedelta(minutes=n * step_minutes)
+        states = {i.id: i.clock(at).state for i in incidents if i.resolved_at is None}
+        breached_now = {k for k, v in states.items() if v is SlaState.BREACHED}
+        snapshots.append(
+            Snapshot(
+                at=at,
+                by_state=dict(Counter(v.value for v in states.values())),
+                newly_breached=tuple(sorted(breached_now - breached_before)) if n else (),
+            )
+        )
+        breached_before = breached_now
+    return snapshots
