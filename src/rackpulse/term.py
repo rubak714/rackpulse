@@ -25,7 +25,12 @@ HEALTH_STYLE = {"ok": "green", "degraded": "yellow", "failed": "red"}
 class Style:
     def __init__(self, enabled: bool | None = None) -> None:
         if enabled is None:
-            enabled = sys.stdout.isatty() and "NO_COLOR" not in os.environ
+            if "NO_COLOR" in os.environ:
+                enabled = False
+            elif os.environ.get("FORCE_COLOR"):
+                enabled = True  # handy for CI logs and screenshots
+            else:
+                enabled = sys.stdout.isatty()
         self.enabled = enabled
 
     def __call__(self, text: str, *styles: str) -> str:
