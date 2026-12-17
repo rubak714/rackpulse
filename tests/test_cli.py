@@ -100,3 +100,11 @@ def test_forecast_command(capsys):
     assert code == 0 and "breaches at" in out
     _, out, _ = run(capsys, "forecast", "--scenario", "quiet-shift", "--hours", "0.01")
     assert "Nothing breaches" in out
+
+
+def test_handover_command_prints_and_saves(capsys, tmp_path):
+    code, out, _ = run(capsys, "handover")
+    assert code == 0 and out.startswith("# Shift hand-over")
+    target = tmp_path / "ho.md"
+    run(capsys, "handover", "-o", str(target))
+    assert "## Already breached" in target.read_text()
