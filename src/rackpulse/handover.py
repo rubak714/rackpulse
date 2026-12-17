@@ -39,6 +39,7 @@ def build_handover(
     site: str = "DC01",
     outgoing: str = "Outgoing shift",
     horizon_hours: float = 4,
+    stock: dict[str, int] | None = None,
 ) -> str:
     queue = triage(incidents, now)
     summary = summarize(incidents, now)
@@ -77,7 +78,7 @@ def build_handover(
     out += ["## Already breached", "", *_table(breached, now)]
     out += [f"## Will breach in the next {horizon_hours:g}h", "", *_table(soon, now)]
     out += ["## Waiting (on track)", "", *_table(waiting, now)]
-    missing = [p for p in plan_parts(incidents, now) if p.status is PartStatus.OUT_OF_STOCK]
+    missing = [p for p in plan_parts(incidents, now, stock) if p.status is PartStatus.OUT_OF_STOCK]
     out += ["## Parts", ""]
     if missing:
         out += [f"- {p.incident.id}: {p.note}" for p in missing]
