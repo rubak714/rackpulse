@@ -313,6 +313,25 @@ def cmd_spares(args: argparse.Namespace, s: Style) -> int:
     return 0
 
 
+def cmd_replay(args: argparse.Namespace, s: Style) -> int:
+    scenario, _, incidents = _load(args)
+    _banner(s, scenario)
+    snaps = triage.replay(incidents, scenario.now, args.hours, args.step)
+    print(s("What happens if nobody fixes anything:", "bold"))
+    print()
+    print(s(f"  {'TIME':<6} {'ON TRACK':>8} {'AT RISK':>8} {'BREACHED':>9}  ", "dim"))
+    for snap in snaps:
+        ok = snap.by_state.get("on-track", 0)
+        risk = snap.by_state.get("at-risk", 0)
+        red = snap.by_state.get("breached", 0)
+        bar_text = s("█" * red, "red") + s("█" * risk, "orange") + s("█" * ok, "green")
+        line = f"  {snap.at:%H:%M}  {ok:>8} {risk:>8} {red:>9}   {bar_text}"
+        if snap.newly_breached:
+            line += s(f"  ← {', '.join(snap.newly_breached)} breached", "red")
+        print(line)
+    return 0
+
+
 # ------------------------------------------------------------------------ parser
 
 
@@ -374,6 +393,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp = scenario_args(command("spares", "reserve spare parts for the queue, most urgent first"))
     sp.add_argument("--stock", metavar="PART=N,...", help="override the shelf, e.g. disk=0,psu=2")
     sp.set_defaults(fn=cmd_spares)
+    rp = scenario_args(command("replay", "move the clock forward and watch SLAs breach"))
+    rp.add_argument("--hours", type=float, default=8, help="how far to replay (default 8)")
+    rp.add_argument("--step", type=int, default=60, help="minutes per step (default 60)")
+    rp.set_defaults(fn=cmd_replay)
     return parser
 
 
