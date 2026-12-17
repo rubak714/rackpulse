@@ -99,8 +99,12 @@ def cmd_scan(args: argparse.Namespace, s: Style) -> int:
 
 def cmd_triage(args: argparse.Namespace, s: Style) -> int:
     scenario, _, incidents = _load(args)
-    _banner(s, scenario)
     now = scenario.now
+    if args.json:
+        queue = triage.triage(incidents, now)
+        print(json.dumps([i.to_dict(now) for i in queue], indent=2))
+        return 0
+    _banner(s, scenario)
     summary = triage.summarize(incidents, now)
     print(s(summary.headline(), "bold"))
     print()
@@ -239,9 +243,9 @@ def build_parser() -> argparse.ArgumentParser:
     scan.add_argument("--check", action="store_true", help="score against the ground truth")
     scan.add_argument("--json", action="store_true", help="print findings as JSON")
     scan.set_defaults(fn=cmd_scan)
-    scenario_args(command("triage", "the incident queue, in the order to work it")).set_defaults(
-        fn=cmd_triage
-    )
+    tri = scenario_args(command("triage", "the incident queue, in the order to work it"))
+    tri.add_argument("--json", action="store_true", help="print the queue as JSON")
+    tri.set_defaults(fn=cmd_triage)
     safety = command("safety", "the safety checklist for a fault code")
     safety.add_argument("code", type=str.upper, choices=sorted(faults.CATALOG), metavar="CODE")
     safety.add_argument("--markdown", metavar="FILE", help="also save it as a Markdown checklist")

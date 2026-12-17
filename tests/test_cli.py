@@ -83,3 +83,13 @@ def test_scan_json_is_machine_readable(capsys):
     code, out, _ = run(capsys, "scan", "--scenario", "tor-down", "--json")
     data = json.loads(out)
     assert code == 0 and data[0]["code"] == "RACK_TOR_DOWN"
+
+
+def test_triage_json_keeps_queue_order(capsys):
+    import json
+
+    _, out, _ = run(capsys, "triage", "--json")
+    queue = json.loads(out)
+    ranks = [int(i["finding"]["severity"][-1]) for i in queue]
+    assert ranks == sorted(ranks)
+    assert {"id", "sla_state", "seconds_left"} <= set(queue[0])
