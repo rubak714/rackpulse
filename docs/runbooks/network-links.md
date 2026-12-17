@@ -46,3 +46,10 @@ Fibre connectors are tiny: a single speck of dust on the core can wreck a 25G li
 
 Repeat offenders usually come down to cable routing, pinch points in cable management
 arms, mixed spares bins (10G and 25G optics look the same), or skipped cleaning.
+
+## Slow failures: optic drift (`OPTIC_DOM_DRIFT`, SEV4)
+
+Not every problem starts with errors. Optics report their own light levels (DOM, digital
+optical monitoring). When rx power slides from about -2 dBm towards -7 dBm while CRC
+errors are still zero, the link is fine today but the margin is going. Plan the fix for the
+next visit: clean both ends, read the level again, and swap the optic if it stays low.
