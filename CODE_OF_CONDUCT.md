@@ -13,7 +13,7 @@ experience level, identity or the path that brought you to data center work.
 - Assume good intent, and ask before you assume.
 - Credit other people's ideas and help.
 
-## What we won't accept
+## What we will not accept
 
 - Harassment, insults or personal attacks of any kind.
 - Discriminatory jokes or language.
