@@ -402,3 +402,63 @@ _register(FaultMode(
     },
     prevention=("Auto-drain hosts on correctable ECC storms", "Update the memory runbook"),
 ))
+
+# ---------------------------------------------------------------------- thermal/fan
+
+_register(FaultMode(
+    code="FAN_FAILED",
+    kind=ComponentKind.FAN,
+    title="Chassis fan stopped",
+    severity=Severity.SEV3,
+    health=Health.FAILED,
+    symptoms={"rpm": 0},
+    repair=(
+        "Check whether the other fans have ramped up to compensate",
+        "Hot-swap the fan module (most are tool-less), mind your fingers",
+        "Confirm rpm returns to normal and CPU temps settle",
+    ),
+    hazards=("moving_parts", "esd"),
+    five_whys=(
+        "Why is the fan at 0 rpm? Its bearing seized.",
+        "Why seized? Dust build-up over a long service life.",
+        "Why dusty? Filters in this hall were changed late last quarter.",
+        "Why late? The filter schedule slipped during a busy build season.",
+        "Why did it slip? Maintenance tasks aren't protected when build work peaks.",
+    ),
+    fishbone={
+        "Equipment": ("Bearing wear",),
+        "Environment": ("Dust in the air path",),
+        "Method": ("Filter changes delayed",),
+    },
+    prevention=("Protect preventive maintenance slots during busy periods",),
+))
+
+_register(FaultMode(
+    code="CPU_THERMAL_THROTTLE",
+    kind=ComponentKind.CPU,
+    title="CPU running hot and throttling",
+    severity=Severity.SEV2,
+    health=Health.DEGRADED,
+    symptoms={"temp_c": 97, "throttle_events_1h": 320},
+    repair=(
+        "Check inlet temperature first: if the room is hot, the CPU is a symptom",
+        "Check all chassis fans spin and airflow isn't blocked by cables",
+        "If only this CPU is hot, re-apply thermal paste or re-seat the heatsink",
+        "Confirm temperatures drop and throttle events stop",
+    ),
+    hazards=("esd", "hot_surface"),
+    five_whys=(
+        "Why is the CPU throttling? It's running at 97°C, above its limit.",
+        "Why so hot? The heatsink isn't transferring heat well.",
+        "Why? The thermal paste dried out and the heatsink was slightly loose.",
+        "Why loose? It wasn't torqued to spec after the last CPU swap.",
+        "Why not torqued? The repair procedure had no torque step or torque driver.",
+    ),
+    fishbone={
+        "Equipment": ("Loose heatsink",),
+        "Materials": ("Dried thermal compound",),
+        "Method": ("No torque spec in procedure",),
+        "Environment": ("High inlet temperature",),
+    },
+    prevention=("Add torque specs and a torque driver to CPU procedures",),
+))
