@@ -108,3 +108,4 @@ flowchart LR
 ## Safety notes
 
 - **Hot aisles can exceed 40°C during a cooling event.** Limit time in the hot aisle and take breaks in the cold aisle.
+

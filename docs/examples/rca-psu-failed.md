@@ -35,10 +35,10 @@ Power supply failed: server running on a single PSU. Diagnostics flagged **fra60
 | 1 | Why is the server on one PSU? | One of its two PSUs reports failed with zero output. |
 | 2 | Why did PSU-B fail? | An internal capacitor failed after a long service life. |
 | 3 | Why so old? | This PSU model is past its recommended replacement age. |
-| 4 | Why wasn't it replaced? | No age-based PSU refresh is tracked for this fleet. |
-| 5 | Why not tracked? | Asset records don't store PSU install dates separately from the host. |
+| 4 | Why was not it replaced? | No age-based PSU refresh is tracked for this fleet. |
+| 5 | Why not tracked? | Asset records do not store PSU install dates separately from the host. |
 
-**Root cause:** Asset records don't store PSU install dates separately from the host.
+**Root cause:** Asset records do not store PSU install dates separately from the host.
 
 ## Fishbone
 
