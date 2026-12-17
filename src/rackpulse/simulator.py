@@ -1,9 +1,8 @@
-"""Build a believable data hall, then break it on purpose.
+"""Build a realistic data hall, then break it on purpose.
 
-Everything is driven by a seed, so ``--seed 42`` gives you exactly the same
-fleet and the same broken parts every time. That makes the tool great for
-practice: run a scenario, diagnose it, then compare your answer with the
-ground truth the simulator kept in its back pocket.
+Everything runs from a seed, so ``--seed 42`` gives the same fleet and the same
+broken parts every time. That makes it good for practice: run a scenario, make
+your diagnosis, then compare it with the ground truth the simulator kept.
 """
 
 from __future__ import annotations
@@ -226,7 +225,7 @@ def inject_random_faults(
 SCENARIOS: dict[str, str] = {
     "quiet-shift": "A few tired parts across the hall. A good warm-up.",
     "night-shift": "A realistic night: one rack-level emergency plus a pile of everyday faults.",
-    "pdu-feed-b": "Every B-side PSU in one rack loses input at once. Swap PSUs? Please don't.",
+    "pdu-feed-b": "Every B-side PSU in one rack loses input at once. Swap PSUs? Please do not.",
     "hot-aisle": "One rack's inlet temperature spikes. Servers complain, cooling is to blame.",
     "tor-down": "A whole rack drops off the network in the same second.",
 }
