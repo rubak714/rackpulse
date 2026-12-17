@@ -1,7 +1,7 @@
 # How RackPulse fits together
 
-RackPulse is small on purpose. Every module has one job, and data flows in one direction,
-from the physical world (simulated) to a decision a human can act on.
+I kept RackPulse small on purpose. Every module has one job, and the data moves in one
+direction: from the (simulated) hardware to a decision a person can act on.
 
 ## The big picture
 
@@ -53,7 +53,7 @@ flowchart LR
     class SAFE,RCA,DASH act
 ```
 
-One rule keeps the project honest: **the diagnostics engine never reads the fault
+One rule matters more than any other here: **the diagnostics engine never reads the fault
 catalogue to find a fault.** The simulator uses the catalogue to *break* things; the
 engine has to work out what broke from the telemetry alone, exactly like a technician
 reading a BMC log. The catalogue only comes back in later, to supply the title, the repair
@@ -109,15 +109,15 @@ stateDiagram-v2
 
 ## How the correlation pass thinks
 
-This is the heart of the tool, and it's the part that turns a list of alarms into an
-actual diagnosis.
+This is the most important part of the tool. It turns a long list of alarms into one
+real diagnosis.
 
 ```mermaid
 flowchart TD
     A["Findings in one rack"] --> B{"≥ 60% of hosts<br/>lost input on the<br/>same PSU slot?"}
-    B -- yes --> PDU["🔌 RACK_PDU_FEED_LOST<br/>call facilities, don't swap PSUs"]
+    B -- yes --> PDU["🔌 RACK_PDU_FEED_LOST<br/>call facilities, do not swap PSUs"]
     B -- no --> C{"ToR uplinks all down<br/>or ≥ 60% links down?"}
-    C -- yes --> TOR["🔀 RACK_TOR_DOWN<br/>it's the switch, not the servers"]
+    C -- yes --> TOR["🔀 RACK_TOR_DOWN<br/>it is the switch, not the servers"]
     C -- no --> D{"Median inlet<br/>≥ 30°C?"}
     D -- yes --> HOT["🌡️ RACK_HOT_AISLE<br/>cooling problem, CPUs are victims"]
     D -- no --> E["Keep each component finding<br/>and fix them one by one"]
@@ -131,7 +131,7 @@ flowchart TD
     style E fill:#14261a,stroke:#0aac23,color:#eef2f6
 ```
 
-The thresholds live at the top of `diagnostics.py` as named constants, so they're easy to
+The thresholds live at the top of `diagnostics.py` as named constants, so they are easy to
 find, argue about and tune.
 
 ## SLA windows at a glance
@@ -155,7 +155,7 @@ SEV4 (respond in 4 hours, resolve in 72) is left off the chart so the others sta
 
 ## Module map
 
-| Module | Job | Lines you'll want to read first |
+| Module | Job | Lines you will want to read first |
 |---|---|---|
 | `models.py` | Fleet, rack, server, component, healthy baselines | `BASELINE_TELEMETRY` |
 | `faults.py` | The catalogue: symptoms, repairs, hazards, whys, fishbones | any `_register(...)` |
