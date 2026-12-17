@@ -33,3 +33,27 @@ Every link was checked on 17 December 2026 and opened to the named video.
 | [How does networking work across Google's data centers?](https://www.youtube.com/watch?v=2R-UVdw6thI) | Google Cloud Tech | [Networking for the data hall](../knowledge/networking.md) | not yet | |
 | [Lecture 57 Fiber Optic Connector Inspection and Cleaning](https://www.youtube.com/watch?v=Fhq9E4xthmA) | The Fiber Optic Association (thefoainc) | [The network physical layer](05-network-physical-layer.md) | not yet | |
 | [Fiber Optic Cleaning 101](https://www.youtube.com/watch?v=IEvQfCBmQVA) | trueCABLE | [The network physical layer](05-network-physical-layer.md) | not yet | |
+
+## Power and cooling, from the technician's side
+
+| Video | Channel | RackPulse topic | Watched | What I took from it |
+|---|---|---|---|---|
+| [What is a UPS? (Uninterruptible Power Supply)](https://www.youtube.com/watch?v=bj5KpFR_LPU) | RealPars | [PSU or feed?](03-power-psu-or-feed.md) | not yet | |
+| [Data Center Redundancy Explained: N, N+1, and 2N Systems](https://www.youtube.com/watch?v=FWpWU9tiKs4) | MEP Academy | [Power and cooling](../knowledge/power-and-cooling.md) | not yet | |
+| [Data Center Cooling - how are data centre cooled cold aisle containment](https://www.youtube.com/watch?v=vZkA0z9JRgw) | The Engineering Mindset | [Cooling and airflow](04-cooling-and-airflow.md) | not yet | |
+| [Hot Aisle vs Cold Aisle Containment Explained](https://www.youtube.com/watch?v=qzTpqpHnRdU) | MEP Academy | [Cooling and airflow](04-cooling-and-airflow.md) | not yet | |
+| [How Three Phase Electricity works - The basics explained](https://www.youtube.com/watch?v=4oRT7PoXSS0) | The Engineering Mindset | [Power and cooling](../knowledge/power-and-cooling.md) | not yet | |
+
+## Channels I follow
+
+- [Professor Messer](https://www.youtube.com/@professormesser): free CompTIA A+ and Network+ courses, my main source for hardware and networking basics.
+- [Google Cloud Tech](https://www.youtube.com/@googlecloudtech): real data center tours and short design episodes.
+- [The Engineering Mindset](https://www.youtube.com/@EngineeringMindset): animated basics on electricity and cooling.
+- [MEP Academy](https://www.youtube.com/@MEPAcademy): building services, with several data center episodes.
+
+## What I do with a video
+
+1. Watch once without notes.
+2. Watch again and write three things I can explain without the video.
+3. Find the same idea in RackPulse and run or read it.
+4. Fill in the last column. If I cannot write one honest line, I watch it again.
