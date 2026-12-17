@@ -102,25 +102,53 @@ decide how urgent it is, fix it safely, learn from it.**
 
 ## 🛠️ How this was built (honestly)
 
-Quick question before you go on: would you trust a technician who hides things? Me
-neither. So here it is: **Claude, an AI assistant, wrote most of the code, tests and docs
-in this repo.**
+> [!IMPORTANT]
+> **Quick question before you go on: would you trust a technician who hides things?**
+> Me neither. So here it is: **Claude, an AI assistant, wrote most of the code, tests and
+> docs in this repo.**
 
-Here is what I did. I picked the goal: the AWS Data Center Operations role in Frankfurt. I
-set the bar, the rules and the tone. I made one rule above all: **nothing in this repo
-claims something I have not done.**
+```text
+╔══════════════════════════════════════════════════════════════════╗
+║  INC-FRA60-HONESTY            SEV: none (honesty never breaches) ║
+╠══════════════════════════════════════════════════════════════════╣
+║  Reported by : Rubaiya                                           ║
+║  Symptom     : a hiring manager wonders "who really built this?" ║
+║  Evidence    : the table below, and 228+ commits of history      ║
+║  Root cause  : AI wrote most of the code; I set the goal & rules ║
+║  Action      : tell the truth first, then earn the rest          ║
+║  Status      : RESOLVED  (SLA met with time to spare)            ║
+╚══════════════════════════════════════════════════════════════════╝
+```
 
-Why build it this way? Because a data center runs on trust. When a technician says "the
-disk is replaced and the array is healthy", the whole team has to believe it. I want to be
-that person. So I start here, with my own work, by telling you exactly what is mine.
+### 🧾 Who did what
 
-What is mine, today, is the hunger. I am learning every file until I can explain it without
-notes, and I write that down in my [learning journey](docs/learning-journey/README.md).
-Hands-on practice is separate. My [proof page](docs/hands-on-lab/proof.md) only shows dated
-screenshots from my own devices, and it stays empty until I earn each row.
+| Job | 🤖 Claude | 🙋 Me |
+|---|:---:|:---:|
+| Picked the goal: the AWS DCO role in Frankfurt | | ✅ |
+| Set the bar, the rules and the tone | | ✅ |
+| Made the one big rule: **nothing here claims what I have not done** | | ✅ |
+| Wrote most of the code, tests and docs | ✅ | |
+| Explained data center concepts I did not know yet | ✅ | |
+| Asked "but why?" until it made sense | | ✅ |
+| Owns this repository and every claim in it | | ✅ |
+| Hands-on practice on real hardware | | 🔧 in progress, [see proof](docs/hands-on-lab/proof.md) |
+| Drank the coffee ☕ | ❌ *(no mouth)* | ✅ |
 
-I may not have fixed a server yet. But I will show up, follow the safety steps, ask why,
-and own the result. **Give me the rack, and I will learn it.**
+### 🤝 Why build it this way?
+
+Because a data center runs on trust. When a technician says *"the disk is replaced and the
+array is healthy"*, the whole team has to believe it. I want to be that person. So I start
+here, with my own work, by telling you exactly what is mine.
+
+> [!NOTE]
+> **What is mine, today, is the hunger.** I am learning every file until I can explain it
+> without notes, and I write that down in my [learning journey](docs/learning-journey/README.md).
+> Hands-on practice is separate: my [proof page](docs/hands-on-lab/proof.md) only shows dated
+> screenshots from my own devices, and it stays empty until I earn each row.
+
+> [!TIP]
+> **I may not have fixed a server yet.** But I will show up, follow the safety steps, ask
+> why, and own the result. **Give me the rack, and I will learn it.** 🚀
 
 <sub>The full breakdown of who did what is in [How this was built](docs/how-this-was-built.md).</sub>
 
