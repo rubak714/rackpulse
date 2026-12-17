@@ -1,7 +1,8 @@
-# Safety culture: the part that matters most
+# Safety culture
 
 Fast repairs are great. Fast repairs that send someone home hurt are a failure, every time.
-This page explains how safety is built into RackPulse, and why it isn't a footnote.
+This page shows how safety is built into RackPulse and why I put it in the code, not only
+in the docs.
 
 ## Three promises
 
