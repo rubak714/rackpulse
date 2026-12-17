@@ -58,6 +58,9 @@ jobs:
             grep -q "precision 100%, recall 100%" "scan-$s.txt"
           done
       - run: rackpulse triage --no-color
+      - run: rackpulse forecast --no-color
+      - run: rackpulse handover -o out/handover.md --no-color
+      - run: rackpulse check smart tests/fixtures/smartctl_healthy.txt --no-color
       - run: rackpulse rca --all -o out/rca --no-color
       - run: rackpulse dashboard -o out/dashboard.html --no-color
       - uses: actions/upload-artifact@v4
