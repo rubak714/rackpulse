@@ -207,3 +207,136 @@ _register(FaultMode(
         "Tug-test power cords at the end of every rear-of-rack job",
     ),
 ))
+
+# -------------------------------------------------------------------------- network
+
+_register(FaultMode(
+    code="NIC_LINK_DOWN",
+    kind=ComponentKind.NIC,
+    title="Network link down: host unreachable on its primary interface",
+    severity=Severity.SEV2,
+    health=Health.FAILED,
+    symptoms={"link_up": 0, "speed_gbps": 0, "rx_power_dbm": -40.0},
+    repair=(
+        "Check whether other hosts in the rack are down too (ToR problem, not this host)",
+        "Inspect the link LEDs on both the NIC and the switch port",
+        "Clean and re-seat the optic/DAC, then swap the cable with a known-good one",
+        "If still down, swap the optic, then the NIC itself",
+        "Confirm link, speed and a clean error counter before closing",
+    ),
+    hazards=("esd", "laser"),
+    five_whys=(
+        "Why is the host unreachable? Its uplink shows no light (rx power -40 dBm).",
+        "Why no light? The fibre patch lead was cracked near the connector.",
+        "Why cracked? It was bent tighter than its minimum bend radius.",
+        "Why so tight? The cable management arm pinches it when the server is slid out.",
+        "Why wasn't that noticed? Cable routing isn't inspected after server maintenance.",
+    ),
+    fishbone={
+        "Equipment": ("Failed optic", "Failed NIC port"),
+        "Materials": ("Damaged patch lead",),
+        "Method": ("No post-maintenance cable inspection",),
+        "People": ("Cable routed through cable arm pinch point",),
+        "Measurement": ("No optical power trend alerting",),
+    },
+    prevention=(
+        "Inspect cable routing after any slide-out maintenance",
+        "Alert on rx optical power trending down before the link drops",
+    ),
+))
+
+_register(FaultMode(
+    code="NIC_CRC_ERRORS",
+    kind=ComponentKind.NIC,
+    title="High CRC errors: dirty or damaged optic/cable",
+    severity=Severity.SEV3,
+    health=Health.DEGRADED,
+    symptoms={"crc_errors_1h": 5400, "rx_power_dbm": -9.8},
+    repair=(
+        "Inspect the fibre end-face with a scope: most CRC storms are dirt",
+        "Clean both ends with a one-click cleaner, re-inspect, re-seat",
+        "Clear counters and watch for five minutes",
+        "If errors continue, replace the optic, then the patch lead",
+    ),
+    hazards=("laser",),
+    five_whys=(
+        "Why are CRC errors climbing? Frames are arriving corrupted.",
+        "Why corrupted? Received optical power is low (-9.8 dBm).",
+        "Why low? The connector end-face is contaminated.",
+        "Why contaminated? It was plugged in without being inspected and cleaned.",
+        "Why skipped? Fibre scopes aren't in every technician's toolkit.",
+    ),
+    fishbone={
+        "Equipment": ("Ageing optic", "Marginal switch port"),
+        "Materials": ("Dust caps not used on spares",),
+        "Method": ("Inspect-clean-inspect not standard",),
+        "Measurement": ("Error counters not baselined",),
+        "People": ("Toolkit missing fibre scope",),
+    },
+    prevention=(
+        "Make inspect-clean-inspect mandatory for every fibre connection",
+        "Put a fibre scope in every toolkit",
+    ),
+))
+
+_register(FaultMode(
+    code="NIC_LINK_FLAP",
+    kind=ComponentKind.NIC,
+    title="Link flapping: interface bouncing up and down",
+    severity=Severity.SEV3,
+    health=Health.DEGRADED,
+    symptoms={"link_flaps_1h": 17, "crc_errors_1h": 340},
+    repair=(
+        "Check the switch-side logs for the same flaps (confirms the physical layer)",
+        "Re-seat the optic or DAC on both ends",
+        "Swap the cable, then the optic, testing after each change (one variable at a time)",
+        "Check NIC firmware against the approved baseline",
+    ),
+    hazards=("esd", "laser"),
+    five_whys=(
+        "Why does the link flap? The DAC cable loses signal intermittently.",
+        "Why intermittently? The connector latch is damaged so it sits loose.",
+        "Why damaged? It was removed by pulling the cable, not the pull tab.",
+        "Why pulled? The pull tab was tucked behind other cables and hard to reach.",
+        "Why hard to reach? Cable dressing in that rack is overcrowded.",
+    ),
+    fishbone={
+        "Equipment": ("Loose connector latch", "NIC firmware bug"),
+        "Environment": ("Overcrowded cabling",),
+        "Method": ("Cables removed by pulling the lead",),
+        "Measurement": ("Flaps only visible in switch logs",),
+    },
+    prevention=(
+        "Re-dress cabling in overcrowded racks",
+        "Teach and enforce pull-tab removal",
+    ),
+))
+
+_register(FaultMode(
+    code="NIC_SPEED_MISMATCH",
+    kind=ComponentKind.NIC,
+    title="Link negotiated below expected speed",
+    severity=Severity.SEV4,
+    health=Health.DEGRADED,
+    symptoms={"speed_gbps": 10},
+    repair=(
+        "Compare the optic part number with the approved 25G optic list",
+        "Check the switch port configuration for a forced speed",
+        "Replace the optic with the correct type and confirm 25G link",
+    ),
+    hazards=("laser",),
+    five_whys=(
+        "Why is the link at 10G? The installed optic only supports 10G.",
+        "Why the wrong optic? It was taken from a mixed spares bin.",
+        "Why mixed? 10G and 25G optics look nearly identical and share a bin.",
+        "Why shared? Spares storage isn't labelled by speed.",
+        "Why not labelled? No one owns spares-room organisation.",
+    ),
+    fishbone={
+        "Materials": ("Wrong optic type in spares",),
+        "Method": ("Spares bins not separated by speed",),
+        "Measurement": ("Speed not checked at link-up",),
+        "People": ("Look-alike parts",),
+    },
+    prevention=("Label and separate spares by speed", "Check negotiated speed before closing"),
+))
