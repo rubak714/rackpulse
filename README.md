@@ -117,10 +117,17 @@ decide how urgent it is, fix it safely, learn from it.**
 
 ## 🖥️ The whole hall on one screen
 
-<p align="center"><img src="docs/assets/dashboard.png" alt="RackPulse dashboard: headline numbers, rack elevations with coloured and iconed server slots, and the incident queue with SLA bars" width="900"></p>
+<p align="center"><img src="docs/assets/dashboard-racks.png" alt="Close-up of the RackPulse rack view: eight racks, each server slot showing its status, the failed part and the fault code, with rack B03 outlined in red for a hot aisle" width="100%"></p>
 
-Every server is a slot in its rack, drawn from the top down like a real rack. Hover over a
-slot and you see the hostname, inlet temperature and every alarm on it. Each status has an
+<details>
+<summary><b>🖥️ See the full dashboard (headline numbers + incident queue)</b></summary>
+<br>
+<p align="center"><img src="docs/assets/dashboard.png" alt="RackPulse dashboard: headline numbers, rack elevations and the incident queue with SLA bars" width="100%"></p>
+</details>
+
+Every server is a slot in its rack, drawn from the top down like a real rack. A broken slot
+tells you the part and the fault right away (rack B03 is outlined in red: that is the hot
+aisle). Hover over a slot and you see the hostname, inlet temperature and every alarm on it. Each status has an
 **icon and a colour** (✓ ! ✕). If a dashboard only works for people who can tell red from
 green, it is not finished.
 
