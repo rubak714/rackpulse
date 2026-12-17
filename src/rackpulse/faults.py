@@ -356,6 +356,38 @@ _register(
     )
 )
 
+_register(
+    FaultMode(
+        code="OPTIC_DOM_DRIFT",
+        kind=ComponentKind.NIC,
+        title="Optic light level drifting low: link still clean, but not for long",
+        severity=Severity.SEV4,
+        health=Health.DEGRADED,
+        symptoms={"rx_power_dbm": -7.2},
+        repair=(
+            "Plan the fix for the next visit: nothing is broken yet, but the margin is going",
+            "Inspect and clean both fibre ends, then read rx power again",
+            "If it is still low, swap the optic and compare the readings",
+            "Record the before and after values in the ticket",
+        ),
+        hazards=("laser",),
+        five_whys=(
+            "Why was the optic flagged? Its received light level dropped to about -7 dBm.",
+            "Why did the light drop? The far-end optic's laser is getting weaker with age.",
+            "Why was it not replaced earlier? Nobody watches light levels until errors start.",
+            "Why only errors? Monitoring alerts on CRC counters, not on optical power.",
+            "Why not on optical power? The DOM readings are collected but have no thresholds.",
+        ),
+        fishbone={
+            "Equipment": ("Ageing laser in the far-end optic",),
+            "Materials": ("Slightly dirty connector",),
+            "Measurement": ("No threshold on rx power",),
+            "Method": ("Fix only after errors appear",),
+        },
+        prevention=("Alert on rx power trends, not only on CRC errors",),
+    )
+)
+
 # --------------------------------------------------------------------------- memory
 
 _register(
