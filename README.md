@@ -4,9 +4,9 @@
 
 ### Keep a finger on the pulse of every rack.
 
-**A hands-on Data Center Operations toolkit:** simulate a fleet, diagnose hardware and network
-faults from raw telemetry, triage against SLA clocks, repair *safely*, and write the root
-cause analysis so it never happens again.
+**A Data Center Operations toolkit I built to practise the real job:** simulate a hall full of
+servers, find hardware and network faults from the raw numbers, sort them by SLA, repair
+them safely, and write the root cause analysis so the same thing does not break twice.
 
 [![CI](https://github.com/rubak714/rackpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/rackpulse/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%20%E2%86%92%203.13-3776AB?logo=python&logoColor=white)
