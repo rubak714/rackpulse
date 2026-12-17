@@ -1,16 +1,16 @@
-"""Root cause analysis reports: fix the box tonight, fix the *reason* this week.
+"""Root cause analysis reports. Fix the box tonight, fix the reason this week.
 
-Every report follows the same honest structure:
+Every report has the same parts:
 
-* **What happened** and who felt it.
-* **The evidence** the diagnostics engine actually saw.
-* **Five whys**, walking from the symptom down to the process gap.
-* **A fishbone (Ishikawa) diagram** so the team can see every contributing
-  cause at once, not just the one we happened to find first.
-* **Actions**: the repair, and the prevention work that stops a repeat.
+* What happened, and who felt it.
+* The evidence the diagnostics engine saw.
+* Five whys, from the symptom down to the gap in the process.
+* A fishbone (Ishikawa) diagram, so the team sees every possible cause, not
+  only the first one we found.
+* Actions: the repair, and the prevention work so it does not happen again.
 
-Reports are Markdown with a Mermaid fishbone, so they render beautifully on
-GitHub and still read fine in a terminal.
+Reports are Markdown with a Mermaid fishbone, so they render on GitHub and are
+still easy to read in a terminal.
 """
 
 from __future__ import annotations
