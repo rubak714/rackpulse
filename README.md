@@ -253,8 +253,9 @@ Every report has: what happened, the evidence, a timeline, **five whys**, a **fi
 diagram** that GitHub draws for you, repair steps, prevention actions with owners, and
 safety notes. Have a look at two real ones:
 
-- 🌡️ [Hot aisle in rack B04](docs/examples/rca-hot-aisle.md) (whole rack, 20 alarms folded into one)
-- 🔌 [A failed power supply](docs/examples/rca-psu-failed.md) (one part, SLA at risk)
+- 🌡️ [Hot aisle in rack B03](docs/examples/rca-hot-aisle.md) (whole rack, 20 alarms folded into one)
+- 🔌 [A PSU with no input power](docs/examples/rca-psu-input-lost.md) (one part, SLA at risk)
+- 🔁 [A full shift hand-over](docs/examples/handover-night-shift.md) (what the next shift reads first)
 
 A small piece of the fishbone for a hot aisle:
 
