@@ -1,14 +1,14 @@
-"""The diagnostics engine: read the telemetry, name the fault, show your working.
+"""The diagnostics engine: read the telemetry, name the fault, show the evidence.
 
-Two passes, the same way a good technician thinks:
+It works in two passes, the same way I would think on the floor:
 
-1. **Component pass.** Walk every part and compare each reading with what a
-   healthy part reports. Every finding records the evidence that convinced us.
-2. **Correlation pass.** Step back and look at the whole rack. When many hosts
-   in one rack fail the *same way at the same time*, the problem is almost never
-   ten broken servers. It's the one thing they share: a PDU feed, a ToR switch,
-   the cooling. Those component findings get folded into a single rack-level
-   finding so nobody wastes the night swapping healthy PSUs.
+1. Component pass. Check every part against what a healthy part reports.
+   Every finding keeps the readings that made us flag it.
+2. Correlation pass. Look at the whole rack. If many servers in one rack fail
+   the same way at the same time, the problem is almost never ten broken
+   servers. It is the one thing they share: a PDU feed, a ToR switch, or the
+   cooling. Those findings get folded into one rack-level finding, so nobody
+   spends the night swapping healthy PSUs.
 """
 
 from __future__ import annotations
@@ -54,7 +54,7 @@ class Finding:
 
 
 # ------------------------------------------------------------------ thresholds
-# Kept in one place so they're easy to argue about in a code review.
+# Kept in one place so they are easy to argue about in a code review.
 
 DISK_REALLOCATED_WARN = 50
 DISK_PENDING_WARN = 8
