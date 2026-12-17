@@ -153,37 +153,38 @@ five scenarios and many seeds, the engine gets **100% precision and 100% recall*
 
 ## 🎯 Practice mode: can you beat the engine?
 
-Every scenario is seeded, so you and a friend can run the exact same broken hall and
+Every scenario uses a seed, so you and a friend can open the exact same broken hall and
 compare answers. Read the clues, make your call, then open the answer.
 
-| Scenario | The night you're in for |
+| Scenario | What kind of night it is |
 |---|---|
-| `quiet-shift` | A few tired parts across the hall. A good warm-up. |
-| `night-shift` | One rack-level emergency plus a pile of everyday faults. *(default)* |
-| `pdu-feed-b` | Every B-side PSU in one rack loses input at once. |
-| `hot-aisle` | One rack's inlet temperature spikes. |
+| `quiet-shift` | A few tired parts around the hall. A good warm-up. |
+| `night-shift` | One emergency for a whole rack plus a pile of everyday faults. *(default)* |
+| `pdu-feed-b` | Every B-side PSU in one rack loses power at once. |
+| `hot-aisle` | The inlet temperature of one rack shoots up. |
 | `tor-down` | A whole rack drops off the network in the same second. |
 
-**Puzzle 1.** Ten servers, same rack. Every PSU-B reports `input_voltage: 0`. Every PSU-A
-reports double its usual load. What do you do?
+**Puzzle 1.** Ten servers in the same rack. Every PSU-B shows `input_voltage: 0`. Every
+PSU-A is carrying double its normal load. What do you do?
 
 <details><summary>Show the answer</summary>
 
-Don't touch a single PSU. The PSUs are fine; they just aren't being fed. This is
-`RACK_PDU_FEED_LOST`, a **SEV1**, because every host is now one fault away from going dark.
-Escalate to facilities and electrical with the rack ID and feed letter, and keep clear of the
-PDU. Run `rackpulse safety RACK_PDU_FEED_LOST` to see why (hint: arc flash).
+Do not touch a single PSU. The PSUs are fine, they just have no power coming in. This is
+`RACK_PDU_FEED_LOST`, a **SEV1**, because every server is now one more fault away from
+going dark. Call facilities and the electrical team with the rack ID and the feed letter,
+and stay away from the PDU. Run `rackpulse safety RACK_PDU_FEED_LOST` to see why (hint:
+arc flash).
 </details>
 
-**Puzzle 2.** One host, CRC errors at ~5,000 an hour, rx optical power at -10 dBm, link up.
-Cable, optic or NIC?
+**Puzzle 2.** One server, about 5,000 CRC errors an hour, rx optical power at -10 dBm,
+link still up. Is it the cable, the optic or the NIC?
 
 <details><summary>Show the answer</summary>
 
-None of them yet. Inspect the fibre end-face first: low light plus CRC errors is very often
-just **dirt**. Inspect, clean, inspect again, clear the counters and watch for five minutes.
-Only then swap the cable, then the optic, then the NIC, one at a time. See the
-[network runbook](docs/runbooks/network-links.md).
+None of them yet. Look at the fibre end-face first. Low light plus CRC errors is very often
+just **dirt**. Inspect, clean, inspect again, clear the counters and watch for five
+minutes. Only after that, swap the cable, then the optic, then the NIC, one at a time. See
+the [network runbook](docs/runbooks/network-links.md).
 </details>
 
 **Puzzle 3.** A CPU is at 97°C and throttling. You have thermal paste in your pocket. Go?
@@ -191,8 +192,8 @@ Only then swap the cable, then the optic, then the NIC, one at a time. See the
 <details><summary>Show the answer</summary>
 
 Check the **inlet** temperature first. If the air going into the server is hot, the whole
-rack will look like this, and re-pasting CPUs fixes nothing. If inlet is normal and only
-this CPU is hot, *then* look at fans, airflow and the heatsink.
+rack will look like this, and new thermal paste will not fix anything. If the inlet is
+normal and only this CPU is hot, then look at the fans, the airflow and the heatsink.
 </details>
 
 Want the engine's answer for a whole hall?
