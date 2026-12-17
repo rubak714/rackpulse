@@ -33,6 +33,10 @@ From: Outgoing shift
 | INC-DC01-0003 | SEV3 | dc01-a02-u34/BMC | BMC not responding: server runs fine, but we are blind to it | 16h 03m | acknowledged |
 | INC-DC01-0005 | SEV4 | dc01-b04-u34/NIC0 | Optic light level drifting low: link still clean, but not for long | 67h 11m | acknowledged |
 
+## Parts
+
+- Every job that needs a part has one on the shelf.
+
 ## Be careful with
 
 - **Hot aisles can exceed 40°C during a cooling event.** Limit time in the hot aisle and take breaks in the cold aisle.
