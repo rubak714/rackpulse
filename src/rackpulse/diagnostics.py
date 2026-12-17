@@ -200,3 +200,82 @@ def diagnose_server(server: Server) -> list[Finding]:
             detected_at=comp.alarm_since,
         ))
     return findings
+
+
+# ------------------------------------------------------------- correlation pass
+
+
+def _earliest(findings: list[Finding], fallback: datetime | None) -> datetime | None:
+    times = [f.detected_at for f in findings if f.detected_at is not None]
+    if fallback is not None:
+        times.append(fallback)
+    return min(times, default=None)
+
+
+def _shared_cause(rack: Rack, findings: list[Finding], code: str) -> list[Finding] | None:
+    """Return the findings if enough hosts in the rack share this fault code."""
+    hits = [f for f in findings if f.code == code]
+    hosts = {f.hostname for f in hits}
+    needed = max(RACK_CORRELATION_MIN_HOSTS, RACK_CORRELATION_SHARE * len(rack.servers))
+    return hits if len(hosts) >= needed else None
+
+
+def correlate_rack(rack: Rack, findings: list[Finding]) -> list[Finding]:
+    """Fold shared-cause component findings in one rack into rack-level findings."""
+    rack_findings: list[Finding] = []
+    absorbed: set[int] = set()
+
+    def fold(code: str, members: list[Finding], confidence: float, evidence: tuple[str, ...]):
+        absorbed.update(id(f) for f in members)
+        rack_findings.append(Finding(
+            code=code,
+            rack_id=rack.rack_id,
+            hostname=None,
+            slot=None,
+            confidence=confidence,
+            evidence=evidence,
+            detected_at=_earliest(members, rack.alarm_since),
+            related=tuple(sorted(f.target for f in members)),
+        ))
+
+    # Power: the same PSU slot losing input across the rack means the feed died.
+    lost = _shared_cause(rack, findings, "PSU_INPUT_LOST")
+    if lost:
+        slots = sorted({f.slot for f in lost})
+        fold("RACK_PDU_FEED_LOST", lost, 0.95, (
+            f"{len({f.hostname for f in lost})}/{len(rack.servers)} hosts lost input on "
+            f"{', '.join(s for s in slots if s)}",
+            "the partner PSUs are healthy and carrying double load",
+            "a whole feed failing at once points upstream: PDU or breaker",
+        ))
+
+    # Network: everyone losing link at once means the switch, not the servers.
+    down = _shared_cause(rack, findings, "NIC_LINK_DOWN")
+    if down or rack.tor_uplinks_up == 0:
+        members = down or []
+        fold("RACK_TOR_DOWN", members, 0.93, (
+            f"ToR uplinks up: {rack.tor_uplinks_up}/{rack.tor_uplinks_total}",
+            f"{len(members)}/{len(rack.servers)} hosts lost link at the same time",
+        ))
+
+    # Cooling: if the air going *in* is hot, the servers are victims.
+    inlet = statistics.median(s.inlet_temp_c for s in rack.servers) if rack.servers else 0
+    if inlet >= RACK_HOT_INLET_C:
+        hot = [f for f in findings if f.code == "CPU_THERMAL_THROTTLE"]
+        fold("RACK_HOT_AISLE", hot, 0.9, (
+            f"median inlet temperature {inlet:.1f}°C (alarm at {RACK_HOT_INLET_C:.0f}°C)",
+            f"{len({f.hostname for f in hot})} hosts throttling as a knock-on effect",
+            "fans already at maximum speed across the rack",
+        ))
+
+    remaining = [f for f in findings if id(f) not in absorbed]
+    return rack_findings + remaining
+
+
+def diagnose_fleet(fleet: Fleet) -> list[Finding]:
+    """Diagnose every server, then correlate per rack. Most urgent first."""
+    findings: list[Finding] = []
+    for rack in fleet.racks:
+        per_rack = [f for server in rack.servers for f in diagnose_server(server)]
+        findings.extend(correlate_rack(rack, per_rack))
+    return sorted(findings, key=lambda f: (f.severity.rank, f.rack_id, f.target))
