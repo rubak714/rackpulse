@@ -11,7 +11,7 @@ them safely, and write the root cause analysis so the same thing does not break 
 [![CI](https://github.com/rubak714/rackpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/rubak714/rackpulse/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%20%E2%86%92%203.13-3776AB?logo=python&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-0aac23)
-![Tests](https://img.shields.io/badge/tests-230%2B%20passing-0aac23)
+![Tests](https://img.shields.io/badge/tests-240%2B%20passing-0aac23)
 ![Coverage](https://img.shields.io/badge/coverage-99%25-0aac23)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff9900)](LICENSE)
 
@@ -412,7 +412,7 @@ The full tour with five diagrams is in [docs/architecture.md](docs/architecture.
 
 ```bash
 pip install -e ".[dev]"
-pytest                          # 230+ tests in under a second
+pytest                          # 240+ tests in under a second
 ruff check src tests            # lint
 ruff format --check src tests   # formatting
 ```
