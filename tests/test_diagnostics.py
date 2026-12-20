@@ -1,3 +1,4 @@
+# Tests written by Claude (AI). Idea and direction: Rubaiya. The test names say what they check.
 # Rubaiya's note: Every rule has to earn its place here. A rule without a test is just a strong
 # opinion.
 
