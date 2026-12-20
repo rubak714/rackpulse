@@ -1,5 +1,7 @@
 # Runbook: power (PSUs, cords and feeds)
 
+> 💬 **Rubaiya's note:** Electrical safety is not optional. My engineering degree taught me to respect power, and this runbook keeps that respect.
+
 **Fault codes:** `PSU_FAILED` (SEV2), `PSU_INPUT_LOST` (SEV2), `RACK_PDU_FEED_LOST` (SEV1)
 **Hazards:** ESD · electrical · arc flash (feeds) · **Checklist:** `rackpulse safety PSU_FAILED`
 
