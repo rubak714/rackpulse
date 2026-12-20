@@ -47,6 +47,19 @@ something we can actually fix.
 
 ---
 
+## 🧭 Why I built this
+
+I have spent my time so far on the software side of the cloud: Azure, Terraform and
+Kubernetes, where a server is one line in a config file. But my B.Sc. is in Electrical and
+Electronic Engineering and my M.Sc. is in Communication Systems and Networks, so I know
+that one line is really a box with fans, disks, optics and two power feeds. I am moving
+down the stack to the physical layer that keeps the cloud up, and RackPulse is the server
+and network side of that move. Its sibling,
+[dc-facilities-ops-lab](https://github.com/rubak714/dc-facilities-ops-lab), covers the
+facilities side: power, cooling and the building around the racks.
+
+---
+
 ## 🚀 Quick start (60 seconds)
 
 You only need Python 3.10 or newer. No Docker, no cloud account, nothing else to install.
