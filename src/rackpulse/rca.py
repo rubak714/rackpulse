@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """Root cause analysis reports. Fix the box tonight, fix the reason this week.
 
 Every report has the same parts:
