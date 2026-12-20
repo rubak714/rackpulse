@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """Measure RackPulse instead of just claiming things about it.
 
 Runs every scenario over many seeds and counts what really happened:
