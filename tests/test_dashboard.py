@@ -1,3 +1,4 @@
+# Tests written by Claude (AI). Idea and direction: Rubaiya. The test names say what they check.
 # Rubaiya's note: Includes a test for cheeky hostnames. Data can be naughty, so the HTML escapes
 # it.
 
