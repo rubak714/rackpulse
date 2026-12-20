@@ -40,12 +40,17 @@ something we can actually fix.
 
 > **To be clear from the start:** RackPulse is **software running on a simulated** data
 > hall. I do **not have hands-on hardware repair experience yet**. I have not swapped a part
-> in a real data center, and I am building that experience now, one dated lab at a time.
+> in a real data center, I have not done hardware troubleshooting recently, and I am building
+> that experience now, one dated lab at a time.
 > The servers, the faults and the sensor numbers all come from code. The troubleshooting logic, the
 > safety rules, the tests and the work behind them are real. My real hands-on practice is
 > logged separately in the [hands-on lab log](docs/hands-on-lab/README.md), and only things
 > I really did go in there. How I learned all of this is in
 > [my learning journey](docs/learning-journey/README.md).
+
+> [!TIP]
+> 🔎 **I am looking for opportunities** to learn this job on a real data center floor,
+> with a team that likes questions. If that is your team, I would love to talk.
 
 ---
 
