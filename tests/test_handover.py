@@ -1,3 +1,6 @@
+# Rubaiya's note: Testing a report sounds boring until you realise a missing line can mean a
+# missed job.
+
 from rackpulse import diagnostics, handover, simulator, triage
 
 
