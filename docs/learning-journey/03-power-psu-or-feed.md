@@ -1,5 +1,7 @@
 # 03 · Power: PSU or feed?
 
+> 💬 **Rubaiya's note:** First time I understood why ten dead PSUs are usually one dead feed. Excited to see an A and B feed in person.
+
 ## What I did not know
 
 I did not know servers have **two** power supplies, or that each one is fed from a
