@@ -1,3 +1,6 @@
+# Rubaiya's note: Makes sure the worst fault is always first in line. No queue jumping for easy
+# jobs.
+
 from datetime import timedelta
 
 from rackpulse import diagnostics, simulator, triage
