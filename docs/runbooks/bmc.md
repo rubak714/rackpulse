@@ -1,5 +1,7 @@
 # Runbook: BMC not responding
 
+> 💬 **Rubaiya's note:** The BMC is the server's quiet assistant. I learned you check it before you assume the whole box is dead.
+
 **Fault code:** `BMC_UNRESPONSIVE` (SEV3)
 **Hazards:** ESD · **Checklist:** `rackpulse safety BMC_UNRESPONSIVE`
 
