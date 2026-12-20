@@ -1,5 +1,7 @@
 # 12 · Git and GitHub
 
+> 💬 **Rubaiya's note:** Small commits, clear messages. My history is my lab notebook.
+
 ## What I did not know
 
 What makes a repository look professional, beyond just pushing code.
