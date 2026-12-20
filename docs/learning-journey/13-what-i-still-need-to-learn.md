@@ -1,5 +1,7 @@
 # 13 · What I still need to learn
 
+> 💬 **Rubaiya's note:** The most honest page in the repo. This list is why I am looking for a team to learn from.
+
 A simulator taught me the logic. It cannot teach me everything, and I want to be clear
 about that.
 
