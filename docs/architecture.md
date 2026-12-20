@@ -1,5 +1,7 @@
 # How RackPulse fits together
 
+> 💬 **Rubaiya's note:** Drawing this helped me see the whole flow at once. It is the map I come back to when I get lost.
+
 I kept RackPulse small on purpose. Every module has one job, and the data moves in one
 direction: from the (simulated) hardware to a decision a person can act on.
 
