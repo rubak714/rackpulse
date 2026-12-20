@@ -33,10 +33,12 @@ BLAMELESS_NOTE = (
 
 
 def _node_id(text: str) -> str:
+    """Make a safe id for a box in the Mermaid diagram."""
     return re.sub(r"[^A-Za-z0-9]", "", text.title())[:24] or "Node"
 
 
 def _escape(text: str) -> str:
+    """Swap double quotes for single ones so the diagram does not break."""
     return text.replace('"', "'")
 
 
@@ -64,6 +66,7 @@ def fishbone_mermaid(fault: faults.FaultMode) -> str:
 
 
 def five_whys_table(fault: faults.FaultMode) -> str:
+    """Turn the five whys into a question and answer table."""
     rows = ["| # | Question | Answer |", "|---|---|---|"]
     for n, line in enumerate(fault.five_whys, start=1):
         question, _, answer = line.partition("? ")
@@ -72,6 +75,7 @@ def five_whys_table(fault: faults.FaultMode) -> str:
 
 
 def build_report(incident: Incident, now: datetime, author: str = "On-shift DCO technician") -> str:
+    """Write the full blameless root cause analysis for one incident."""
     f = incident.finding
     fault = f.fault
     clock = incident.clock(now)
