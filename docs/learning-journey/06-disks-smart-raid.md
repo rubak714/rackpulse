@@ -1,5 +1,7 @@
 # 06 · Disks, SMART and RAID
 
+> 💬 **Rubaiya's note:** First time I read SMART attributes properly. Next: read them on my own laptop and put the screenshot on the proof page.
+
 ## What I did not know
 
 What SMART counters mean, and why a single failed disk is urgent even when nothing is down.
