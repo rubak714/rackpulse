@@ -445,6 +445,10 @@ what went wrong the first time. That part most of all.
 I add a row here only after I have done the exercise on my own device, with a dated
 screenshot or photo.
 
+**Progress right now: 0 of 13.** I do not type that number by hand. `rackpulse benchmark`
+reads the proof page and counts the rows that have a real date, so the only way to move it
+is to do the lab and commit the evidence.
+
 ## 📚 Learn with me
 
 I had to learn a lot to build this, so I wrote it down. If you are starting out in data
