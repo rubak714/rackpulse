@@ -1,5 +1,7 @@
 # RackPulse by the numbers
 
+> 💬 **Rubaiya's note:** I asked for numbers I could defend, so every one here comes from a command you can run yourself.
+
 Every number on this page comes from one command. You can run it yourself and get
 the same counts:
 
