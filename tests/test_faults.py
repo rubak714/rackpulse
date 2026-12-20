@@ -1,3 +1,4 @@
+# Tests written by Claude (AI). Idea and direction: Rubaiya. The test names say what they check.
 # Rubaiya's note: The guard rails: every fault needs a repair, hazards and five whys, or the build
 # fails.
 
