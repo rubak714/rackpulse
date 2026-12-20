@@ -38,6 +38,7 @@ class Health(str, Enum):
 
     @property
     def rank(self) -> int:
+        """A number for sorting: ok is 0, degraded is 1, failed is 2."""
         return {"ok": 0, "degraded": 1, "failed": 2}[self.value]
 
 
@@ -103,12 +104,14 @@ class Component:
 
     def __post_init__(self) -> None:
         # Start from the healthy baseline and let callers override readings.
+        """Fill in healthy default readings for anything not given."""
         merged = dict(BASELINE_TELEMETRY[self.kind])
         merged.update(self.telemetry)
         self.telemetry = merged
 
     @property
     def label(self) -> str:
+        """A short name like 'DISK 3'."""
         return f"{self.kind.value.upper()} {self.slot}"
 
 
@@ -123,9 +126,11 @@ class Server:
     inlet_temp_c: float = 23.0
 
     def by_kind(self, kind: ComponentKind) -> list[Component]:
+        """All parts of one kind in this server, for example every fan."""
         return [c for c in self.components if c.kind == kind]
 
     def component(self, slot: str) -> Component:
+        """The part in a given slot, or an error if the slot is empty."""
         for comp in self.components:
             if comp.slot == slot:
                 return comp
@@ -133,6 +138,7 @@ class Server:
 
     @property
     def health(self) -> Health:
+        """The server is as healthy as its sickest part."""
         return worst([c.health for c in self.components])
 
 
@@ -150,6 +156,7 @@ class Rack:
 
     @property
     def health(self) -> Health:
+        """The rack is as healthy as its worst server or switch uplink."""
         states = [s.health for s in self.servers]
         if self.tor_uplinks_up == 0:
             states.append(Health.FAILED)
@@ -166,16 +173,19 @@ class Fleet:
     racks: list[Rack] = field(default_factory=list)
 
     def servers(self) -> Iterator[Server]:
+        """Every server in the hall, rack by rack."""
         for rack in self.racks:
             yield from rack.servers
 
     def rack(self, rack_id: str) -> Rack:
+        """Find a rack by its id."""
         for rack in self.racks:
             if rack.rack_id == rack_id:
                 return rack
         raise KeyError(f"No rack called {rack_id!r} at {self.site}")
 
     def server(self, hostname: str) -> Server:
+        """Find a server by its name."""
         for server in self.servers():
             if server.hostname == hostname:
                 return server
@@ -183,4 +193,5 @@ class Fleet:
 
     @property
     def server_count(self) -> int:
+        """How many servers the hall has."""
         return sum(len(r.servers) for r in self.racks)
