@@ -35,6 +35,8 @@ _ATTR_LINE = re.compile(r"^\s*(\d+)\s+\S+\s+0x[0-9a-fA-F]+(?:\s+\S+){6}\s+(\d+)"
 
 @dataclass
 class Parsed:
+    """A part built from real tool output, plus a list of what was read from it."""
+
     component: Component
     found: list[str] = field(default_factory=list)
 
