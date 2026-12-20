@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """The ``rackpulse`` command line.
 
 rackpulse scan --scenario night-shift      # what is broken, and how do we know?
