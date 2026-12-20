@@ -1,5 +1,8 @@
 """Tiny terminal styling helpers. No dependencies, respects NO_COLOR."""
 
+# Rubaiya's note: Colours in the terminal, and a plain mode for anyone who cannot or does not want
+# to rely on colour. Accessibility counts in the hall too.
+
 from __future__ import annotations
 
 import os
