@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """Safety comes first in RackPulse, and the code enforces it.
 
 A repair cannot start until its safety checklist is fully ticked. The
