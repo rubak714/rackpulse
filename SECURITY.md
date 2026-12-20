@@ -1,5 +1,7 @@
 # Security Policy
 
+> 💬 **Rubaiya's note:** A toy data hall still deserves grown-up security habits.
+
 RackPulse is a training and portfolio tool that works only on **simulated** data. It never
 connects to real hardware, BMCs, PDUs or networks.
 
