@@ -1,3 +1,4 @@
+# Tests written by Claude (AI). Idea and direction: Rubaiya. The test names say what they check.
 # Rubaiya's note: Tests both a full shelf and an empty one, because real shelves are never as full
 # as the spreadsheet says.
 
