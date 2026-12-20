@@ -1,3 +1,6 @@
+# Rubaiya's note: Every rule has to earn its place here. A rule without a test is just a strong
+# opinion.
+
 import pytest
 
 from rackpulse import diagnostics, faults, simulator
