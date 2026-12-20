@@ -1,3 +1,4 @@
+# Tests written by Claude (AI). Idea and direction: Rubaiya. The test names say what they check.
 # Rubaiya's note: These tests type the commands so I do not have to remember every flag at 3am.
 
 import pytest
