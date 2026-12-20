@@ -1,5 +1,7 @@
 # 10 · Safety culture
 
+> 💬 **Rubaiya's note:** I have not worked on a live data center floor yet. When I do, safety is the first habit I want people to see in me.
+
 ## What I did not know
 
 Most of the real hazards: arc flash, invisible laser light from optics, heat stress in hot
