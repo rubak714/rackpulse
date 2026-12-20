@@ -1,3 +1,5 @@
+# Rubaiya's note: NO_COLOR is a real standard. I did not know that before this project.
+
 from rackpulse.term import Style, bar
 
 
