@@ -1,5 +1,7 @@
 # Runbook: disks and storage
 
+> 💬 **Rubaiya's note:** Find the right bay before you pull anything. I have read the horror stories and I plan to never star in one.
+
 **Fault codes:** `DISK_PREDICTIVE_FAIL` (SEV3), `DISK_FAILED` (SEV2)
 **Hazards:** ESD · **Checklist:** `rackpulse safety DISK_FAILED`
 
