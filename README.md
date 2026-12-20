@@ -38,8 +38,10 @@ So RackPulse is my way of practising the whole job in code: find the fault, deci
 most urgent, stay safe, and keep asking "why did this happen?" until the answer is
 something we can actually fix.
 
-> **To be clear from the start:** RackPulse runs on a **simulated** data hall. The servers,
-> the faults and the sensor numbers all come from code. The troubleshooting logic, the
+> **To be clear from the start:** RackPulse is **software running on a simulated** data
+> hall. I do **not have hands-on hardware repair experience yet**. I have not swapped a part
+> in a real data center, and I am building that experience now, one dated lab at a time.
+> The servers, the faults and the sensor numbers all come from code. The troubleshooting logic, the
 > safety rules, the tests and the work behind them are real. My real hands-on practice is
 > logged separately in the [hands-on lab log](docs/hands-on-lab/README.md), and only things
 > I really did go in there. How I learned all of this is in
