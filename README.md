@@ -162,7 +162,7 @@ rackpulse benchmark
 ## 📸 My own runs
 
 These are screenshots from my own laptop, taken on 20 December 2026 in Git Bash on Windows.
-Same commands as the quick start, same seed, same results as above. I cropped only the
+The default seed, so the results match the rest of this page. I cropped only the
 prompt line with my folder path.
 
 **1. Setup.** Installing RackPulse from the repo with `pip install -e .`
