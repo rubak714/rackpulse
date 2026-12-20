@@ -1,5 +1,7 @@
 # 04 · Cooling and airflow
 
+> 💬 **Rubaiya's note:** Hot aisle, cold aisle, and why a missing blanking panel matters. I now look at every server photo for gaps.
+
 ## What I did not know
 
 I did not know about hot aisles and cold aisles, or that **inlet temperature** is a
