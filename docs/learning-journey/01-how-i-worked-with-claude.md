@@ -1,6 +1,6 @@
 # 01 · How I worked with Claude
 
-> 💬 **Rubaiya's note:** I used AI as a teacher, then asked it to explain until I could explain it back. That part was my work.
+> 💬 **Rubaiya's note:** I use AI as a teacher, and I keep asking it to explain until I can explain it back myself. I am still on that road, one file at a time.
 
 ## What I did not know
 
