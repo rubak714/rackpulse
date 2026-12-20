@@ -17,6 +17,7 @@ them safely, and write the root cause analysis so the same thing does not break 
 
 [Quick start](#-quick-start-60-seconds) ·
 [What it does](#-what-it-does) ·
+[By the numbers](#-by-the-numbers) ·
 [Try the scenarios](#-practice-mode-can-you-beat-the-engine) ·
 [How it works](docs/architecture.md) ·
 [Runbooks](docs/runbooks/README.md) ·
@@ -100,6 +101,33 @@ decide how urgent it is, fix it safely, learn from it.**
 | **Safety** | Checklists built from each fault's hazards: ESD, electrical, arc flash, laser, heat, lifting | [`safety.py`](src/rackpulse/safety.py) |
 | **Dashboard** | One HTML file, works without internet, readable without relying on colour | [`dashboard.py`](src/rackpulse/dashboard.py) |
 | **Runbooks** | Five step-by-step guides with flowcharts, cheapest check first | [`docs/runbooks`](docs/runbooks/README.md) |
+
+---
+
+## 📊 By the numbers
+
+I did not want a README full of big words and no proof, so I made RackPulse measure
+itself. One command runs all 5 scenarios on 50 seeds each, **250 simulated shifts** on a
+hall of 80 servers and 1,440 monitored parts, and scores every shift against the truth.
+
+```bash
+rackpulse benchmark
+```
+
+| What I measured | Result | Why a technician cares |
+|---|---|---|
+| Raw alarms vs incidents opened | **3,200 alarms became 700 incidents (78% less noise)** | One dead PDU feed should be one ticket, not ten |
+| Noise cut on rack-wide events | **90% (PDU feed, ToR switch), 95% (hot aisle)** | You walk to the cause, not to every symptom |
+| Precision and recall vs ground truth | **100% and 100%** on all 250 shifts | No good parts swapped, no broken part left behind |
+| Most severe fault at the top of the queue | **250 out of 250 shifts** | The first walk of the shift goes to the right rack |
+| Time to diagnose the whole hall | **under 1 ms** (median 0.2 ms) on my test machine | Fast enough to rerun after every single fix |
+| Hands-on labs with my own dated proof | **0 of 13 so far** | Counted from the [proof page](docs/hands-on-lab/proof.md), so it only goes up when I really do one |
+
+> [!NOTE]
+> The 100% is a consistency check, not a promise about real hardware. I wrote the
+> simulator and the rules together, so they should agree. The point is that the benchmark
+> and the tests catch it the moment a change breaks a rule. Full table, the meaning of
+> every column and the honest small print: [docs/results.md](docs/results.md).
 
 ---
 
