@@ -1,6 +1,6 @@
 # Knowledge base: the concepts behind RackPulse
 
-> 💬 **Rubaiya's note:** My notebook, cleaned up. Written so the version of me from a month ago could follow it.
+> 💬 **Rubaiya's note:** My study notebook. Written so that someone new, like me a month ago, can follow it.
 
 Writing a diagnostics engine forces you to understand *why* hardware fails, not just that
 it does. These notes collect the concepts I needed to build each part of RackPulse, written
