@@ -1,5 +1,7 @@
 # Runbook: memory (ECC errors)
 
+> 💬 **Rubaiya's note:** ESD strap on first. I practise saying it before I touch anything, even my own PC.
+
 **Fault codes:** `DIMM_CORRECTABLE_ECC` (SEV3), `DIMM_UNCORRECTABLE_ECC` (SEV2)
 **Hazards:** ESD · hot surfaces · **Checklist:** `rackpulse safety DIMM_UNCORRECTABLE_ECC`
 
