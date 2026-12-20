@@ -9,6 +9,9 @@ reads this file to find a fault. It has to work it out from the telemetry, just
 like a person would.
 """
 
+# Rubaiya's note: Seventeen ways for a server to have a bad day. Each one taught me a new word,
+# and a few taught me a new respect for fans.
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
