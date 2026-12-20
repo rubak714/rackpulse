@@ -29,6 +29,11 @@ them safely, and write the root cause analysis so the same thing does not break 
 
 ## 👋 Hi, I am Rubaiya
 
+> **Right now I work as a sortation associate**, where I keep parcels moving on time, every
+> shift. As a woman who is really into IT and the cloud, I would gladly take a role in a data
+> center, on the operations side or the facilities side, because it would teach me a lot
+> and I am ready to learn it from the ground up.
+
 I want to work in Data Center Operations, and I learn best by building things. Reading
 "a PSU can fail" is easy. Writing code that has to tell a broken PSU apart from a PSU that
 just lost its power feed is a different story. And then making sure nobody swaps ten good
