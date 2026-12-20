@@ -1,3 +1,6 @@
+# Rubaiya's note: If the benchmark ever claims more than the code can do, these tests should be
+# the first to complain.
+
 from rackpulse import benchmark, simulator
 
 
