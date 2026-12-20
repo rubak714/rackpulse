@@ -1,5 +1,7 @@
 # Runbook: network links and optics
 
+> 💬 **Rubaiya's note:** Clean, reseat, then replace. Most of the time the fix is a cleaner optic, which I find oddly satisfying.
+
 **Fault codes:** `NIC_LINK_DOWN` (SEV2), `NIC_CRC_ERRORS` (SEV3), `NIC_LINK_FLAP` (SEV3),
 `NIC_SPEED_MISMATCH` (SEV4), `RACK_TOR_DOWN` (SEV1)
 **Hazards:** laser · ESD · **Checklist:** `rackpulse safety NIC_LINK_DOWN`
