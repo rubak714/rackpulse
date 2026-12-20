@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """Severity levels and the SLA clock.
 
 Every incident starts two timers when it is detected: one to respond (someone
