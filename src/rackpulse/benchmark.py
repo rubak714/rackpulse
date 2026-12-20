@@ -32,6 +32,8 @@ from rackpulse import diagnostics, faults, simulator, triage
 
 @dataclass(frozen=True)
 class ScenarioResult:
+    """The scores for one scenario, added up over many seeds."""
+
     scenario: str
     runs: int
     injected: int
@@ -45,11 +47,13 @@ class ScenarioResult:
 
     @property
     def precision(self) -> float:
+        """Of the incidents we opened, the share that were real faults."""
         found = self.correct + self.false_alarms
         return self.correct / found if found else 1.0
 
     @property
     def recall(self) -> float:
+        """Of the real faults, the share we opened an incident for."""
         truth = self.correct + self.missed
         return self.correct / truth if truth else 1.0
 
@@ -60,14 +64,17 @@ class ScenarioResult:
 
     @property
     def median_scan_ms(self) -> float:
+        """The middle scan time, so one slow run does not skew it."""
         return statistics.median(self.scan_ms)
 
 
 def _raw_alarm_count(fleet) -> int:
+    """Count every part-level alarm before rack correlation folds them together."""
     return sum(len(diagnostics.diagnose_server(s)) for s in fleet.servers())
 
 
 def run_scenario(name: str, seeds: range) -> ScenarioResult:
+    """Build the scenario once per seed, diagnose it, and score it against the truth."""
     injected = raw = incidents = correct = missed = false_alarms = first_right = 0
     times: list[float] = []
     for seed in seeds:
@@ -101,10 +108,12 @@ def run_scenario(name: str, seeds: range) -> ScenarioResult:
 
 
 def run_all(seeds: int = 50) -> list[ScenarioResult]:
+    """Run every practice scenario with the same number of seeds."""
     return [run_scenario(name, range(seeds)) for name in simulator.SCENARIOS]
 
 
 def to_markdown(results: list[ScenarioResult]) -> str:
+    """Turn the results into the Markdown table used in docs/results.md."""
     total_raw = sum(r.raw_alarms for r in results)
     total_inc = sum(r.incidents for r in results)
     total_correct = sum(r.correct for r in results)
