@@ -1,3 +1,6 @@
+# Rubaiya's note: Tests both a full shelf and an empty one, because real shelves are never as full
+# as the spreadsheet says.
+
 from datetime import timedelta
 
 import pytest
