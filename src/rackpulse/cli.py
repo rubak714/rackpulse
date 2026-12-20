@@ -16,6 +16,7 @@ from pathlib import Path
 
 from rackpulse import (
     __version__,
+    benchmark,
     dashboard,
     diagnostics,
     faults,
@@ -332,6 +333,29 @@ def cmd_replay(args: argparse.Namespace, s: Style) -> int:
     return 0
 
 
+def cmd_benchmark(args: argparse.Namespace, s: Style) -> int:
+    results = benchmark.run_all(args.seeds)
+    table = benchmark.to_markdown(results)
+    if args.markdown:
+        Path(args.markdown).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.markdown).write_text(table + "\n", encoding="utf-8")
+        print(s(f"Saved {args.markdown}", "green"))
+    print(s(f"Every scenario, seeds 0 to {args.seeds - 1}, scored against the truth:", "bold"))
+    print()
+    print(f"  {'SCENARIO':<12} {'RAW':>5} {'INC':>5} {'NOISE CUT':>9} {'PREC':>5} {'RECALL':>6}")
+    for r in results:
+        print(
+            f"  {r.scenario:<12} {r.raw_alarms:>5} {r.incidents:>5} {r.noise_reduction:>9.0%} "
+            f"{r.precision:>5.0%} {r.recall:>6.0%}"
+        )
+    proof = Path(args.proof)
+    if proof.exists():
+        done, total = benchmark.lab_progress(proof.read_text(encoding="utf-8"))
+        print()
+        print(s(f"Hands-on labs with my own dated proof: {done} of {total}", "bold"))
+    return 0
+
+
 # ------------------------------------------------------------------------ parser
 
 
@@ -397,6 +421,11 @@ def build_parser() -> argparse.ArgumentParser:
     rp.add_argument("--hours", type=float, default=8, help="how far to replay (default 8)")
     rp.add_argument("--step", type=int, default=60, help="minutes per step (default 60)")
     rp.set_defaults(fn=cmd_replay)
+    bm = command("benchmark", "measure accuracy and alarm noise over many seeds")
+    bm.add_argument("--seeds", type=int, default=50, help="seeds per scenario (default 50)")
+    bm.add_argument("--markdown", metavar="FILE", help="also save the results table")
+    bm.add_argument("--proof", default="docs/hands-on-lab/proof.md", metavar="FILE")
+    bm.set_defaults(fn=cmd_benchmark)
     return parser
 
 
