@@ -6,6 +6,9 @@ The numbers are example targets for a simulated site, not any real company's
 SLAs. The idea is the same everywhere though: bigger impact, shorter deadline.
 """
 
+# Rubaiya's note: First time I saw how fast a SEV1 window closes: five minutes to respond. That is
+# less time than my tea takes to cool.
+
 from __future__ import annotations
 
 from dataclasses import dataclass
