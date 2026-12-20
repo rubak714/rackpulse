@@ -48,6 +48,13 @@ answer is something we can actually fix.
 > date when I have really done it. How I learned all of this is in
 > [my learning journey](docs/learning-journey/README.md).
 
+> [!NOTE]
+> 🧰 **About the code and the labs.** I know a data center technician is not hired to write
+> code, and I am not pretending to be a developer. The code here is a practice ground. I did
+> my B.Sc. in Electrical and Electronic Engineering, finished in 2019, and back then I worked
+> with cables, circuits and lab hardware. These labs are how I bring that knowledge back up
+> to date and connect it to how a modern data center runs.
+
 > [!TIP]
 > 🔎 **I am looking for opportunities** to learn this job on a real data center floor,
 > with a team that likes questions. If that is your team, I would love to talk.
