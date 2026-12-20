@@ -47,12 +47,13 @@ PROOF = """
 |---|---|---|---|---|
 | 1 | Open a PC | 2026-12-21 | ![pc](photos/pc.png) | [entry](entries/01.md) |
 | 2 | Reseat RAM | *not done yet* | | |
-| 3 | Memtest | *not done yet* | | |
+| 3 | Memtest | *next* | | |
+| 4 | Crimp | *planned* | | |
 """
 
 
 def test_lab_progress_counts_only_dated_rows():
-    assert benchmark.lab_progress(PROOF) == (1, 3)
+    assert benchmark.lab_progress(PROOF) == (1, 4)
 
 
 def test_lab_progress_on_the_real_proof_page_is_honest():

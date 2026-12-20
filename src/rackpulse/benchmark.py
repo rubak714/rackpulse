@@ -22,6 +22,7 @@ Every number in docs/results.md comes from this file. Run it yourself:
 from __future__ import annotations
 
 import platform
+import re
 import statistics
 import time
 from dataclasses import dataclass
@@ -140,7 +141,8 @@ def to_markdown(results: list[ScenarioResult]) -> str:
 def lab_progress(proof_markdown: str) -> tuple[int, int]:
     """Count hands-on exercises with real evidence on the proof page.
 
-    A row counts as done only when its date cell no longer says "not done yet".
+    A row counts as done only when its date cell holds a real date (YYYY-MM-DD).
+    Planned rows say "next" and do not count.
     Returns (done, total). The code cannot fake this number: it only moves
     when a dated row is committed to docs/hands-on-lab/proof.md.
     """
@@ -150,6 +152,6 @@ def lab_progress(proof_markdown: str) -> tuple[int, int]:
         if len(cells) < 3 or not cells[0].isdigit():
             continue
         total += 1
-        if cells[2] and "not done yet" not in cells[2]:
+        if re.match(r"\d{4}-\d{2}-\d{2}", cells[2]):
             done += 1
     return done, total
