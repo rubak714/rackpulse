@@ -355,7 +355,7 @@ def cmd_benchmark(args: argparse.Namespace, s: Style) -> int:
     if proof.exists():
         done, total = benchmark.lab_progress(proof.read_text(encoding="utf-8"))
         print()
-        print(s(f"Hands-on labs with my own dated proof: {done} of {total}", "bold"))
+        print(s(f"Planned hands-on labs done, with dated proof: {done} of {total}", "bold"))
     return 0
 
 

@@ -159,7 +159,7 @@ def test_benchmark_prints_scores_and_lab_progress(capsys, tmp_path):
     )
     assert code == 0
     assert "hot-aisle" in out and "100%" in out
-    assert "Hands-on labs with my own dated proof: 1 of 2" in out
+    assert "Planned hands-on labs done, with dated proof: 1 of 2" in out
     assert "| **All** |" in table.read_text()
 
 
