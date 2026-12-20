@@ -1,5 +1,7 @@
 # Server hardware
 
+> 💬 **Rubaiya's note:** I knew the theory of these parts. Seeing how they fail in a data center was the new part.
+
 ## The anatomy of a rack server
 
 A rack server is a PC that has been redesigned for one thing: running 24/7 in a room
