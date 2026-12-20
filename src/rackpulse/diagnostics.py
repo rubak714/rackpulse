@@ -11,6 +11,9 @@ It works in two passes, the same way I would think on the floor:
    spends the night swapping healthy PSUs.
 """
 
+# Rubaiya's note: This is where I first learned that one alarm is a clue, but ten alarms in one
+# rack are usually one story. I cannot wait to see that onsite.
+
 from __future__ import annotations
 
 import statistics
