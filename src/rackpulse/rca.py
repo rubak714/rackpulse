@@ -13,6 +13,9 @@ Reports are Markdown with a Mermaid fishbone, so they render on GitHub and are
 still easy to read in a terminal.
 """
 
+# Rubaiya's note: Five whys, no blame. I like that the last why is about the process, never about
+# a person.
+
 from __future__ import annotations
 
 import re
