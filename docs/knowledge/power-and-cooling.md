@@ -1,5 +1,7 @@
 # Power and cooling
 
+> 💬 **Rubaiya's note:** My B.Sc. in Electrical and Electronic Engineering finally meets a server room. A and B feeds made instant sense.
+
 ## Power: why everything comes in pairs
 
 ```mermaid
