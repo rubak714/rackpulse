@@ -1,3 +1,6 @@
+# Rubaiya's note: Checks that every report stays blameless and complete. The fishbone has to have
+# all its bones.
+
 import pytest
 
 from rackpulse import diagnostics, faults, rca, simulator, triage
