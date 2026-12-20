@@ -1,5 +1,7 @@
 # 01 · How I worked with Claude
 
+> 💬 **Rubaiya's note:** I used AI as a teacher, then asked it to explain until I could explain it back. That part was my work.
+
 ## What I did not know
 
 How to use an AI assistant to *learn* something, and not only to get an answer to copy.
