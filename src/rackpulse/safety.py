@@ -9,6 +9,9 @@ Anyone, at any level, can stop work if something does not feel right. That
 rule is written into every checklist so nobody forgets it.
 """
 
+# Rubaiya's note: The rule I took most seriously in this project: no checklist, no hands in the
+# rack. I want that habit before I ever touch real hardware.
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
