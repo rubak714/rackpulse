@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """The fleet model: site, racks, servers and parts.
 
 A fleet is a site full of racks. A rack is a column of servers. A server is a
