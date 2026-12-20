@@ -5,6 +5,9 @@ broken parts every time. That makes it good for practice: run a scenario, make
 your diagnosis, then compare it with the ground truth the simulator kept.
 """
 
+# Rubaiya's note: A pretend data hall, because I do not own one (yet). Seed 253 is my lucky number
+# now, because it breaks things in a useful way.
+
 from __future__ import annotations
 
 import random
