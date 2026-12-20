@@ -1,5 +1,7 @@
 # 02 · What a DCO technician does
 
+> 💬 **Rubaiya's note:** Reading about this role is what made me want it. I would love to see a real shift from start to end.
+
 ## What I did not know
 
 I thought data center work was mostly "replace broken parts". That is part of it, but it
