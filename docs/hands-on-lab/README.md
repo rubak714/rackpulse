@@ -15,6 +15,8 @@ the date, the steps, photos and what I learned. Nothing goes in here that did no
 4. Fill in the entry honestly, including what went wrong. Those are the best parts.
 5. Tick it off in the progress table, and add a dated screenshot to the
    [proof page](proof.md).
+6. Run `rackpulse benchmark`. The last line counts the dated rows on the proof page,
+   so you can watch the number go up with each real lab.
 
 ## Practice exercises
 
