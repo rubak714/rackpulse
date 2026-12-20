@@ -1,3 +1,4 @@
+# Tests written by Claude (AI). Idea and direction: Rubaiya. The test names say what they check.
 # Rubaiya's note: Same seed, same broken parts. Reproducible chaos is the best kind of chaos.
 
 import random
