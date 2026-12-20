@@ -43,9 +43,9 @@ something we can actually fix.
 > in a real data center, I have not done hardware troubleshooting recently, and I am building
 > that experience now, one dated lab at a time.
 > The servers, the faults and the sensor numbers all come from code. The troubleshooting logic, the
-> safety rules, the tests and the work behind them are real. My real hands-on practice is
-> logged separately in the [hands-on lab log](docs/hands-on-lab/README.md), and only things
-> I really did go in there. How I learned all of this is in
+> safety rules, the tests and the work behind them are real. The hands-on side is my
+> [planned hands-on practice](docs/hands-on-lab/README.md) roadmap, and a row only gets a
+> date when I have really done it. How I learned all of this is in
 > [my learning journey](docs/learning-journey/README.md).
 
 > [!TIP]
@@ -141,7 +141,7 @@ rackpulse benchmark
 | Precision and recall vs ground truth | **100% and 100%** on all 250 shifts | No good parts swapped, no broken part left behind |
 | Most severe fault at the top of the queue | **250 out of 250 shifts** | The first walk of the shift goes to the right rack |
 | Time to diagnose the whole hall | **under 1 ms** (median 0.2 ms) on my test machine | Fast enough to rerun after every single fix |
-| Hands-on labs with my own dated proof | **0 of 13 so far** | Counted from the [proof page](docs/hands-on-lab/proof.md), so it only goes up when I really do one |
+| Planned hands-on labs done | **0 of 13 so far (all planned)** | Counted from the [roadmap page](docs/hands-on-lab/proof.md): only a real date counts |
 
 > [!NOTE]
 > The 100% is a consistency check, not a promise about real hardware. I wrote the
@@ -182,7 +182,7 @@ rackpulse benchmark
 | Explained data center concepts I did not know yet | ✅ | |
 | Asked "but why?" until it made sense | | ✅ |
 | Owns this repository and every claim in it | | ✅ |
-| Hands-on practice on real hardware | | 🔧 in progress, [see proof](docs/hands-on-lab/proof.md) |
+| Hands-on practice on real hardware | | 🗓️ planned, [see the roadmap](docs/hands-on-lab/proof.md) |
 | Drank the coffee ☕ | ❌ *(no mouth)* | ✅ |
 
 ### 🤝 Why build it this way?
@@ -194,8 +194,8 @@ here, with my own work, by telling you exactly what is mine.
 > [!NOTE]
 > **What is mine, today, is the hunger.** I am learning every file until I can explain it
 > without notes, and I write that down in my [learning journey](docs/learning-journey/README.md).
-> Hands-on practice is separate: my [proof page](docs/hands-on-lab/proof.md) only shows dated
-> screenshots from my own devices, and it stays empty until I earn each row.
+> Hands-on practice is separate: my [roadmap](docs/hands-on-lab/proof.md) says *next* on
+> every row today, and a row only gets a date when I have earned it.
 
 > [!TIP]
 > **I may not have fixed a server yet.** But I will show up, follow the safety steps, ask
@@ -409,7 +409,7 @@ rackpulse/
     ├── runbooks/        # disks, power, network, memory, thermal
     ├── knowledge/       # the theory behind every module, with self-checks
     ├── learning-journey/# how I learned all of this, honestly
-    ├── hands-on-lab/    # my real hands-on practice log
+    ├── hands-on-lab/    # planned hands-on practice, dated when done
     └── safety-culture.md
 ```
 
@@ -450,20 +450,21 @@ ruff format --check src tests   # formatting
 ## 🔧 Where the code meets my hands
 
 A simulator can teach the logic, but it cannot teach how a RAM latch feels when it clicks.
-So I keep a separate [**hands-on lab log**](docs/hands-on-lab/README.md) with thirteen
-practical exercises (reseating RAM, running memory tests, reading SMART data, rebuilding a
+So I keep a [**planned hands-on practice**](docs/hands-on-lab/README.md) roadmap with
+thirteen practical exercises (reseating RAM, running memory tests, reading SMART data, rebuilding a
 RAID 1, crimping and testing cables, new thermal paste on a CPU...). Each one is linked to a
-fault in RackPulse. Every entry has a date, the steps, photos and what I learned, including
-what went wrong the first time. That part most of all.
+fault in RackPulse. I have not done them on real hardware yet, so all thirteen say *next*.
+When I do one, it gets a date, the steps, photos and what I learned, including what went
+wrong the first time. That part most of all.
 
-### 📸 Hands-on proof
+🙋 **I am looking for volunteer chances to practise these**, like a repair café, a school or
+charity IT day, or refurbishing old PCs. If you know one, I would love to hear about it.
 
-| Exercise | Date | Proof |
+### 🗓️ Planned hands-on practice
+
+| Exercise | Status | Proof |
 |---|---|---|
-| *First entries coming soon* | | [proof page](docs/hands-on-lab/proof.md) |
-
-I add a row here only after I have done the exercise on my own device, with a dated
-screenshot or photo.
+| All 13 exercises | *next* | [roadmap page](docs/hands-on-lab/proof.md) |
 
 **Progress right now: 0 of 13.** I do not type that number by hand. `rackpulse benchmark`
 reads the proof page and counts the rows that have a real date, so the only way to move it
@@ -502,7 +503,7 @@ Each page ends with self-check questions. No peeking.
 
 ## 🎯 What I am doing next
 
-- [ ] Hands-on lab exercises on my own PC, with [dated proof](docs/hands-on-lab/proof.md)
+- [ ] The [planned hands-on practice](docs/hands-on-lab/proof.md), through volunteer chances or my own PC
 - [ ] My own fault mode in RackPulse, written and committed by me
 - [ ] Explain every module out loud without notes
 - [ ] Study for a hardware certification (for example CompTIA A+)
