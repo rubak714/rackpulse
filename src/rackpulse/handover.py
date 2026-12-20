@@ -6,6 +6,9 @@ what is waiting, and what should the next person be careful about. This module
 writes that as Markdown, so it can go into a ticket, a chat or an email.
 """
 
+# Rubaiya's note: A good hand-over means the next shift does not have to guess. I learned this
+# from reading, and I want to learn it properly on a real night shift.
+
 from __future__ import annotations
 
 from datetime import datetime
