@@ -1,3 +1,4 @@
+# Tests written by Claude (AI). Idea and direction: Rubaiya. The test names say what they check.
 # Rubaiya's note: If the benchmark ever claims more than the code can do, these tests should be
 # the first to complain.
 
