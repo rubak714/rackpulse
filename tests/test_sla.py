@@ -1,3 +1,4 @@
+# Tests written by Claude (AI). Idea and direction: Rubaiya. The test names say what they check.
 # Rubaiya's note: Time is tricky to test, so the clock is always passed in. Best trick I picked up
 # here.
 
