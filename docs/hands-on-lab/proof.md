@@ -1,5 +1,7 @@
 # Hands-on proof
 
+> 💬 **Rubaiya's note:** Empty for now, and honest about it. Every row I fill in will be dated and done by me.
+
 This page is for **evidence of practice I did myself, on my own devices.** It starts
 empty on purpose. A row only gets filled in after I have actually done the exercise.
 
