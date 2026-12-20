@@ -1,3 +1,6 @@
+# Rubaiya's note: Time is tricky to test, so the clock is always passed in. Best trick I picked up
+# here.
+
 from datetime import datetime, timedelta
 
 from rackpulse.sla import Severity, SlaClock, SlaState, humanize
