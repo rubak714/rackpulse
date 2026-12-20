@@ -18,6 +18,7 @@ them safely, and write the root cause analysis so the same thing does not break 
 [Quick start](#-quick-start-60-seconds) ·
 [What it does](#-what-it-does) ·
 [By the numbers](#-by-the-numbers) ·
+[My own runs](#-my-own-runs) ·
 [Try the scenarios](#-practice-mode-can-you-beat-the-engine) ·
 [How it works](docs/architecture.md) ·
 [Runbooks](docs/runbooks/README.md) ·
@@ -155,6 +156,33 @@ rackpulse benchmark
 > simulator and the rules together, so they should agree. The point is that the benchmark
 > and the tests catch it the moment a change breaks a rule. Full table, the meaning of
 > every column and the honest small print: [docs/results.md](docs/results.md).
+
+---
+
+## 📸 My own runs
+
+These are screenshots from my own laptop, taken on 20 December 2026 in Git Bash on Windows.
+Same commands as the quick start, same seed, same results as above. I cropped only the
+prompt line with my folder path.
+
+**1. Setup.** Installing RackPulse from the repo with `pip install -e .`
+
+<img src="screenshots/01-setup-pip-install.png" alt="pip install -e . finishing with Successfully installed rackpulse-0.2.0" width="480">
+
+**2. The benchmark.** All 5 scenarios, 50 seeds each, scored against the truth. Rack-wide
+events cut the alarm noise by 90 to 95 percent.
+
+<img src="screenshots/02-benchmark.png" alt="rackpulse benchmark table: raw alarms, incidents, noise cut, precision and recall per scenario" width="720">
+
+**3. Triage.** The night shift queue: 8 incidents, and the hot aisle in rack B03 goes first
+because it is the only SEV1.
+
+<img src="screenshots/03-triage.png" alt="rackpulse triage: 8 open incidents ordered by severity and SLA time left, go first INC-DC01-0008 at rack B03" width="820">
+
+**4. Forecast.** What breaches in the next 4 hours if nobody acts: a PSU job in 24 minutes and
+the hot aisle in 57.
+
+<img src="screenshots/04-forecast.png" alt="rackpulse forecast: two incidents breach within 4 hours" width="820">
 
 ---
 
