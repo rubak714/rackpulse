@@ -1,5 +1,7 @@
 # How this was built (the honest version)
 
+> 💬 **Rubaiya's note:** I would rather be honest about how this was made than impressive about it. Ask me anything about it in an interview.
+
 I would rather you hear this from me than guess it.
 
 ## Who did what
