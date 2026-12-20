@@ -26,7 +26,10 @@ HEALTH_STYLE = {"ok": "green", "degraded": "yellow", "failed": "red"}
 
 
 class Style:
+    """Adds terminal colours, or leaves text plain when colours are off."""
+
     def __init__(self, enabled: bool | None = None) -> None:
+        """Decide whether to use colour, honouring NO_COLOR and FORCE_COLOR."""
         if enabled is None:
             if "NO_COLOR" in os.environ:
                 enabled = False
@@ -37,18 +40,22 @@ class Style:
         self.enabled = enabled
 
     def __call__(self, text: str, *styles: str) -> str:
+        """Wrap text in colour codes, if colour is on."""
         if not self.enabled or not styles:
             return text
         codes = ";".join(_CODES[s] for s in styles)
         return f"\033[{codes}m{text}\033[0m"
 
     def severity(self, sev: str) -> str:
+        """Colour a severity label."""
         return self(sev, "bold", SEVERITY_STYLE.get(sev, "bold"))
 
     def state(self, state: str) -> str:
+        """Colour an SLA state."""
         return self(state, STATE_STYLE.get(state, "dim"))
 
     def health(self, health: str) -> str:
+        """Colour a health label."""
         return self(health, HEALTH_STYLE.get(health, "dim"))
 
 
