@@ -1,3 +1,6 @@
+# Rubaiya's note: Fixtures that look like real smartctl and ethtool output. I want to add one from
+# my own machine soon.
+
 from pathlib import Path
 
 from rackpulse import diagnostics, parsers
