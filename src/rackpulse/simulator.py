@@ -43,6 +43,7 @@ class InjectedFault:
 
     @property
     def target(self) -> str:
+        """Where the fault was put: a rack, or a server and slot."""
         if self.hostname is None:
             return self.rack_id
         return f"{self.hostname}/{self.slot}"
@@ -50,6 +51,8 @@ class InjectedFault:
 
 @dataclass
 class Scenario:
+    """A ready-made broken hall, plus the truth about what was broken."""
+
     fleet: Fleet
     now: datetime
     seed: int
@@ -58,6 +61,7 @@ class Scenario:
 
 
 def _serial(rng: random.Random, prefix: str) -> str:
+    """Make up a serial number that looks real."""
     return f"{prefix}{rng.randrange(16**8):08X}"
 
 
@@ -137,6 +141,7 @@ def inject_component_fault(
     slot: str | None = None,
     rng: random.Random | None = None,
 ) -> InjectedFault:
+    """Break one part of a server by changing its readings."""
     fault = faults.get(code)
     if fault.kind is None:
         raise ValueError(f"{code} is a rack-level fault; use inject_rack_fault")
@@ -154,6 +159,7 @@ def inject_component_fault(
 
 
 def inject_rack_fault(rack: Rack, code: str, since: datetime) -> InjectedFault:
+    """Break a whole rack: power feed, top-of-rack switch or hot aisle."""
     fault = faults.get(code)
     if fault.kind is not None:
         raise ValueError(f"{code} is a component fault; use inject_component_fault")
@@ -242,6 +248,7 @@ def build_scenario(
     seed: int = 7,
     now: datetime = DEFAULT_NOW,
 ) -> Scenario:
+    """Build a hall and break it in the way the scenario describes. Same seed, same result."""
     if name not in SCENARIOS:
         raise KeyError(f"Unknown scenario {name!r}. Try one of: {', '.join(SCENARIOS)}")
     rng = random.Random(seed)
@@ -250,6 +257,7 @@ def build_scenario(
     racks = fleet.racks
 
     def recent() -> datetime:
+        """A random time in the last few minutes, for when a fault started."""
         return now - timedelta(minutes=rng.randrange(1, 12))
 
     if name == "quiet-shift":
