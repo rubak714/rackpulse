@@ -1,5 +1,7 @@
 # Safety culture
 
+> 💬 **Rubaiya's note:** Stop the job if it feels wrong. I want to be the new person who asks the question, not the one who guesses.
+
 Fast repairs are great. Fast repairs that send someone home hurt are a failure, every time.
 This page shows how safety is built into RackPulse and why I put it in the code, not only
 in the docs.
