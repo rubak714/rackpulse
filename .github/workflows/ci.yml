@@ -1,3 +1,5 @@
+# Rubaiya's note: The robot that checks my homework on four Python versions. It has never once
+# been tired.
 name: CI
 
 on:
