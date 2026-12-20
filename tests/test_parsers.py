@@ -1,3 +1,4 @@
+# Tests written by Claude (AI). Idea and direction: Rubaiya. The test names say what they check.
 # Rubaiya's note: Fixtures that look like real smartctl and ethtool output. I want to add one from
 # my own machine soon.
 
