@@ -1,5 +1,7 @@
 # Contributing to RackPulse
 
+> 💬 **Rubaiya's note:** I would love a second pair of eyes on any rule here, especially from someone who has done the job for real.
+
 First of all: thank you. Whether you are fixing a typo, adding a fault you met at 3am,
 or rethinking how triage works, you are very welcome here.
 
