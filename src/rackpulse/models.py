@@ -6,6 +6,9 @@ small on purpose, so I can read the whole file in one go and still trust the
 diagnostics built on top of it.
 """
 
+# Rubaiya's note: Writing the data model forced me to ask what a rack, a server and a part really
+# are. Turns out a server is mostly fans with opinions.
+
 from __future__ import annotations
 
 from collections.abc import Iterator
