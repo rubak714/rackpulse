@@ -1,5 +1,7 @@
 # Troubleshooting method
 
+> 💬 **Rubaiya's note:** Cheapest check first. I wish I had known this rule before every printer I ever fought.
+
 Good troubleshooting is less about knowing every answer and more about having a method
 that finds the answer reliably, even when you are tired.
 
