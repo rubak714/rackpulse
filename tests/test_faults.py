@@ -1,3 +1,6 @@
+# Rubaiya's note: The guard rails: every fault needs a repair, hazards and five whys, or the build
+# fails.
+
 import pytest
 
 from rackpulse import faults
