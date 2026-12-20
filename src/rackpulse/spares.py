@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """Spare parts: can we actually fix it tonight?
 
 Knowing what broke is only half the job. If the shelf has no spare PSU, the PSU
