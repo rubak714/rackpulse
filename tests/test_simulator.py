@@ -1,3 +1,5 @@
+# Rubaiya's note: Same seed, same broken parts. Reproducible chaos is the best kind of chaos.
+
 import random
 
 import pytest
