@@ -1,5 +1,7 @@
 # 08 · SLAs and triage
 
+> 💬 **Rubaiya's note:** SLAs turned priorities into a clock. Now I cannot look at a to-do list without asking what breaches first.
+
 ## What I did not know
 
 What an SLA is in daily work, and how you decide what to fix first when many things break.
