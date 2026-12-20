@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """Read real tool output and turn it into RackPulse telemetry.
 
 The simulator is great for practice, but the same rules should work on a real
