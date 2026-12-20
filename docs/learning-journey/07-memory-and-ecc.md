@@ -1,5 +1,7 @@
 # 07 · Memory and ECC
 
+> 💬 **Rubaiya's note:** First time I learned what an ECC error really is. Cannot wait to see one onsite, and swap the DIMM safely.
+
 ## What I did not know
 
 That server memory can fix its own small errors, and that this can still be a warning sign.
