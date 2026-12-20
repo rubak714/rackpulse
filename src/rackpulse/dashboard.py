@@ -114,6 +114,7 @@ document.querySelectorAll('[data-tip]').forEach(el => {
 
 
 def _issues_by_host(findings: list[Finding]) -> dict[str, list[str]]:
+    """Group the findings by server name, for the hover text on each server."""
     out: dict[str, list[str]] = {}
     for f in findings:
         if f.hostname:
@@ -125,6 +126,7 @@ def _issues_by_host(findings: list[Finding]) -> dict[str, list[str]]:
 
 
 def _slot(server: Server, issues: list[str]) -> str:
+    """Draw one server in the rack picture, with its health colour and hover text."""
     health = server.health.value
     _, icon, label = STATUS[health]
     tip = f"{server.hostname} · U{server.u_position:02d}\n{label} · inlet {server.inlet_temp_c}°C"
@@ -139,6 +141,7 @@ def _slot(server: Server, issues: list[str]) -> str:
 
 
 def _rack(rack: Rack, issues: dict[str, list[str]], rack_alerts: set[str]) -> str:
+    """Draw one rack: its servers, its switch state and any rack-wide alert."""
     tor_state = (
         "failed"
         if rack.tor_uplinks_up == 0
@@ -162,6 +165,7 @@ def _rack(rack: Rack, issues: dict[str, list[str]], rack_alerts: set[str]) -> st
 
 
 def _incident_rows(queue: list[Incident], now: datetime) -> str:
+    """Build the table rows of the incident queue, with an SLA bar for each."""
     rows = []
     for n, inc in enumerate(queue, start=1):
         clock = inc.clock(now)
@@ -191,6 +195,7 @@ def render(
     now: datetime,
     scenario_name: str = "",
 ) -> str:
+    """Put the whole page together: summary, racks and queue, in one HTML file."""
     summary = summarize(incidents, now)
     queue = triage(incidents, now)
     issues = _issues_by_host(findings)
