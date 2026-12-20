@@ -1,3 +1,4 @@
+# Tests written by Claude (AI). Idea and direction: Rubaiya. The test names say what they check.
 # Rubaiya's note: Testing a report sounds boring until you realise a missing line can mean a
 # missed job.
 
