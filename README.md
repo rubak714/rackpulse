@@ -19,6 +19,7 @@ them safely, and write the root cause analysis so the same thing does not break 
 [What it does](#-what-it-does) ·
 [By the numbers](#-by-the-numbers) ·
 [My own runs](#-my-own-runs) ·
+[What would I do if...?](docs/what-would-i-do.md) ·
 [Try the scenarios](#-practice-mode-can-you-beat-the-engine) ·
 [How it works](docs/architecture.md) ·
 [Runbooks](docs/runbooks/README.md) ·
@@ -518,6 +519,7 @@ center work too, these might save you some time:
 | [Power and cooling](docs/knowledge/power-and-cooling.md) | A/B feeds, PDUs, UPS, N+1 vs. 2N, hot and cold aisles |
 | [Troubleshooting method](docs/knowledge/troubleshooting-method.md) | A loop you can repeat, five whys, fishbones, MTTR and MTBF |
 | [Runbooks](docs/runbooks/README.md) | Step-by-step repairs with flowcharts |
+| [🤔 What would I do if...?](docs/what-would-i-do.md) | Ten interview-style scenarios, from a 3am SEV1 to a coffee cup on a server, answered in my own words |
 
 Each page ends with self-check questions. No peeking.
 
