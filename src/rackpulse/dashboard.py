@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """A one-file HTML dashboard: the whole data hall on one screen.
 
 No build step, no framework, no CDN. Open the file in any browser, even
