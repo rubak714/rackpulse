@@ -1,3 +1,4 @@
+# Tests written by Claude (AI). Idea and direction: Rubaiya. The test names say what they check.
 # Rubaiya's note: Checks that every report stays blameless and complete. The fishbone has to have
 # all its bones.
 
