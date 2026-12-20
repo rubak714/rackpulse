@@ -1,3 +1,4 @@
+# Tests written by Claude (AI). Idea and direction: Rubaiya. The test names say what they check.
 # Rubaiya's note: Small tests for the building blocks. Boring in the best way.
 
 import pytest
