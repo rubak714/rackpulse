@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """The fault catalogue: how hardware fails on a data hall floor.
 
 Each entry explains one failure the way I would explain it to a new colleague:
