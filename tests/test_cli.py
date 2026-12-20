@@ -1,3 +1,5 @@
+# Rubaiya's note: These tests type the commands so I do not have to remember every flag at 3am.
+
 import pytest
 
 from rackpulse import cli
