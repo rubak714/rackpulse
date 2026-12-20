@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya.
 """RackPulse: keep a finger on the pulse of every rack.
 
 A small toolkit with zero dependencies. It practises the daily work of a Data
