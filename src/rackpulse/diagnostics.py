@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """The diagnostics engine: read the telemetry, name the fault, show the evidence.
 
 It works in two passes, the same way I would think on the floor:
