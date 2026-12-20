@@ -21,6 +21,8 @@ from rackpulse import faults
 
 @dataclass(frozen=True)
 class Hazard:
+    """One kind of danger, the steps that control it and the protective gear needed."""
+
     key: str
     title: str
     controls: tuple[str, ...]
@@ -118,6 +120,8 @@ GENERAL_CHECKS: tuple[str, ...] = (
 
 @dataclass
 class CheckItem:
+    """One line on a safety checklist, ticked or not."""
+
     text: str
     hazard: str | None = None
     done: bool = False
@@ -129,11 +133,14 @@ class SafetyGateError(RuntimeError):
 
 @dataclass
 class SafetyGate:
+    """The checklist that must be fully ticked before a repair may start."""
+
     fault_code: str
     items: list[CheckItem] = field(default_factory=list)
 
     @classmethod
     def for_fault(cls, code: str) -> SafetyGate:
+        """Build the checklist for a fault from its hazards."""
         fault = faults.get(code)
         items = [CheckItem(text) for text in GENERAL_CHECKS]
         for key in fault.hazards:
@@ -144,24 +151,30 @@ class SafetyGate:
 
     @property
     def hazards(self) -> list[Hazard]:
+        """The hazards this repair involves."""
         return [HAZARDS[k] for k in faults.get(self.fault_code).hazards]
 
     @property
     def pending(self) -> list[CheckItem]:
+        """The items not ticked yet."""
         return [i for i in self.items if not i.done]
 
     @property
     def cleared(self) -> bool:
+        """True only when every item is ticked."""
         return not self.pending
 
     def acknowledge(self, index: int) -> None:
+        """Tick one item."""
         self.items[index].done = True
 
     def acknowledge_all(self) -> None:
+        """Tick every item."""
         for item in self.items:
             item.done = True
 
     def require_cleared(self) -> None:
+        """Stop the repair with an error if anything is still unticked."""
         if not self.cleared:
             todo = "\n".join(f"  - {i.text}" for i in self.pending)
             raise SafetyGateError(
@@ -170,6 +183,7 @@ class SafetyGate:
             )
 
     def to_markdown(self) -> str:
+        """The checklist as Markdown tick boxes, ready to print."""
         fault = faults.get(self.fault_code)
         lines = [f"### Safety checklist: {fault.title}", ""]
         for item in self.items:
