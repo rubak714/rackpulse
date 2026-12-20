@@ -28,6 +28,8 @@ from rackpulse.sla import Severity
 
 @dataclass(frozen=True)
 class Finding:
+    """One diagnosis: what is wrong, where, how sure we are and the evidence."""
+
     code: str
     rack_id: str
     hostname: str | None
@@ -39,20 +41,24 @@ class Finding:
 
     @property
     def fault(self) -> faults.FaultMode:
+        """The full fault description from the catalogue."""
         return faults.get(self.code)
 
     @property
     def severity(self) -> Severity:
+        """How urgent it is, from SEV1 (worst) to SEV4."""
         return self.fault.severity
 
     @property
     def target(self) -> str:
+        """Where to go: a whole rack, or a server and slot."""
         if self.hostname is None:
             return f"rack {self.rack_id}"
         return f"{self.hostname}/{self.slot}"
 
     @property
     def is_rack_level(self) -> bool:
+        """True when the problem is the whole rack, not one server."""
         return self.hostname is None
 
     def to_dict(self) -> dict:
@@ -101,6 +107,7 @@ Rule = Callable[[Component], "Verdict | None"]
 
 
 def _disk(c: Component) -> Verdict | None:
+    """Check a disk: SMART failed, media errors, or reallocated sectors growing."""
     t = c.telemetry
     if t["smart_ok"] == 0 or t["media_errors"] >= DISK_MEDIA_ERRORS_FAIL:
         return (
@@ -127,6 +134,7 @@ def _disk(c: Component) -> Verdict | None:
 
 
 def _psu(c: Component) -> Verdict | None:
+    """Check a power supply. A lost input feed is checked first: it looks like a dead PSU."""
     t = c.telemetry
     # Order matters: no input looks exactly like a dead PSU from the host's side.
     if t["input_voltage"] < PSU_MIN_INPUT_VOLTAGE:
@@ -151,6 +159,7 @@ def _psu(c: Component) -> Verdict | None:
 
 
 def _nic(c: Component) -> Verdict | None:
+    """Check a network card: link down, CRC errors, flapping, wrong speed or a fading optic."""
     t = c.telemetry
     if t["link_up"] == 0:
         return (
@@ -196,6 +205,7 @@ def _nic(c: Component) -> Verdict | None:
 
 
 def _dimm(c: Component) -> Verdict | None:
+    """Check a memory stick: uncorrectable errors mean replace, many correctable ones mean watch."""
     t = c.telemetry
     if t["uncorrectable_ecc"] > 0:
         return (
@@ -219,6 +229,7 @@ def _dimm(c: Component) -> Verdict | None:
 
 
 def _fan(c: Component) -> Verdict | None:
+    """Check a fan: too slow means it has failed."""
     rpm = c.telemetry["rpm"]
     if rpm < FAN_MIN_RPM:
         return "FAN_FAILED", 0.95, (f"fan speed: {rpm:.0f} rpm",)
@@ -226,6 +237,7 @@ def _fan(c: Component) -> Verdict | None:
 
 
 def _cpu(c: Component) -> Verdict | None:
+    """Check a CPU: too hot or slowing itself down to cool off."""
     t = c.telemetry
     if t["temp_c"] >= CPU_HOT_C or t["throttle_events_1h"] >= CPU_THROTTLE_WARN_1H:
         return (
@@ -240,6 +252,7 @@ def _cpu(c: Component) -> Verdict | None:
 
 
 def _bmc(c: Component) -> Verdict | None:
+    """Check the BMC, the small management chip that answers even when the server is off."""
     t = c.telemetry
     if t["responding"] == 0:
         return (
@@ -290,6 +303,7 @@ def diagnose_server(server: Server) -> list[Finding]:
 
 
 def _earliest(findings: list[Finding], fallback: datetime | None) -> datetime | None:
+    """Find the earliest time any of these alarms started."""
     times = [f.detected_at for f in findings if f.detected_at is not None]
     if fallback is not None:
         times.append(fallback)
@@ -310,6 +324,7 @@ def correlate_rack(rack: Rack, findings: list[Finding]) -> list[Finding]:
     absorbed: set[int] = set()
 
     def fold(code: str, members: list[Finding], confidence: float, evidence: tuple[str, ...]):
+        """Swap many server alarms for one rack finding, and remember what it absorbed."""
         absorbed.update(id(f) for f in members)
         rack_findings.append(
             Finding(
@@ -387,17 +402,21 @@ def diagnose_fleet(fleet: Fleet) -> list[Finding]:
 
 @dataclass(frozen=True)
 class Scorecard:
+    """How a diagnosis compares with the truth: right, missed and false alarms."""
+
     correct: tuple[str, ...]
     missed: tuple[str, ...]
     false_alarms: tuple[str, ...]
 
     @property
     def precision(self) -> float:
+        """Of what we found, the share that was really broken."""
         found = len(self.correct) + len(self.false_alarms)
         return len(self.correct) / found if found else 1.0
 
     @property
     def recall(self) -> float:
+        """Of what was really broken, the share we found."""
         truth = len(self.correct) + len(self.missed)
         return len(self.correct) / truth if truth else 1.0
 
@@ -406,6 +425,7 @@ def score(findings: list[Finding], injected: list) -> Scorecard:
     """Compare findings with the simulator's ground truth (``InjectedFault``s)."""
 
     def key_finding(f: Finding) -> str:
+        """A short text key for a finding, so it can be matched with the truth."""
         return f"{f.code}@{f.rack_id if f.is_rack_level else f.hostname + '/' + str(f.slot)}"
 
     found = {key_finding(f) for f in findings}
