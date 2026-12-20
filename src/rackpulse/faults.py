@@ -32,6 +32,8 @@ FISHBONE_CATEGORIES = (
 
 @dataclass(frozen=True)
 class FaultMode:
+    """Everything about one kind of fault: symptoms, repair, hazards, whys and prevention."""
+
     code: str
     kind: ComponentKind | None  # None means a rack- or site-level fault
     title: str
@@ -49,6 +51,7 @@ CATALOG: dict[str, FaultMode] = {}
 
 
 def _register(fault: FaultMode) -> FaultMode:
+    """Add a fault to the catalogue, and refuse duplicates or unknown categories."""
     if fault.code in CATALOG:
         raise ValueError(f"Duplicate fault code {fault.code}")
     unknown = set(fault.fishbone) - set(FISHBONE_CATEGORIES)
@@ -59,6 +62,7 @@ def _register(fault: FaultMode) -> FaultMode:
 
 
 def get(code: str) -> FaultMode:
+    """Look up a fault by its code, with a helpful error if the code is wrong."""
     try:
         return CATALOG[code]
     except KeyError:
