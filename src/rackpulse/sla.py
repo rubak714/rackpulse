@@ -17,6 +17,8 @@ from enum import Enum
 
 
 class Severity(str, Enum):
+    """How bad a fault is. SEV1 is the worst."""
+
     SEV1 = "SEV1"  # Many hosts or a whole rack down, customers feel it now
     SEV2 = "SEV2"  # One host down or redundancy lost, one more failure hurts
     SEV3 = "SEV3"  # Degraded but serving; a part is telling us it is tired
@@ -30,6 +32,8 @@ class Severity(str, Enum):
 
 @dataclass(frozen=True)
 class SlaPolicy:
+    """How long we have to respond and to resolve."""
+
     respond_within: timedelta
     resolve_within: timedelta
 
@@ -46,6 +50,8 @@ AT_RISK_FRACTION = 0.25
 
 
 class SlaState(str, Enum):
+    """Where an incident stands against its deadline."""
+
     ON_TRACK = "on-track"
     AT_RISK = "at-risk"
     BREACHED = "breached"
@@ -65,14 +71,17 @@ class SlaClock:
 
     @property
     def _policy(self) -> SlaPolicy:
+        """The deadlines that apply to this incident."""
         return self.policy or DEFAULT_POLICY[self.severity]
 
     @property
     def respond_deadline(self) -> datetime:
+        """When someone must have picked the incident up."""
         return self.opened_at + self._policy.respond_within
 
     @property
     def resolve_deadline(self) -> datetime:
+        """When the problem must be fixed."""
         return self.opened_at + self._policy.resolve_within
 
     @property
@@ -83,16 +92,19 @@ class SlaClock:
 
     @property
     def response_breached(self) -> bool:
+        """True if nobody picked it up in time."""
         responded = self.acknowledged_at or self.now
         return responded > self.respond_deadline
 
     @property
     def fraction_left(self) -> float:
+        """How much of the fix window is left, from 1.0 (all) to 0.0 (none)."""
         window = self._policy.resolve_within.total_seconds()
         return max(0.0, self.time_left.total_seconds() / window)
 
     @property
     def state(self) -> SlaState:
+        """On track, at risk, breached or met."""
         if self.resolved_at is not None:
             return SlaState.MET if self.resolved_at <= self.resolve_deadline else SlaState.BREACHED
         if self.time_left.total_seconds() < 0 or self.response_breached:
