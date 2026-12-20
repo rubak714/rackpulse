@@ -7,6 +7,9 @@ rackpulse rca INC-DC01-0001               # why did it break?
 rackpulse dashboard -o out/dashboard.html  # the whole hall on one screen
 """
 
+# Rubaiya's note: Every command here is one I practise typing. If I can explain the output out
+# loud, I understand the module behind it.
+
 from __future__ import annotations
 
 import argparse
