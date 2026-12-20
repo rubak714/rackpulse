@@ -10,6 +10,9 @@ uses [semantic versioning](https://semver.org/).
 - `rackpulse spares`: reserve spare parts in triage order, with a `--stock` override.
 - A parts section in the shift hand-over.
 - `rackpulse replay`: move the clock forward and see which SLAs breach, hour by hour.
+- `rackpulse benchmark`: 250 simulated shifts scored against the truth, with alarm noise,
+  precision, recall and scan time, plus a count of hands-on labs with dated proof.
+- `docs/results.md` and a "By the numbers" section in the README.
 
 ## [0.2.0] - 2026-12-17
 
