@@ -6,6 +6,9 @@ order and reserves a part from the stock for each job, so the most urgent jobs
 get the parts first and everything else gets an honest "order it" note.
 """
 
+# Rubaiya's note: The best fix in the world does not help if the shelf is empty. Learning to check
+# stock before walking felt very grown up.
+
 from __future__ import annotations
 
 from dataclasses import dataclass
