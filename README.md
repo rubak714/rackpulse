@@ -76,6 +76,31 @@ facilities side: power, cooling and the building around the racks.
 
 ---
 
+## 🧑‍💻 The role I am growing into: IT Support Specialist, Data Center Operations
+
+I picture myself as the calm person on the floor who keeps the cloud running: the one who
+finds the fault, fixes it safely, writes down why it happened and hands over a clean shift.
+Here is how I see each part of that job, and how RackPulse helped me get ready for it.
+
+| The job | How I see myself doing it | How RackPulse prepared me |
+|---|---|---|
+| 🦺 **Safety, always first** | Checklist before hands, and I speak up if anything feels wrong, even as the newest person | [`rackpulse safety`](docs/safety-culture.md) blocks a repair until every item is ticked |
+| 🔍 **Diagnose hardware and network problems** | Read the signals, cheapest check first, and think about the rack, not only the box | 17 fault modes from disks to optics, and the [runbooks](docs/runbooks/README.md) |
+| 🔧 **Then the physical repair** | Right part, right bay, right steps, and confirm it is healthy before I walk away | Repair steps for every fault; real practice is on my [planned roadmap](docs/hands-on-lab/README.md) |
+| ⏱️ **Troubleshoot within SLAs** | Worst first, then whatever is about to breach, and tell my lead early, not late | `rackpulse triage`, `forecast` and `replay` |
+| 🧠 **Root cause analysis** | Ask why until the answer is a process we can fix, and never blame a person | [Blameless RCA reports](docs/examples/rca-hot-aisle.md) with five whys and a fishbone |
+| 🌙 **Rotating shifts and on-call** | Night shift is fine by me. I already work shifts, and a good hand-over is my love language | `rackpulse handover` writes the report for the next shift |
+| 📦 **Lifting and moving equipment** | Proper lifting, team lifts for heavy kit, and no hero moves | Lifting is a hazard in the safety catalogue, and I am used to physical work on shift |
+
+**Flexible, with one clear direction.** IT support, cloud, hardware, networks, even the
+facilities side: all of it interests me, and I am happy to go where the team needs me. But
+the direction is clear. I want to work where the cloud physically lives, learn it from the
+floor up, and grow with the team. I do not have hands-on data center experience yet, and I
+am honest about that. What I bring is an engineering degree, shift discipline, a safety
+habit, and a lot of curiosity.
+
+---
+
 ## 🚀 Quick start (60 seconds)
 
 You only need Python 3.10 or newer. No Docker, no cloud account, nothing else to install.
