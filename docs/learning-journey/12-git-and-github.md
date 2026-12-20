@@ -1,6 +1,6 @@
 # 12 · Git and GitHub
 
-> 💬 **Rubaiya's note:** Small commits, clear messages. My history is my lab notebook.
+> 💬 **Rubaiya's note:** Small commits with clear messages. I am learning to read a git history like a lab notebook.
 
 ## What I did not know
 
