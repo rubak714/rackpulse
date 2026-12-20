@@ -11,7 +11,7 @@ Only the fields the rules need are read. Anything missing keeps its healthy
 baseline value, and the result says which fields were found.
 """
 
-# Rubaiya's note: The first file that reads real tool output instead of my simulation. Next step:
+# Rubaiya's note: The first file that reads real tool output instead of the simulation. Next step:
 # run it on smartctl from my own laptop.
 
 from __future__ import annotations
