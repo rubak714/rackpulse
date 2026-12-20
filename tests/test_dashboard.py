@@ -1,3 +1,6 @@
+# Rubaiya's note: Includes a test for cheeky hostnames. Data can be naughty, so the HTML escapes
+# it.
+
 from html.parser import HTMLParser
 
 from rackpulse import dashboard, diagnostics, simulator, triage
