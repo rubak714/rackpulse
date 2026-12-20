@@ -1,5 +1,7 @@
 # 11 · Python and testing
 
+> 💬 **Rubaiya's note:** I learned that a test is a promise to future me. Future me is grateful.
+
 ## What I did not know
 
 How to structure a Python project properly, and how tests can prove that the logic is right.
