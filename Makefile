@@ -1,3 +1,5 @@
+# Rubaiya's note: `make test` and `make lint` before every push. My safety glasses for code.
+
 # Shortcuts for the commands I run most. `make help` lists them.
 
 .PHONY: help install test lint format demo clean
