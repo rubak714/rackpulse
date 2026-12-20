@@ -16,6 +16,9 @@ Every number in docs/results.md comes from this file. Run it yourself:
     rackpulse benchmark --seeds 50
 """
 
+# Rubaiya's note: I wanted numbers I can defend in an interview, not numbers that only look good
+# on a slide. Every one of them is counted here.
+
 from __future__ import annotations
 
 import platform
