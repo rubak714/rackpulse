@@ -1,5 +1,7 @@
 # 🔧 Hands-on lab log
 
+> 💬 **Rubaiya's note:** This is the part I am most excited about, because it moves me from reading about hardware to holding it.
+
 Code teaches you the *logic* of troubleshooting. Your hands teach you everything else: how a
 DIMM latch feels when it clicks, how stiff a fresh drive caddy is, how easy it is to grab
 the wrong cable.
