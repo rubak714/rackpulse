@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """Turn findings into incidents and decide what to work on first.
 
 The queue order is simple on purpose, because simple works at 3am:
