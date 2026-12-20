@@ -52,6 +52,8 @@ DEFAULT_STOCK: dict[str, int] = {
 
 
 class PartStatus(str, Enum):
+    """Whether a job got its spare part."""
+
     RESERVED = "reserved"
     NOT_NEEDED = "not needed"
     OUT_OF_STOCK = "out of stock"
@@ -59,12 +61,15 @@ class PartStatus(str, Enum):
 
 @dataclass(frozen=True)
 class PartPlan:
+    """The parts decision for one incident."""
+
     incident: Incident
     part: str | None
     status: PartStatus
 
     @property
     def note(self) -> str:
+        """A short sentence about the part, for the screen and the hand-over."""
         if self.status is PartStatus.RESERVED:
             return f"1 × {self.part} reserved"
         if self.status is PartStatus.NOT_NEEDED:
