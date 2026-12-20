@@ -1,5 +1,7 @@
 # Runbooks
 
+> 💬 **Rubaiya's note:** Runbooks I wrote while learning. I fully expect a real technician to improve every one of them.
+
 Runbooks are what you reach for when an alarm goes off and your brain is still waking up.
 Each one follows the same shape so you never have to hunt for the bit you need:
 
