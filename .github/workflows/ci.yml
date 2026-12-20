@@ -65,6 +65,8 @@ jobs:
       - run: rackpulse check smart tests/fixtures/smartctl_healthy.txt --no-color
       - run: rackpulse rca --all -o out/rca --no-color
       - run: rackpulse dashboard -o out/dashboard.html --no-color
+      - name: Benchmark 250 shifts and keep the table
+        run: rackpulse benchmark --seeds 50 --markdown out/results.md --no-color
       - uses: actions/upload-artifact@v4
         with:
           name: night-shift-report
