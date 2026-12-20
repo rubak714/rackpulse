@@ -1,5 +1,7 @@
 # Changelog
 
+> 💬 **Rubaiya's note:** Writing down what changed is a habit I want to bring to every shift log.
+
 All notable changes to RackPulse are written down here, newest first.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 uses [semantic versioning](https://semver.org/).
