@@ -8,6 +8,9 @@ The queue order is simple on purpose, because simple works at 3am:
 3. Then time left. Whoever is closest to the deadline goes next.
 """
 
+# Rubaiya's note: Triage is just honest priorities: worst first, then the one about to breach. I
+# want to see a real queue and compare it with mine.
+
 from __future__ import annotations
 
 from collections import Counter
