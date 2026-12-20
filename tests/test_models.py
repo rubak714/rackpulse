@@ -1,3 +1,5 @@
+# Rubaiya's note: Small tests for the building blocks. Boring in the best way.
+
 import pytest
 
 from rackpulse.models import (
