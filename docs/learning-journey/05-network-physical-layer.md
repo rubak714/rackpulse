@@ -1,5 +1,7 @@
 # 05 · The network physical layer
 
+> 💬 **Rubaiya's note:** I knew the OSI model from university. Here layer 1 finally got its own chapter, with dirty optics included.
+
 ## What I did not know
 
 What a CRC error is, what an optic is, and why people keep saying "clean the fibre".
