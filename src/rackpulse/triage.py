@@ -25,6 +25,8 @@ STATE_ORDER = {SlaState.BREACHED: 0, SlaState.AT_RISK: 1, SlaState.ON_TRACK: 2, 
 
 @dataclass
 class Incident:
+    """A ticket opened for one finding, with its SLA timestamps."""
+
     id: str
     finding: Finding
     opened_at: datetime
@@ -33,6 +35,7 @@ class Incident:
     owner: str | None = None
 
     def clock(self, now: datetime) -> SlaClock:
+        """The SLA clock for this incident at a given time."""
         return SlaClock(
             severity=self.finding.severity,
             opened_at=self.opened_at,
@@ -43,9 +46,11 @@ class Incident:
 
     @property
     def title(self) -> str:
+        """A short human title for the incident."""
         return self.finding.fault.title
 
     def to_dict(self, now: datetime) -> dict:
+        """The incident as plain data, for --json output."""
         clock = self.clock(now)
         return {
             "id": self.id,
@@ -81,6 +86,7 @@ def open_incidents(
 
 
 def priority_key(incident: Incident, now: datetime) -> tuple:
+    """The sort order: worst severity, then closest to breach, then least time left."""
     clock = incident.clock(now)
     return (
         incident.finding.severity.rank,
@@ -98,12 +104,15 @@ def triage(incidents: list[Incident], now: datetime) -> list[Incident]:
 
 @dataclass(frozen=True)
 class ShiftSummary:
+    """Counts for the top of the screen: how many, how bad, and which job is first."""
+
     total: int
     by_severity: dict[str, int]
     by_state: dict[str, int]
     first_up: Incident | None
 
     def headline(self) -> str:
+        """One sentence that tells the shift how the night looks."""
         if not self.total:
             return "All quiet on the data hall floor. Go grab a coffee."
         breached = self.by_state.get(SlaState.BREACHED.value, 0)
@@ -120,6 +129,7 @@ class ShiftSummary:
 
 
 def summarize(incidents: list[Incident], now: datetime) -> ShiftSummary:
+    """Count incidents by severity and SLA state, and pick the first job."""
     queue = triage(incidents, now)
     return ShiftSummary(
         total=len(queue),
@@ -148,6 +158,8 @@ def forecast(incidents: list[Incident], now: datetime, hours: float) -> list[Inc
 
 @dataclass(frozen=True)
 class Snapshot:
+    """What the queue looks like at one moment during a replay."""
+
     at: datetime
     by_state: dict[str, int]
     newly_breached: tuple[str, ...]
