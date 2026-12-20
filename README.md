@@ -34,14 +34,9 @@ them safely, and write the root cause analysis so the same thing does not break 
 > center, on the operations side or the facilities side, because it would teach me a lot
 > and I am ready to learn it from the ground up.
 
-I want to work in Data Center Operations, and I learn best by building things. Reading
-"a PSU can fail" is easy. Writing code that has to tell a broken PSU apart from a PSU that
-just lost its power feed is a different story. And then making sure nobody swaps ten good
-PSUs at 3am because of it? That taught me a lot.
-
-So RackPulse is my way of practising the whole job in code: find the fault, decide what is
-most urgent, stay safe, and keep asking "why did this happen?" until the answer is
-something we can actually fix.
+RackPulse is how I practise the whole job on paper and in a simulation: find the fault,
+decide what is most urgent, stay safe, and keep asking "why did this happen?" until the
+answer is something we can actually fix.
 
 > **To be clear from the start:** RackPulse is **software running on a simulated** data
 > hall. I do **not have hands-on hardware repair experience yet**. I have not swapped a part
