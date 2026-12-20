@@ -1,5 +1,7 @@
 # 14 · Spare parts and time
 
+> 💬 **Rubaiya's note:** Spares and time are where logistics meets engineering. I did not expect to enjoy inventory this much.
+
 ## What I did not know
 
 That knowing what broke is only half the job. If the shelf has no spare, the fix waits,
