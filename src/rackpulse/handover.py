@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """Shift hand-over report.
 
 The data hall runs 24/7, so work always passes from one shift to the next. A good
