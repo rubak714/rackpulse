@@ -1,5 +1,7 @@
 # Networking for the data hall
 
+> 💬 **Rubaiya's note:** My M.Sc. was in networks, so optics and link errors felt like meeting old friends in work clothes.
+
 ## The OSI model, the way a technician uses it
 
 You do not need to recite all seven layers. You need to know where to start looking,
