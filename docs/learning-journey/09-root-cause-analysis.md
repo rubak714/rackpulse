@@ -1,5 +1,7 @@
 # 09 · Root cause analysis
 
+> 💬 **Rubaiya's note:** Blameless RCA was new to me, and it is the idea I liked most. Fix the process, not the person.
+
 ## What I did not know
 
 I knew "five whys" as a phrase, but not how to use it so it ends at something useful.
