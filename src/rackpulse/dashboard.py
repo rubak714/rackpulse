@@ -9,6 +9,9 @@ offline, and you get:
 * the incident queue with SLA bars, in the order to work it.
 """
 
+# Rubaiya's note: One HTML file, no internet needed. I picture it on a laptop on a crash cart,
+# which I have not pushed yet but really want to.
+
 from __future__ import annotations
 
 from datetime import datetime
