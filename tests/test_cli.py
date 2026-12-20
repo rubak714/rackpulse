@@ -146,3 +146,22 @@ def test_replay_command(capsys):
     assert code == 0 and "nobody fixes anything" in out
     assert out.count("\n  0") + out.count(":00") >= 5
     assert "breached" in out
+
+
+def test_benchmark_prints_scores_and_lab_progress(capsys, tmp_path):
+    proof = tmp_path / "proof.md"
+    proof.write_text("| 1 | Open a PC | 2026-12-21 | x | y |\n| 2 | RAM | *not done yet* | | |\n")
+    table = tmp_path / "out" / "results.md"
+    code, out, _ = run(
+        capsys, "benchmark", "--seeds", "2", "--markdown", str(table), "--proof", str(proof)
+    )
+    assert code == 0
+    assert "hot-aisle" in out and "100%" in out
+    assert "Hands-on labs with my own dated proof: 1 of 2" in out
+    assert "| **All** |" in table.read_text()
+
+
+def test_benchmark_skips_lab_line_without_a_proof_page(capsys, tmp_path):
+    code, out, _ = run(capsys, "benchmark", "--seeds", "1", "--proof", str(tmp_path / "nope.md"))
+    assert code == 0
+    assert "Hands-on labs" not in out
