@@ -1,3 +1,4 @@
+# Tests written by Claude (AI). Idea and direction: Rubaiya. The test names say what they check.
 # Rubaiya's note: Makes sure the worst fault is always first in line. No queue jumping for easy
 # jobs.
 
