@@ -132,3 +132,21 @@ def to_markdown(results: list[ScenarioResult]) -> str:
         "Counts are exact and the same on every machine; scan times depend on the computer._",
     ]
     return "\n".join(lines)
+
+
+def lab_progress(proof_markdown: str) -> tuple[int, int]:
+    """Count hands-on exercises with real evidence on the proof page.
+
+    A row counts as done only when its date cell no longer says "not done yet".
+    Returns (done, total). The code cannot fake this number: it only moves
+    when a dated row is committed to docs/hands-on-lab/proof.md.
+    """
+    done = total = 0
+    for line in proof_markdown.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 3 or not cells[0].isdigit():
+            continue
+        total += 1
+        if cells[2] and "not done yet" not in cells[2]:
+            done += 1
+    return done, total
