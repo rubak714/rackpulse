@@ -1,3 +1,6 @@
+# Rubaiya's note: If a hazard is missing from a checklist, this file says no. I like a test that
+# says no.
+
 import pytest
 
 from rackpulse import faults
