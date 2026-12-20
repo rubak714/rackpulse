@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """Build a realistic data hall, then break it on purpose.
 
 Everything runs from a seed, so ``--seed 42`` gives the same fleet and the same
