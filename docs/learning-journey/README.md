@@ -1,5 +1,7 @@
 # My learning journey
 
+> 💬 **Rubaiya's note:** The honest diary of how I learned this, including the parts I got wrong.
+
 I want to be open about how this project was made, because I think that is the most
 useful thing I can share.
 
