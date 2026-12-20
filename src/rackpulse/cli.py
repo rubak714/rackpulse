@@ -36,6 +36,7 @@ from rackpulse.term import STATE_STYLE, Style, bar
 
 
 def _load(args: argparse.Namespace):
+    """Build the chosen scenario, diagnose it and open incidents. Most commands start here."""
     scenario = simulator.build_scenario(args.scenario, seed=args.seed)
     findings = diagnostics.diagnose_fleet(scenario.fleet)
     incidents = triage.open_incidents(findings, scenario.now, site=scenario.fleet.site)
@@ -43,6 +44,7 @@ def _load(args: argparse.Namespace):
 
 
 def _banner(s: Style, scenario: simulator.Scenario) -> None:
+    """Print the one-line header: version, site, racks, servers and the time."""
     fleet = scenario.fleet
     print(
         s(f"RackPulse {__version__}", "bold", "orange"),
@@ -62,12 +64,14 @@ def _banner(s: Style, scenario: simulator.Scenario) -> None:
 
 
 def cmd_scenarios(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse scenarios: list the practice scenarios."""
     for name, blurb in simulator.SCENARIOS.items():
         print(f"  {s(name.ljust(12), 'bold', 'cyan')} {blurb}")
     return 0
 
 
 def cmd_faults(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse faults: list every fault the tool knows, worst first."""
     for code, fault in sorted(faults.CATALOG.items(), key=lambda kv: kv[1].severity.rank):
         scope = fault.kind.value if fault.kind else "rack"
         print(
@@ -78,6 +82,7 @@ def cmd_faults(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_scan(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse scan: print what is broken, and with --check, score it."""
     scenario, findings, _ = _load(args)
     if args.json:
         print(json.dumps([f.to_dict() for f in findings], indent=2))
@@ -113,6 +118,7 @@ def cmd_scan(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_triage(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse triage: print the incident queue in the order to work it."""
     scenario, _, incidents = _load(args)
     now = scenario.now
     if args.json:
@@ -144,6 +150,7 @@ def cmd_triage(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_safety(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse safety CODE: print the safety checklist for one fault."""
     gate = SafetyGate.for_fault(args.code)
     fault = faults.get(args.code)
     print(s(f"Safety checklist · {fault.code}", "bold", "orange"))
@@ -167,6 +174,7 @@ def cmd_safety(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_rca(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse rca: write a root cause analysis for one or all incidents."""
     scenario, _, incidents = _load(args)
     if args.all:
         chosen = incidents
@@ -194,6 +202,7 @@ def cmd_rca(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_dashboard(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse dashboard: save the whole hall as one HTML page."""
     scenario, findings, incidents = _load(args)
     html = dashboard.render(scenario.fleet, findings, incidents, scenario.now, scenario.name)
     out = Path(args.out)
@@ -204,6 +213,7 @@ def cmd_dashboard(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_explain(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse explain CODE: symptoms, repair steps and the five whys for one fault."""
     fault = faults.get(args.code)
     scope = fault.kind.value if fault.kind else "whole rack"
     print(s(f"{fault.code}", "bold", "orange"), s(f"· {fault.severity.value} · {scope}", "dim"))
@@ -231,6 +241,7 @@ def cmd_explain(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_forecast(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse forecast: which incidents will break their SLA soon if nobody acts."""
     scenario, _, incidents = _load(args)
     _banner(s, scenario)
     soon = triage.forecast(incidents, scenario.now, args.hours)
@@ -252,6 +263,7 @@ def cmd_forecast(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_handover(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse handover: write the shift hand-over report."""
     scenario, _, incidents = _load(args)
     report = handover.build_handover(
         incidents, scenario.now, site=scenario.fleet.site, horizon_hours=args.hours
@@ -267,6 +279,7 @@ def cmd_handover(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_check(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse check: run the rules on real smartctl or ethtool output from a file."""
     text = Path(args.file).read_text(encoding="utf-8", errors="replace")
     if args.tool == "smart":
         parsed = parsers.parse_smartctl(text, slot=Path(args.file).stem)
@@ -293,6 +306,7 @@ def cmd_check(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_spares(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse spares: reserve a spare part for each job, most urgent job first."""
     try:
         stock = spares.parse_stock(args.stock or "")
     except ValueError as err:
@@ -318,6 +332,7 @@ def cmd_spares(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_replay(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse replay: move the clock forward hour by hour and watch SLAs breach."""
     scenario, _, incidents = _load(args)
     _banner(s, scenario)
     snaps = triage.replay(incidents, scenario.now, args.hours, args.step)
@@ -337,6 +352,7 @@ def cmd_replay(args: argparse.Namespace, s: Style) -> int:
 
 
 def cmd_benchmark(args: argparse.Namespace, s: Style) -> int:
+    """rackpulse benchmark: score the tool on many shifts and count planned labs done."""
     results = benchmark.run_all(args.seeds)
     table = benchmark.to_markdown(results)
     if args.markdown:
@@ -363,6 +379,7 @@ def cmd_benchmark(args: argparse.Namespace, s: Style) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Describe every command and option, so argparse can read what you typed."""
     parser = argparse.ArgumentParser(
         prog="rackpulse",
         description="Diagnose, triage, fix safely and learn why: a DCO toolkit.",
@@ -374,9 +391,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     def command(name: str, help: str) -> argparse.ArgumentParser:
         # Every command understands --no-color, wherever you type it.
+        """Add one command, and give it --no-color too."""
         return sub.add_parser(name, help=help, parents=[common])
 
     def scenario_args(p: argparse.ArgumentParser) -> argparse.ArgumentParser:
+        """Add the --scenario and --seed options that most commands share."""
         p.add_argument("--scenario", default="night-shift", choices=list(simulator.SCENARIOS))
         p.add_argument("--seed", type=int, default=253, help="same seed, same broken parts")
         return p
@@ -433,6 +452,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Entry point: read the command line, pick colours, and run the chosen command."""
     args = build_parser().parse_args(argv)
     style = Style(enabled=False if args.no_color else None)
     return args.fn(args, style)
