@@ -1,5 +1,7 @@
 # YYYY-MM-DD · Short title of what I did
 
+> 💬 **Rubaiya's note:** Mistakes stay in the log. A first try that went wrong teaches more than a perfect story.
+
 | | |
 |---|---|
 | **Date** | YYYY-MM-DD |
