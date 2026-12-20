@@ -1,3 +1,4 @@
+# Code written by Claude (AI). Idea and direction: Rubaiya. Each function has a plain-English line.
 """Tiny terminal styling helpers. No dependencies, respects NO_COLOR."""
 
 # Rubaiya's note: Colours in the terminal, and a plain mode for anyone who cannot or does not want
