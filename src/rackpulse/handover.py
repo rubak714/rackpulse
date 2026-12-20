@@ -21,6 +21,7 @@ from rackpulse.triage import Incident, forecast, summarize, triage
 
 
 def _row(inc: Incident, now: datetime) -> str:
+    """One table row: incident, severity, where, what, time left and who owns it."""
     clock = inc.clock(now)
     owner = "acknowledged" if inc.acknowledged_at else "**not yet owned**"
     return (
@@ -30,6 +31,7 @@ def _row(inc: Incident, now: datetime) -> str:
 
 
 def _table(incidents: list[Incident], now: datetime) -> list[str]:
+    """A whole table of incidents, or 'None.' when there are none."""
     if not incidents:
         return ["_None._", ""]
     head = ["| Incident | Sev | Where | What | Time left | Status |", "|---|---|---|---|---|---|"]
@@ -44,6 +46,7 @@ def build_handover(
     horizon_hours: float = 4,
     stock: dict[str, int] | None = None,
 ) -> str:
+    """Write the hand-over report for the next shift, in Markdown."""
     queue = triage(incidents, now)
     summary = summarize(incidents, now)
     breached = [i for i in queue if i.clock(now).state is SlaState.BREACHED]
