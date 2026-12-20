@@ -1,5 +1,7 @@
 # Runbook: thermal (fans, CPUs and cooling)
 
+> 💬 **Rubaiya's note:** When a whole aisle runs hot, look at the room before the server. A lesson I want to see for real.
+
 **Fault codes:** `FAN_FAILED` (SEV3), `CPU_THERMAL_THROTTLE` (SEV2), `RACK_HOT_AISLE` (SEV1)
 **Hazards:** moving parts · hot surfaces · heat stress · **Checklist:** `rackpulse safety RACK_HOT_AISLE`
 
