@@ -27,7 +27,7 @@ drafts of every doc page.
 
 ## Who decided what
 
-The same table as in my other projects, so you can see which choices were mine.
+So you can see which choices were mine.
 
 | Decision | Whose | The reason behind it |
 |---|---|---|
