@@ -25,6 +25,22 @@ drafts of every doc page.
   so I can explain any file, and I record what I learn in the
   [learning journey](learning-journey/README.md).
 
+## Who decided what
+
+So you can see which choices were mine.
+
+| Decision | Whose | The reason behind it |
+|---|---|---|
+| Build for a data center operations role | **Me** | It is the job I want to grow into |
+| Say openly that Claude wrote the code, close to the top of the README | **Me** | You should not have to guess |
+| Never claim hands-on repair experience I do not have | **Me** | In this job people must be able to believe what I say |
+| Plain words, my own tone, original diagrams | **Me** | It should sound like a person and not like a brochure |
+| Two separate projects, one for servers and one for facilities | **Me** | They are two different jobs in the same building |
+| Simulate the hall, with a seed for every shift | Claude | The same broken hall can be opened again, so results can be checked |
+| Look at the whole rack before blaming single parts | Claude | Ten power supplies that fail together usually share one cause |
+| Sort by severity first, then by time left | Claude | A dead rack hurts more than a late small job |
+| Block a repair until the safety list is ticked | Claude | A checklist that can be skipped will be skipped |
+
 ## What I am doing next (and will mark here when done)
 
 - [ ] Work through the [hands-on lab exercises](hands-on-lab/README.md) on my own PC and
